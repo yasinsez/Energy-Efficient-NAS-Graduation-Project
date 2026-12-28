@@ -12,9 +12,11 @@ All **`1,128 / 1,128` hardware cells** across `11` parallel `1× H100` Slurm sha
 
 - **Energy efficiency dynamic range (`mJ / output token`):** `109.0` min · `406.5` median · `1,660.1` max (**$15.23\times$** spread on the same fixed `Qwen3-14B` model and single H100 GPU).
 - **Throughput dynamic range (`output tok/s`):** `234.8` min · `865.0` median · `3,620.7` max (**$15.42\times$** spread).
-- **Accuracy preservation:** Mean absolute task-accuracy drift vs. BF16 default baseline (`s1_cfg_001`) across all `984` primary rows is **`1.01 pp` (`0.01005`)**. Both `FP8` weights (`+0.42 pp` mean delta) and combined `FP8` weights + `FP8` KV cache (`+0.40 pp` mean delta) preserve task accuracy while cutting energy by `32%–60%`.
-- **Workload adaptivity validated:** On the `9` training/LODO workloads, the per-dataset Oracle selects **`7` distinct optimal configurations** (`210.1 mJ/tok` mean — **`60.3%`** below default baseline `529.2 mJ/tok` and **`6.2%`** below the single best static config `s1_cfg_033` at `224.0 mJ/tok`). On the `5` untouched blind holdout datasets, the per-dataset Oracle reaches **`239.9 mJ/tok`**, beating the training-best static config `s1_cfg_033` (`270.6 mJ/tok`) by **`11.4%`** and default baseline (`555.3 mJ/tok`) by **`56.8%`**.
+- **Accuracy preservation:** Mean absolute task-accuracy drift vs. our BF16 reference configuration (`s1_cfg_001`) across all `984` primary rows is **`1.01 pp` (`0.01005`)**. Both `FP8` weights (`+0.42 pp` mean delta) and combined `FP8` weights + `FP8` KV cache (`+0.40 pp` mean delta) preserve task accuracy while cutting energy by `32%–60%`.
+- **Workload adaptivity validated:** On the `9` training/LODO workloads, the per-dataset Oracle selects **`7` distinct optimal configurations** (`210.1 mJ/tok` mean — **`60.3%`** below our reference configuration (`529.2 mJ/tok`) and **`6.2%`** below the single best static config `s1_cfg_033` at `224.0 mJ/tok`). On the `5` untouched blind holdout datasets, the per-dataset Oracle reaches **`239.9 mJ/tok`**, beating the training-best static config `s1_cfg_033` (`270.6 mJ/tok`) by **`11.4%`** and our reference configuration (`555.3 mJ/tok`) by **`56.8%`**.
 - **Hardware repeatability:** Across `72` 3-replicate cells (`rep_id = 1, 2, 3`), median coefficient of variation (CV) for `mJ/tok` is **`1.87%`** (`1.72%` excluding `nq_open`).
+
+> **"Baseline" in this report means `s1_cfg_001`.** This is our own reference configuration and not the default of vLLM. On this GPU, vLLM `0.28.0` uses `max_num_seqs = 256`, prefix caching on and `gpu_memory_utilization = 0.92` by default. `s1_cfg_001` uses `32`, off and `0.9`.
 
 ---
 
@@ -59,7 +61,7 @@ Pre-execution dataset features (`79` columns: prompt morphology, `nvidia-prompt-
 | `quality` | `blind_holdout` | `1,281.7` | `589.8` | `1,576.6` | `54.0%` | `s1_blind_001` | `0.620` | `0.620` | `FLASH_ATTN_V2`, `m3/FULL`, `fp8/fp8`, `PC=0`, `cp=2048`, `B=128`, `spec=none` |
 | `bigcodebench` | `blind_holdout` | `341.8` | `157.8` | `897.8` | `53.8%` | `s1_cfg_036` | `0.170` | `0.170` | `FLASHINFER`, `m3/PIEC`, `fp8/fp8`, `PC=0`, `cp=off`, `B=128`, `spec=ngram` |
 
-*\*Note: `s1_cfg_001` on `nq_open` `rep=1` recorded a cold first-batch outlier (`687.5 mJ/tok` vs. `350.1` and `353.3 mJ/tok` on `rep=2, 3`); see Section 6.*
+*\*Note: in `rep=1` of `s1_cfg_001` on `nq_open`, one answer did not stop and reached the limit of `2,048` tokens. The run took `51.0 s` instead of about `22 s` and used `687.5 mJ/tok` instead of `350.1` and `353.3 mJ/tok` (`rep=2, 3`); see Section 6.*
 
 ---
 
@@ -81,6 +83,8 @@ Holding all other knobs fixed at `s1_cfg_001` (`FLASH_ATTN_V3`, `mode=3`, `FULL_
 | `chunked_prefill_budget = 512` | `s1_cfg_012` | `1.083` (`+8.3%`) | `1.123` | `0.965` | `-0.0011` |
 | `max_num_seqs = 8` | `s1_cfg_014` | **`2.161`** (`+116.1%`) | `1.498` | **`5.510`** | `-0.0045` |
 
+These ratios use `rep_id = 1`, so the baseline includes the `nq_open` run with the endless answer (Section 6). This makes every change look better than it is. Without `nq_open`, the ratio is for example `0.948` instead of `0.899` for `ngram`, `0.965` instead of `0.925` for the FP8 KV cache and `1.028` instead of `0.970` for `FLASH_ATTN_V2`. `term_report_checks.py` compares only runs of the same kind (Figure 2 of the term report).
+
 ---
 
 ## 5. Layer 1 Accuracy & Layer 2 BF16-Drift Analysis (`n = 984` Primary Rows)
@@ -98,6 +102,6 @@ Key observation: even `BF16` vs. `BF16` across different attention/batching conf
 
 ## 6. Methodological Audits & Caveats
 
-1. **Repeatability noise floor (`rep_id = 1, 2, 3`):** Across all `72` 3-replicate cells, median CV is **`1.87%`** (`1.72%` excluding `nq_open`). One cold first-dataset outlier occurred on `s1_cfg_001` × `nq_open` `rep=1` (`687.5 mJ/tok` vs. `350.1` / `353.3 mJ/tok` on `rep=2, 3`), and `humaneval`/`mmlu` showed occasional `11%–19%` bimodal runs driven by token-length drift on `1`–`2` straggler prompts under non-deterministic floating-point batching. Surrogate modeling should account for this `~2%` median measurement floor (and can optionally use the 3-rep median on anchor cells).
+1. **Repeatability noise floor (`rep_id = 1, 2, 3`):** Across all `72` 3-replicate cells, median CV is **`1.87%`** (`1.72%` excluding `nq_open`). The CV is above `10%` in `8` cells: `s1_cfg_001` × `nq_open` (`42%`) and seven `humaneval`/`mmlu` cells (`12%–19%`). In all eight, the number of answers that reached the limit of `2,048` tokens (`q14_num_length_capped`) differs between the three runs. The `100` prompts are sent together, so one answer that does not stop keeps the GPU busy after the other `99` are finished. This is not a cold start: `92` other configurations also ran `nq_open` first, had no answer at the limit and show no such jump. In the cells where this number is the same in all three runs, the highest CV is `8.0%`. Therefore compare only runs of the same kind (with or without such an answer), and use the median over the repeats.
 2. **`q14_prefix_cache_hit_rate` diagnostic counter:** Empty across worker rows because `read_prefix_cache_counters()` in `decider_eval/bsc_stage1_worker.py` matched `vllm:external_prefix_cache_*` (`0.0`) after `vllm:prefix_cache_*`. Prefix caching itself operated at full efficiency, independently verified both by the pre-flight probe (`31,248 / 34,974 = 89.35%` hits in `stage1_capability_matrix.json`) and by the measured **$55.9\times$ TTFT reduction** (`11,161.7 ms` $\to$ `199.7 ms`) and **$3.38\times$ energy reduction** (`1,046.3` $\to$ `309.8 mJ/tok`) on `qmsum_shared_prefix`.
 3. **`bigcodebench` local stdlib scoring:** Baseline `pass@1 = 0.17` reflects scoring in a local Python stdlib-only environment where tasks importing external packages (`numpy`/`scipy`/`matplotlib`/`pandas`) fail imports identically across all configs. All `1,128` raw compressed output files remain preserved locally in `~/.cache/thesis_bsc_stage1/outputs/` if re-scoring in a full scientific-Python venv is desired later (zero GPU re-runs required).
