@@ -1,0 +1,85 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=0.85cm,bottom=0.85cm,left=1.2cm,right=1.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{navy}{RGB}{18, 52, 86}
+\definecolor{slate}{RGB}{82, 96, 109}
+\definecolor{rulecol}{RGB}{200, 210, 220}
+
+\hypersetup{colorlinks=true, linkcolor=navy, urlcolor=navy, citecolor=navy}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\newcommand{\secbar}[1]{%
+  \par\vspace{5pt}%
+  {\noindent\footnotesize\bfseries\color{navy}\MakeUppercase{#1}}\\[-3.5pt]
+  {\noindent\color{rulecol}\rule{\linewidth}{0.55pt}}\par\nobreak\vspace{2pt}%
+}
+
+\begin{document}
+\fontsize{8.9}{10.6}\selectfont
+
+% Header
+{\large\bfseries\color{navy} Pre-Execution Workload Profiling \& Analytical Roofline Validation}\\[1.5pt]
+{\footnotesize\color{slate} Experimental Brief for Full-Stack Energy-Efficient LLM Inference Co-Design \hfill November 2026 \textbar{} 4 Controlled Runs ($N=250$, \texttt{seed=42})}
+\vspace{1.5pt}
+{\color{navy}\rule{\linewidth}{1.0pt}}
+
+\secbar{1. Motivation \& Experimental Setup}
+Full-stack LLM serving co-design---jointly optimizing quantization, vLLM settings (attention kernel, prefix caching), multi-GPU parallelism, and GPU power capping---requires characterizing each workload \emph{before execution}. Our earlier MareNostrum~5 Roofline study showed that identical launch configs collide across short (Alpaca) and long (LongBench) prompts unless workload features enter the model, while Imai et al.\ (Appendix~A.4) note that analytical Roofline latency requires predicting unknown output generation length $\hat{L}_{\text{out}}$.
+
+We built a leak-free stratified benchmark of \textbf{250 prompts} (\texttt{seed=42}, 50/class) across \textbf{7 public Hugging Face datasets}: \textbf{Short Factual QA} (MMLU + NQ-Open), \textbf{Math} (GSM8K), \textbf{Code} (HumanEval), \textbf{Long-Context} (LongBench-v2), and \textbf{General Chat / Summarization} (Alpaca + CNN/DailyMail). We ran four controlled experiments:
+\textbf{(1)}~zero-shot 5-class classification via Perplexity \texttt{pplx-decider-v1.3} (27B);
+\textbf{(2)}~continuous multi-axis profiling via Decider~v1.3 + deterministic $O(1)$ prompt geometry features (4k head+tail window);
+\textbf{(3)}~local offline profiling via NVIDIA's \texttt{prompt-task-and-complexity-classifier} (DeBERTa-v3-base, Apple M2 MPS) + $O(1)$ features; and
+\textbf{(4)}~output-length validation against real \texttt{qwen/qwen3-14b} generations (\texttt{reasoning=off}, $T=0$, \$0.053 total spend, 0 errors), propagated through the analytical \textbf{Qwen3-14B on 1$\times$ NVIDIA H100 SXM} Roofline model (Imai et al., Eq.~4) and a phase-aware GPU energy proxy (600\,W prefill; 260\,W/420\,W decode at $B=1/32$).
+
+\secbar{2. Empirical Proof: Continuous Feature Separability \& H100 Roofline Error}
+\vspace{2pt}
+{\centering
+  \includegraphics[width=0.98\linewidth]{fig_evidence.pdf}\\[-1pt]
+  \parbox{\linewidth}{\scriptsize\color{slate}\textbf{Figure 1. Hybrid $O(1)$ + semantic features separate workloads at 98\% and halve H100 Roofline error.}
+  \textbf{(a)} 5-fold CV logistic probe accuracy across 5 continuous feature sets ($N=250$, single seed): $O(1)$ geometry + 4 Decider axes reaches 98.0\% without using 5-class probabilities; local NVIDIA DeBERTa-v3 + $O(1)$ reaches 95.2\%.
+  \textbf{(b)} Pre-execution analytical H100 SXM Roofline latency and phase-energy MAPE vs.\ oracle \texttt{qwen/qwen3-14b} generations: raw zero-shot Decider under-predicts verbosity (68--73\% MAPE), whereas 5-fold Ridge-calibrated Hybrid $O(1)$+Decider cuts error $>2\times$ (40.6\% B=1 Lat., 38.4\% B=1 Eng., 32.7\% B=32 Lat., 31.1\% B=32 Eng.; median error 21--23\%).}\par}
+
+\vspace{5pt}
+{\centering
+\scriptsize
+\setlength{\tabcolsep}{4.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Dataset ($N$)} & \textbf{Med.\ $L_{\text{in}}$} & \textbf{Exactness} & \textbf{Qwen3 Med.\ $L_{\text{out}}$} & \textbf{Decider ZS} & \textbf{Hybrid Cal.} & \textbf{ZS $\rho$} & \textbf{H100 B=1 Lat.\ MAPE} \\
+\midrule
+NQ-Open (25)       & 22 tok    & 86.5\% & 155.0 tok & 27.0 tok  & 145.4 tok & $+0.732$ & 36.6\% \\
+MMLU (25)          & 81 tok    & 98.0\% & 303.0 tok & 31.8 tok  & 281.8 tok & $+0.876$ & 42.9\% \\
+GSM8K (50)         & 73 tok    & 99.7\% & 246.5 tok & 79.3 tok  & 270.2 tok & $+0.699$ & \textbf{22.0\%} \\
+HumanEval (50)     & 147 tok   & 99.6\% & 399.0 tok & 78.8 tok  & 392.2 tok & $+0.579$ & \textbf{19.0\%} \\
+LongBench-v2 (50)  & 4,854 tok & 87.6\% & 612.5 tok & 33.5 tok  & 465.3 tok & $+0.338$ & 73.2\% \\
+CNN/DailyMail (25) & 752 tok   & 3.9\%  & 199.0 tok & 116.6 tok & 209.2 tok & $+0.782$ & \textbf{17.7\%} \\
+Alpaca (25)        & 33 tok    & 22.4\% & 166.0 tok & 70.4 tok  & 143.9 tok & $+0.853$ & 80.9\% \\
+\midrule
+\textbf{All Prompts (250)} & \textbf{106.5 tok} & --- & \textbf{311.0 tok} & \textbf{66.2 tok} & \textbf{309.3 tok} & \textbf{Cal.\ $+0.778$} & \textbf{40.6\% (Med.\ 22.9\%)} \\
+\bottomrule
+\end{tabular}\\[3pt]
+\parbox{\linewidth}{\scriptsize\color{slate}\textbf{Table 1. Per-dataset workload signatures and \texttt{qwen/qwen3-14b} output-length validation.} Decider's \emph{Exactness} axis cleanly separates quantization-fragile tasks (GSM8K/HumanEval/MMLU $\ge 98\%$) from forgiving prose (CNN/DM 3.9\%, Alpaca 22.4\%). Zero-shot Decider ranks prompts accurately within each dataset ($\rho=+0.58$ to $+0.88$) but shows $1.7\times$--$18\times$ task-dependent verbosity bias; 5-fold Ridge calibration resolves this bias (\textbf{73.2\%} DynamoLLM 3-bucket accuracy; \textbf{17.7\%--22.0\%} H100 Roofline MAPE on structured workloads).}\par}
+
+\secbar{3. Key Takeaways \& Next Step for MareNostrum~5 Full-Stack Co-Design}
+\begin{itemize}[leftmargin=1.15em, itemsep=2.2pt, topsep=1pt]
+  \item \textbf{Continuous workload features outperform rigid 5-class buckets:} Pure 5-class zero-shot Decider reached 93.2\% accuracy (677\,ms API latency) and missed 12\% of LongBench-v2 structured-data prompts. Adding $O(1)$ prompt length + 4k head+tail windowing raised LongBench-v2 recall to \textbf{100\%}, cut latency \textbf{33\%} (455\,ms) and tokens \textbf{64\%}, and reached \textbf{98.0\%} separability using only 4 continuous semantic axes (\emph{reasoning, exactness, output length, long-context dep.}) + $O(1)$ geometry.
+  \item \textbf{Local offline profiling works for air-gapped HPC nodes:} NVIDIA's DeBERTa-v3 classifier + $O(1)$ runs completely offline at \textbf{63.8\,ms median} on a laptop M2 ($\sim$5--15\,ms on H100) with \textbf{95.2\%} separability (100\% on Math, Code, Long-Context) and zero API cost, trading off native exactness and output-length heads for zero external dependency.
+  \item \textbf{Output-length prediction requires task-aware calibration to drive Roofline physics:} Because \texttt{qwen/qwen3-14b} writes full explanations (303\,tok on MMLU, 613\,tok on LongBench-v2), zero-shot length guesses underestimate by $2\times$--$18\times$, and calibrating the length head alone stalls at $\rho=0.489$ (73\% MAPE). Combining $O(1)$ + multi-axis Decider via 25-weight Ridge calibration lifts rank correlation to $\rho=\mathbf{+0.778}$, $\log_2 R^2=\mathbf{+0.570}$, and \textbf{21--23\% median H100 Roofline error} (vs.\ 81--91\% fixed-length MAPE).
+  \item \textbf{Recommended MareNostrum~5 Co-Design Pipeline:} Represent workloads as $w=(w_{\text{sys}}, w_{\text{sem}})$, decouple accuracy sweeps (\texttt{model $\times$ quant $\times$ attention kernel $\times$ prefix cache}) from fast NVML/IPMI energy-latency sweeps (\texttt{+ TP/DP $\times$ batch $\times$ power cap}), replace the analytical power proxy with fitted Token-Energy Law coefficients on measured BSC Joules, and compute full-stack Pareto fronts.
+\end{itemize}
+
+\end{document}

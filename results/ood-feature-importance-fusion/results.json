@@ -1,0 +1,2390 @@
+{
+  "experiment_name": "ood_feature_importance_interactions_fusion_12ds",
+  "n_valid": 375,
+  "n_total": 375,
+  "decider_errors": 0,
+  "elapsed_s": 165.69,
+  "latency_summary": {
+    "model_free_cpu": {
+      "p50_ms": 0.04,
+      "mean_ms": 7.51,
+      "p95_ms": 30.84
+    },
+    "local_nvidia_mps": {
+      "p50_ms": 51.04,
+      "mean_ms": 119.82,
+      "p95_ms": 342.08
+    },
+    "decider_8axis_api": {
+      "p50_ms": 358.21,
+      "mean_ms": 387.5,
+      "p95_ms": 582.25
+    },
+    "fused_parallel_wallclock": {
+      "p50_ms": 363.04,
+      "mean_ms": 396.9,
+      "p95_ms": 596.74
+    },
+    "fused_sequential_wallclock": {
+      "p50_ms": 440.1,
+      "mean_ms": 514.83,
+      "p95_ms": 844.75
+    },
+    "decider_total_cost_usd": 0.0
+  },
+  "ood_feature_set_results": {
+    "model_free_6d": {
+      "n_features": 6,
+      "p50_latency_ms": 0.04,
+      "lodo_acc": 0.264,
+      "lodo_macro_f1": 0.2591,
+      "set_a_to_set_b_acc": 0.4,
+      "set_a_to_set_b_f1": 0.3707,
+      "set_b_to_set_a_acc": 0.336,
+      "set_b_to_set_a_f1": 0.293,
+      "per_dataset_lodo_acc": {
+        "alpaca": 0.04,
+        "cnn_dailymail": 0.4,
+        "dolly_15k": 0.08,
+        "gsm8k": 0.04,
+        "hendrycks_math": 0.24,
+        "humaneval": 0.0,
+        "longbench_v2": 0.98,
+        "mbpp": 0.0,
+        "mmlu": 0.0,
+        "nq_open": 0.08,
+        "qmsum": 1.0,
+        "trivia_qa": 0.08
+      }
+    },
+    "nvidia_complexity_7d": {
+      "n_features": 7,
+      "p50_latency_ms": 51.04,
+      "lodo_acc": 0.3013,
+      "lodo_macro_f1": 0.328,
+      "set_a_to_set_b_acc": 0.472,
+      "set_a_to_set_b_f1": 0.4366,
+      "set_b_to_set_a_acc": 0.564,
+      "set_b_to_set_a_f1": 0.5237,
+      "per_dataset_lodo_acc": {
+        "alpaca": 0.48,
+        "cnn_dailymail": 0.04,
+        "dolly_15k": 0.64,
+        "gsm8k": 0.74,
+        "hendrycks_math": 0.28,
+        "humaneval": 0.28,
+        "longbench_v2": 0.06,
+        "mbpp": 0.76,
+        "mmlu": 0.04,
+        "nq_open": 0.0,
+        "qmsum": 0.0,
+        "trivia_qa": 0.12
+      }
+    },
+    "nvidia_tasks_12d": {
+      "n_features": 12,
+      "p50_latency_ms": 51.04,
+      "lodo_acc": 0.424,
+      "lodo_macro_f1": 0.4277,
+      "set_a_to_set_b_acc": 0.688,
+      "set_a_to_set_b_f1": 0.6704,
+      "set_b_to_set_a_acc": 0.496,
+      "set_b_to_set_a_f1": 0.4823,
+      "per_dataset_lodo_acc": {
+        "alpaca": 0.64,
+        "cnn_dailymail": 0.0,
+        "dolly_15k": 0.44,
+        "gsm8k": 0.12,
+        "hendrycks_math": 0.32,
+        "humaneval": 0.54,
+        "longbench_v2": 0.02,
+        "mbpp": 0.72,
+        "mmlu": 0.2,
+        "nq_open": 0.8,
+        "qmsum": 0.88,
+        "trivia_qa": 1.0
+      }
+    },
+    "nvidia_all_19d": {
+      "n_features": 19,
+      "p50_latency_ms": 51.04,
+      "lodo_acc": 0.4853,
+      "lodo_macro_f1": 0.4897,
+      "set_a_to_set_b_acc": 0.696,
+      "set_a_to_set_b_f1": 0.6713,
+      "set_b_to_set_a_acc": 0.504,
+      "set_b_to_set_a_f1": 0.4627,
+      "per_dataset_lodo_acc": {
+        "alpaca": 0.48,
+        "cnn_dailymail": 0.04,
+        "dolly_15k": 0.48,
+        "gsm8k": 0.88,
+        "hendrycks_math": 0.28,
+        "humaneval": 0.42,
+        "longbench_v2": 0.0,
+        "mbpp": 0.76,
+        "mmlu": 0.12,
+        "nq_open": 0.8,
+        "qmsum": 0.84,
+        "trivia_qa": 0.88
+      }
+    },
+    "mf_plus_nvidia_25d": {
+      "n_features": 25,
+      "p50_latency_ms": 51.04,
+      "lodo_acc": 0.5947,
+      "lodo_macro_f1": 0.5982,
+      "set_a_to_set_b_acc": 0.696,
+      "set_a_to_set_b_f1": 0.6793,
+      "set_b_to_set_a_acc": 0.56,
+      "set_b_to_set_a_f1": 0.5473,
+      "per_dataset_lodo_acc": {
+        "alpaca": 0.48,
+        "cnn_dailymail": 0.28,
+        "dolly_15k": 0.48,
+        "gsm8k": 0.84,
+        "hendrycks_math": 0.24,
+        "humaneval": 0.74,
+        "longbench_v2": 0.92,
+        "mbpp": 0.68,
+        "mmlu": 0.0,
+        "nq_open": 0.76,
+        "qmsum": 0.6,
+        "trivia_qa": 0.4
+      }
+    },
+    "decider_legacy_4d": {
+      "n_features": 4,
+      "p50_latency_ms": 358.21,
+      "lodo_acc": 0.3867,
+      "lodo_macro_f1": 0.3841,
+      "set_a_to_set_b_acc": 0.616,
+      "set_a_to_set_b_f1": 0.5646,
+      "set_b_to_set_a_acc": 0.564,
+      "set_b_to_set_a_f1": 0.5264,
+      "per_dataset_lodo_acc": {
+        "alpaca": 0.72,
+        "cnn_dailymail": 0.0,
+        "dolly_15k": 0.8,
+        "gsm8k": 0.0,
+        "hendrycks_math": 0.24,
+        "humaneval": 0.04,
+        "longbench_v2": 0.3,
+        "mbpp": 0.8,
+        "mmlu": 0.56,
+        "nq_open": 0.92,
+        "qmsum": 0.08,
+        "trivia_qa": 1.0
+      }
+    },
+    "decider_8axis_8d": {
+      "n_features": 8,
+      "p50_latency_ms": 358.21,
+      "lodo_acc": 0.8133,
+      "lodo_macro_f1": 0.8053,
+      "set_a_to_set_b_acc": 0.872,
+      "set_a_to_set_b_f1": 0.8694,
+      "set_b_to_set_a_acc": 0.828,
+      "set_b_to_set_a_f1": 0.8192,
+      "per_dataset_lodo_acc": {
+        "alpaca": 0.76,
+        "cnn_dailymail": 0.08,
+        "dolly_15k": 0.64,
+        "gsm8k": 1.0,
+        "hendrycks_math": 1.0,
+        "humaneval": 1.0,
+        "longbench_v2": 0.76,
+        "mbpp": 1.0,
+        "mmlu": 0.64,
+        "nq_open": 0.92,
+        "qmsum": 0.64,
+        "trivia_qa": 1.0
+      }
+    },
+    "mf_plus_decider_legacy_10d": {
+      "n_features": 10,
+      "p50_latency_ms": 358.21,
+      "lodo_acc": 0.4587,
+      "lodo_macro_f1": 0.4548,
+      "set_a_to_set_b_acc": 0.52,
+      "set_a_to_set_b_f1": 0.4781,
+      "set_b_to_set_a_acc": 0.596,
+      "set_b_to_set_a_f1": 0.5548,
+      "per_dataset_lodo_acc": {
+        "alpaca": 0.72,
+        "cnn_dailymail": 0.4,
+        "dolly_15k": 0.72,
+        "gsm8k": 0.38,
+        "hendrycks_math": 0.32,
+        "humaneval": 0.02,
+        "longbench_v2": 0.92,
+        "mbpp": 0.0,
+        "mmlu": 0.2,
+        "nq_open": 0.8,
+        "qmsum": 0.16,
+        "trivia_qa": 0.92
+      }
+    },
+    "mf_plus_decider_8axis_14d": {
+      "n_features": 14,
+      "p50_latency_ms": 358.21,
+      "lodo_acc": 0.8027,
+      "lodo_macro_f1": 0.8057,
+      "set_a_to_set_b_acc": 0.72,
+      "set_a_to_set_b_f1": 0.7203,
+      "set_b_to_set_a_acc": 0.912,
+      "set_b_to_set_a_f1": 0.9092,
+      "per_dataset_lodo_acc": {
+        "alpaca": 0.64,
+        "cnn_dailymail": 0.84,
+        "dolly_15k": 0.64,
+        "gsm8k": 1.0,
+        "hendrycks_math": 0.8,
+        "humaneval": 1.0,
+        "longbench_v2": 0.98,
+        "mbpp": 0.2,
+        "mmlu": 0.52,
+        "nq_open": 0.84,
+        "qmsum": 0.6,
+        "trivia_qa": 1.0
+      }
+    },
+    "nvidia_plus_decider_8axis_27d": {
+      "n_features": 27,
+      "p50_latency_ms": 363.04,
+      "lodo_acc": 0.6267,
+      "lodo_macro_f1": 0.6207,
+      "set_a_to_set_b_acc": 0.736,
+      "set_a_to_set_b_f1": 0.7379,
+      "set_b_to_set_a_acc": 0.632,
+      "set_b_to_set_a_f1": 0.6088,
+      "per_dataset_lodo_acc": {
+        "alpaca": 0.76,
+        "cnn_dailymail": 0.0,
+        "dolly_15k": 0.64,
+        "gsm8k": 1.0,
+        "hendrycks_math": 0.4,
+        "humaneval": 0.9,
+        "longbench_v2": 0.14,
+        "mbpp": 0.8,
+        "mmlu": 0.4,
+        "nq_open": 0.84,
+        "qmsum": 0.48,
+        "trivia_qa": 1.0
+      }
+    },
+    "fused_all_33d": {
+      "n_features": 33,
+      "p50_latency_ms": 363.04,
+      "lodo_acc": 0.728,
+      "lodo_macro_f1": 0.7269,
+      "set_a_to_set_b_acc": 0.76,
+      "set_a_to_set_b_f1": 0.7641,
+      "set_b_to_set_a_acc": 0.732,
+      "set_b_to_set_a_f1": 0.7197,
+      "per_dataset_lodo_acc": {
+        "alpaca": 0.76,
+        "cnn_dailymail": 0.04,
+        "dolly_15k": 0.68,
+        "gsm8k": 1.0,
+        "hendrycks_math": 0.52,
+        "humaneval": 0.94,
+        "longbench_v2": 0.86,
+        "mbpp": 0.72,
+        "mmlu": 0.44,
+        "nq_open": 0.88,
+        "qmsum": 0.28,
+        "trivia_qa": 1.0
+      }
+    }
+  },
+  "zero_shot_summary": {
+    "zs_nvidia_centered": {
+      "all_12ds_acc": 0.8507,
+      "all_12ds_macro_f1": 0.8538,
+      "set_a_7ds_acc": 0.908,
+      "set_a_7ds_macro_f1": 0.9082,
+      "set_b_ood_5ds_acc": 0.736,
+      "set_b_ood_5ds_macro_f1": 0.7363,
+      "per_dataset_acc": {
+        "alpaca": 0.84,
+        "cnn_dailymail": 0.96,
+        "dolly_15k": 0.4,
+        "gsm8k": 0.96,
+        "hendrycks_math": 0.64,
+        "humaneval": 0.9,
+        "longbench_v2": 1.0,
+        "mbpp": 0.64,
+        "mmlu": 0.72,
+        "nq_open": 0.84,
+        "qmsum": 1.0,
+        "trivia_qa": 1.0
+      }
+    },
+    "zs_decider_8axis_pure": {
+      "all_12ds_acc": 0.9467,
+      "all_12ds_macro_f1": 0.946,
+      "set_a_7ds_acc": 0.948,
+      "set_a_7ds_macro_f1": 0.9474,
+      "set_b_ood_5ds_acc": 0.944,
+      "set_b_ood_5ds_macro_f1": 0.9434,
+      "per_dataset_acc": {
+        "alpaca": 0.84,
+        "cnn_dailymail": 0.96,
+        "dolly_15k": 0.76,
+        "gsm8k": 1.0,
+        "hendrycks_math": 1.0,
+        "humaneval": 1.0,
+        "longbench_v2": 1.0,
+        "mbpp": 1.0,
+        "mmlu": 0.72,
+        "nq_open": 0.96,
+        "qmsum": 1.0,
+        "trivia_qa": 0.96
+      }
+    },
+    "zs_fused_decider_nvidia": {
+      "all_12ds_acc": 0.9307,
+      "all_12ds_macro_f1": 0.9301,
+      "set_a_7ds_acc": 0.948,
+      "set_a_7ds_macro_f1": 0.9475,
+      "set_b_ood_5ds_acc": 0.896,
+      "set_b_ood_5ds_macro_f1": 0.8934,
+      "per_dataset_acc": {
+        "alpaca": 0.8,
+        "cnn_dailymail": 0.96,
+        "dolly_15k": 0.6,
+        "gsm8k": 1.0,
+        "hendrycks_math": 1.0,
+        "humaneval": 1.0,
+        "longbench_v2": 1.0,
+        "mbpp": 0.88,
+        "mmlu": 0.76,
+        "nq_open": 0.96,
+        "qmsum": 1.0,
+        "trivia_qa": 1.0
+      }
+    }
+  },
+  "single_feature_ood_ranking": [
+    {
+      "feature": "mf:zlib_compression_ratio",
+      "family": "model_free",
+      "single_lodo_macro_f1": 0.2614,
+      "single_lodo_acc": 0.2933,
+      "mutual_info": 0.6039,
+      "kruskal_h": 213.64
+    },
+    {
+      "feature": "mf:log10_chars",
+      "family": "model_free",
+      "single_lodo_macro_f1": 0.2112,
+      "single_lodo_acc": 0.216,
+      "mutual_info": 0.7712,
+      "kruskal_h": 208.28
+    },
+    {
+      "feature": "mf:log10_words",
+      "family": "model_free",
+      "single_lodo_macro_f1": 0.2105,
+      "single_lodo_acc": 0.2187,
+      "mutual_info": 0.7579,
+      "kruskal_h": 205.08
+    },
+    {
+      "feature": "dec:quantitative_calculation",
+      "family": "decider_8axis",
+      "single_lodo_macro_f1": 0.2057,
+      "single_lodo_acc": 0.2213,
+      "mutual_info": 0.6677,
+      "kruskal_h": 262.52
+    },
+    {
+      "feature": "dec:executable_formal_output",
+      "family": "decider_8axis",
+      "single_lodo_macro_f1": 0.1974,
+      "single_lodo_acc": 0.2,
+      "mutual_info": 0.5941,
+      "kruskal_h": 203.75
+    },
+    {
+      "feature": "nv:Code Generation",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.1772,
+      "single_lodo_acc": 0.176,
+      "mutual_info": 0.5257,
+      "kruskal_h": 209.08
+    },
+    {
+      "feature": "nv:reasoning",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.171,
+      "single_lodo_acc": 0.1653,
+      "mutual_info": 0.6189,
+      "kruskal_h": 221.16
+    },
+    {
+      "feature": "dec:open_ended_creativity",
+      "family": "decider_8axis",
+      "single_lodo_macro_f1": 0.1589,
+      "single_lodo_acc": 0.1547,
+      "mutual_info": 0.7327,
+      "kruskal_h": 268.73
+    },
+    {
+      "feature": "dec:reasoning_complexity",
+      "family": "decider_8axis",
+      "single_lodo_macro_f1": 0.135,
+      "single_lodo_acc": 0.144,
+      "mutual_info": 0.7615,
+      "kruskal_h": 259.92
+    },
+    {
+      "feature": "dec:expected_output_length_log10",
+      "family": "decider_8axis",
+      "single_lodo_macro_f1": 0.1257,
+      "single_lodo_acc": 0.1467,
+      "mutual_info": 0.2454,
+      "kruskal_h": 111.1
+    },
+    {
+      "feature": "dec:exactness_sensitivity",
+      "family": "decider_8axis",
+      "single_lodo_macro_f1": 0.1247,
+      "single_lodo_acc": 0.128,
+      "mutual_info": 0.7056,
+      "kruskal_h": 288.51
+    },
+    {
+      "feature": "dec:long_context_dependency",
+      "family": "decider_8axis",
+      "single_lodo_macro_f1": 0.1243,
+      "single_lodo_acc": 0.1227,
+      "mutual_info": 0.5101,
+      "kruskal_h": 164.27
+    },
+    {
+      "feature": "nv:domain_knowledge",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.1233,
+      "single_lodo_acc": 0.1387,
+      "mutual_info": 0.4282,
+      "kruskal_h": 189.84
+    },
+    {
+      "feature": "nv:Open QA",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.1226,
+      "single_lodo_acc": 0.136,
+      "mutual_info": 0.4849,
+      "kruskal_h": 176.35
+    },
+    {
+      "feature": "mf:shannon_byte_entropy",
+      "family": "model_free",
+      "single_lodo_macro_f1": 0.1063,
+      "single_lodo_acc": 0.128,
+      "mutual_info": 0.3203,
+      "kruskal_h": 112.97
+    },
+    {
+      "feature": "nv:creativity_scope",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0813,
+      "single_lodo_acc": 0.0667,
+      "mutual_info": 0.182,
+      "kruskal_h": 117.57
+    },
+    {
+      "feature": "dec:context_grounded_synthesis",
+      "family": "decider_8axis",
+      "single_lodo_macro_f1": 0.0742,
+      "single_lodo_acc": 0.0747,
+      "mutual_info": 0.7377,
+      "kruskal_h": 151.37
+    },
+    {
+      "feature": "nv:Rewrite",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0653,
+      "single_lodo_acc": 0.072,
+      "mutual_info": 0.2813,
+      "kruskal_h": 128.17
+    },
+    {
+      "feature": "nv:Brainstorming",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0469,
+      "single_lodo_acc": 0.04,
+      "mutual_info": 0.1976,
+      "kruskal_h": 47.88
+    },
+    {
+      "feature": "mf:chars_per_word",
+      "family": "model_free",
+      "single_lodo_macro_f1": 0.0221,
+      "single_lodo_acc": 0.0267,
+      "mutual_info": 0.2038,
+      "kruskal_h": 78.81
+    },
+    {
+      "feature": "nv:constraint_ct",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0151,
+      "single_lodo_acc": 0.016,
+      "mutual_info": 0.2484,
+      "kruskal_h": 88.42
+    },
+    {
+      "feature": "nv:Text Generation",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0125,
+      "single_lodo_acc": 0.0107,
+      "mutual_info": 0.366,
+      "kruskal_h": 170.01
+    },
+    {
+      "feature": "mf:newline_per_word",
+      "family": "model_free",
+      "single_lodo_macro_f1": 0.0103,
+      "single_lodo_acc": 0.0107,
+      "mutual_info": 0.4918,
+      "kruskal_h": 123.42
+    },
+    {
+      "feature": "nv:Chatbot",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0071,
+      "single_lodo_acc": 0.0053,
+      "mutual_info": 0.3029,
+      "kruskal_h": 146.91
+    },
+    {
+      "feature": "nv:Closed QA",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0063,
+      "single_lodo_acc": 0.0053,
+      "mutual_info": 0.4298,
+      "kruskal_h": 191.41
+    },
+    {
+      "feature": "nv:Extraction",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0062,
+      "single_lodo_acc": 0.0107,
+      "mutual_info": 0.115,
+      "kruskal_h": 32.15
+    },
+    {
+      "feature": "nv:Summarization",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0036,
+      "single_lodo_acc": 0.0027,
+      "mutual_info": 0.3982,
+      "kruskal_h": 130.32
+    },
+    {
+      "feature": "nv:Unknown",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0,
+      "single_lodo_acc": 0.0,
+      "mutual_info": 0.3036,
+      "kruskal_h": 103.78
+    },
+    {
+      "feature": "nv:Classification",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0,
+      "single_lodo_acc": 0.0,
+      "mutual_info": 0.2769,
+      "kruskal_h": 116.62
+    },
+    {
+      "feature": "nv:Other",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0,
+      "single_lodo_acc": 0.0,
+      "mutual_info": 0.1687,
+      "kruskal_h": 56.19
+    },
+    {
+      "feature": "nv:contextual_knowledge",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0,
+      "single_lodo_acc": 0.0,
+      "mutual_info": 0.1599,
+      "kruskal_h": 50.13
+    },
+    {
+      "feature": "nv:number_of_few_shots",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0,
+      "single_lodo_acc": 0.0,
+      "mutual_info": 0.1013,
+      "kruskal_h": 24.94
+    },
+    {
+      "feature": "nv:no_label_reason",
+      "family": "nvidia_local",
+      "single_lodo_macro_f1": 0.0,
+      "single_lodo_acc": 0.0,
+      "mutual_info": 0.0,
+      "kruskal_h": 0.0
+    }
+  ],
+  "multivariate_importance": {
+    "mf_plus_decider_8axis_14d": [
+      {
+        "feature": "dec:executable_formal_output",
+        "lofo_f1_drop": 0.2117,
+        "ood_perm_f1_drop": 0.0003,
+        "ood_perm_std": 0.0009,
+        "lofo_f1_without": 0.594
+      },
+      {
+        "feature": "mf:chars_per_word",
+        "lofo_f1_drop": -0.007,
+        "ood_perm_f1_drop": -0.0002,
+        "ood_perm_std": 0.0044,
+        "lofo_f1_without": 0.8127
+      },
+      {
+        "feature": "dec:reasoning_complexity",
+        "lofo_f1_drop": -0.0109,
+        "ood_perm_f1_drop": -0.0009,
+        "ood_perm_std": 0.0033,
+        "lofo_f1_without": 0.8166
+      },
+      {
+        "feature": "dec:context_grounded_synthesis",
+        "lofo_f1_drop": 0.0457,
+        "ood_perm_f1_drop": -0.001,
+        "ood_perm_std": 0.0032,
+        "lofo_f1_without": 0.76
+      },
+      {
+        "feature": "mf:shannon_byte_entropy",
+        "lofo_f1_drop": -0.0204,
+        "ood_perm_f1_drop": -0.0034,
+        "ood_perm_std": 0.0048,
+        "lofo_f1_without": 0.8261
+      },
+      {
+        "feature": "dec:long_context_dependency",
+        "lofo_f1_drop": -0.011,
+        "ood_perm_f1_drop": -0.0043,
+        "ood_perm_std": 0.0021,
+        "lofo_f1_without": 0.8167
+      },
+      {
+        "feature": "dec:expected_output_length_log10",
+        "lofo_f1_drop": -0.0184,
+        "ood_perm_f1_drop": -0.0043,
+        "ood_perm_std": 0.0036,
+        "lofo_f1_without": 0.8241
+      },
+      {
+        "feature": "mf:zlib_compression_ratio",
+        "lofo_f1_drop": -0.0204,
+        "ood_perm_f1_drop": -0.005,
+        "ood_perm_std": 0.0033,
+        "lofo_f1_without": 0.8261
+      },
+      {
+        "feature": "dec:quantitative_calculation",
+        "lofo_f1_drop": 0.0078,
+        "ood_perm_f1_drop": -0.0052,
+        "ood_perm_std": 0.0033,
+        "lofo_f1_without": 0.7979
+      },
+      {
+        "feature": "mf:log10_words",
+        "lofo_f1_drop": 0.0088,
+        "ood_perm_f1_drop": -0.0053,
+        "ood_perm_std": 0.0041,
+        "lofo_f1_without": 0.7969
+      },
+      {
+        "feature": "mf:log10_chars",
+        "lofo_f1_drop": 0.0087,
+        "ood_perm_f1_drop": -0.0059,
+        "ood_perm_std": 0.0031,
+        "lofo_f1_without": 0.797
+      },
+      {
+        "feature": "dec:exactness_sensitivity",
+        "lofo_f1_drop": -0.0057,
+        "ood_perm_f1_drop": -0.0069,
+        "ood_perm_std": 0.0011,
+        "lofo_f1_without": 0.8114
+      },
+      {
+        "feature": "dec:open_ended_creativity",
+        "lofo_f1_drop": 0.0443,
+        "ood_perm_f1_drop": -0.0094,
+        "ood_perm_std": 0.0041,
+        "lofo_f1_without": 0.7614
+      },
+      {
+        "feature": "mf:newline_per_word",
+        "lofo_f1_drop": -0.0214,
+        "ood_perm_f1_drop": -0.0125,
+        "ood_perm_std": 0.0058,
+        "lofo_f1_without": 0.8271
+      }
+    ],
+    "mf_plus_nvidia_25d": [
+      {
+        "feature": "nv:Open QA",
+        "lofo_f1_drop": 0.0126,
+        "ood_perm_f1_drop": 0.0187,
+        "ood_perm_std": 0.0094,
+        "lofo_f1_without": 0.5856
+      },
+      {
+        "feature": "mf:zlib_compression_ratio",
+        "lofo_f1_drop": -0.0097,
+        "ood_perm_f1_drop": 0.0173,
+        "ood_perm_std": 0.0072,
+        "lofo_f1_without": 0.6079
+      },
+      {
+        "feature": "mf:newline_per_word",
+        "lofo_f1_drop": -0.0214,
+        "ood_perm_f1_drop": 0.0157,
+        "ood_perm_std": 0.0073,
+        "lofo_f1_without": 0.6196
+      },
+      {
+        "feature": "nv:creativity_scope",
+        "lofo_f1_drop": 0.0162,
+        "ood_perm_f1_drop": 0.0155,
+        "ood_perm_std": 0.0034,
+        "lofo_f1_without": 0.582
+      },
+      {
+        "feature": "mf:log10_chars",
+        "lofo_f1_drop": 0.0353,
+        "ood_perm_f1_drop": 0.0138,
+        "ood_perm_std": 0.0061,
+        "lofo_f1_without": 0.5629
+      },
+      {
+        "feature": "mf:chars_per_word",
+        "lofo_f1_drop": 0.0095,
+        "ood_perm_f1_drop": 0.0137,
+        "ood_perm_std": 0.006,
+        "lofo_f1_without": 0.5887
+      },
+      {
+        "feature": "nv:Extraction",
+        "lofo_f1_drop": 0.0008,
+        "ood_perm_f1_drop": 0.0136,
+        "ood_perm_std": 0.0073,
+        "lofo_f1_without": 0.5974
+      },
+      {
+        "feature": "nv:Brainstorming",
+        "lofo_f1_drop": 0.0259,
+        "ood_perm_f1_drop": 0.0123,
+        "ood_perm_std": 0.0041,
+        "lofo_f1_without": 0.5723
+      },
+      {
+        "feature": "mf:log10_words",
+        "lofo_f1_drop": 0.0358,
+        "ood_perm_f1_drop": 0.0113,
+        "ood_perm_std": 0.0069,
+        "lofo_f1_without": 0.5624
+      },
+      {
+        "feature": "nv:Unknown",
+        "lofo_f1_drop": -0.0071,
+        "ood_perm_f1_drop": 0.0113,
+        "ood_perm_std": 0.005,
+        "lofo_f1_without": 0.6053
+      },
+      {
+        "feature": "nv:reasoning",
+        "lofo_f1_drop": 0.1317,
+        "ood_perm_f1_drop": 0.011,
+        "ood_perm_std": 0.005,
+        "lofo_f1_without": 0.4665
+      },
+      {
+        "feature": "mf:shannon_byte_entropy",
+        "lofo_f1_drop": -0.0072,
+        "ood_perm_f1_drop": 0.0097,
+        "ood_perm_std": 0.0032,
+        "lofo_f1_without": 0.6054
+      },
+      {
+        "feature": "nv:Other",
+        "lofo_f1_drop": -0.0036,
+        "ood_perm_f1_drop": 0.0092,
+        "ood_perm_std": 0.0056,
+        "lofo_f1_without": 0.6018
+      },
+      {
+        "feature": "nv:contextual_knowledge",
+        "lofo_f1_drop": -0.0205,
+        "ood_perm_f1_drop": 0.0082,
+        "ood_perm_std": 0.0038,
+        "lofo_f1_without": 0.6187
+      },
+      {
+        "feature": "nv:domain_knowledge",
+        "lofo_f1_drop": 0.0048,
+        "ood_perm_f1_drop": 0.004,
+        "ood_perm_std": 0.0064,
+        "lofo_f1_without": 0.5934
+      },
+      {
+        "feature": "nv:constraint_ct",
+        "lofo_f1_drop": 0.016,
+        "ood_perm_f1_drop": 0.0026,
+        "ood_perm_std": 0.003,
+        "lofo_f1_without": 0.5822
+      },
+      {
+        "feature": "nv:number_of_few_shots",
+        "lofo_f1_drop": -0.0079,
+        "ood_perm_f1_drop": 0.0018,
+        "ood_perm_std": 0.0041,
+        "lofo_f1_without": 0.6061
+      },
+      {
+        "feature": "nv:no_label_reason",
+        "lofo_f1_drop": 0.0,
+        "ood_perm_f1_drop": 0.0,
+        "ood_perm_std": 0.0,
+        "lofo_f1_without": 0.5982
+      },
+      {
+        "feature": "nv:Classification",
+        "lofo_f1_drop": -0.0066,
+        "ood_perm_f1_drop": -0.002,
+        "ood_perm_std": 0.0067,
+        "lofo_f1_without": 0.6048
+      },
+      {
+        "feature": "nv:Closed QA",
+        "lofo_f1_drop": -0.0083,
+        "ood_perm_f1_drop": -0.0023,
+        "ood_perm_std": 0.0045,
+        "lofo_f1_without": 0.6065
+      },
+      {
+        "feature": "nv:Summarization",
+        "lofo_f1_drop": -0.0065,
+        "ood_perm_f1_drop": -0.0036,
+        "ood_perm_std": 0.0061,
+        "lofo_f1_without": 0.6047
+      },
+      {
+        "feature": "nv:Text Generation",
+        "lofo_f1_drop": -0.004,
+        "ood_perm_f1_drop": -0.0043,
+        "ood_perm_std": 0.0047,
+        "lofo_f1_without": 0.6022
+      },
+      {
+        "feature": "nv:Rewrite",
+        "lofo_f1_drop": 0.0035,
+        "ood_perm_f1_drop": -0.0047,
+        "ood_perm_std": 0.0067,
+        "lofo_f1_without": 0.5947
+      },
+      {
+        "feature": "nv:Code Generation",
+        "lofo_f1_drop": 0.0379,
+        "ood_perm_f1_drop": -0.0065,
+        "ood_perm_std": 0.0046,
+        "lofo_f1_without": 0.5603
+      },
+      {
+        "feature": "nv:Chatbot",
+        "lofo_f1_drop": 0.0083,
+        "ood_perm_f1_drop": -0.0069,
+        "ood_perm_std": 0.0051,
+        "lofo_f1_without": 0.5899
+      }
+    ],
+    "fused_all_33d": [
+      {
+        "feature": "mf:zlib_compression_ratio",
+        "lofo_f1_drop": 0.0055,
+        "ood_perm_f1_drop": 0.0097,
+        "ood_perm_std": 0.0037,
+        "lofo_f1_without": 0.7214
+      },
+      {
+        "feature": "nv:Extraction",
+        "lofo_f1_drop": 0.0023,
+        "ood_perm_f1_drop": 0.0088,
+        "ood_perm_std": 0.0028,
+        "lofo_f1_without": 0.7246
+      },
+      {
+        "feature": "mf:chars_per_word",
+        "lofo_f1_drop": 0.0127,
+        "ood_perm_f1_drop": 0.0085,
+        "ood_perm_std": 0.0073,
+        "lofo_f1_without": 0.7142
+      },
+      {
+        "feature": "mf:shannon_byte_entropy",
+        "lofo_f1_drop": 0.0001,
+        "ood_perm_f1_drop": 0.0056,
+        "ood_perm_std": 0.0072,
+        "lofo_f1_without": 0.7268
+      },
+      {
+        "feature": "mf:newline_per_word",
+        "lofo_f1_drop": -0.0123,
+        "ood_perm_f1_drop": 0.0047,
+        "ood_perm_std": 0.0043,
+        "lofo_f1_without": 0.7392
+      },
+      {
+        "feature": "nv:Other",
+        "lofo_f1_drop": -0.0021,
+        "ood_perm_f1_drop": 0.0042,
+        "ood_perm_std": 0.0024,
+        "lofo_f1_without": 0.729
+      },
+      {
+        "feature": "dec:quantitative_calculation",
+        "lofo_f1_drop": 0.021,
+        "ood_perm_f1_drop": 0.0041,
+        "ood_perm_std": 0.0031,
+        "lofo_f1_without": 0.7059
+      },
+      {
+        "feature": "nv:Classification",
+        "lofo_f1_drop": 0.0,
+        "ood_perm_f1_drop": 0.0034,
+        "ood_perm_std": 0.0033,
+        "lofo_f1_without": 0.7269
+      },
+      {
+        "feature": "dec:long_context_dependency",
+        "lofo_f1_drop": -0.0042,
+        "ood_perm_f1_drop": 0.0032,
+        "ood_perm_std": 0.0022,
+        "lofo_f1_without": 0.7311
+      },
+      {
+        "feature": "dec:exactness_sensitivity",
+        "lofo_f1_drop": -0.0185,
+        "ood_perm_f1_drop": 0.0027,
+        "ood_perm_std": 0.0064,
+        "lofo_f1_without": 0.7454
+      },
+      {
+        "feature": "nv:Closed QA",
+        "lofo_f1_drop": -0.0087,
+        "ood_perm_f1_drop": 0.0022,
+        "ood_perm_std": 0.0037,
+        "lofo_f1_without": 0.7356
+      },
+      {
+        "feature": "dec:context_grounded_synthesis",
+        "lofo_f1_drop": 0.0001,
+        "ood_perm_f1_drop": 0.002,
+        "ood_perm_std": 0.0051,
+        "lofo_f1_without": 0.7268
+      },
+      {
+        "feature": "mf:log10_chars",
+        "lofo_f1_drop": 0.0304,
+        "ood_perm_f1_drop": 0.0016,
+        "ood_perm_std": 0.0045,
+        "lofo_f1_without": 0.6965
+      },
+      {
+        "feature": "nv:reasoning",
+        "lofo_f1_drop": 0.0096,
+        "ood_perm_f1_drop": 0.0014,
+        "ood_perm_std": 0.0045,
+        "lofo_f1_without": 0.7173
+      },
+      {
+        "feature": "nv:contextual_knowledge",
+        "lofo_f1_drop": -0.0054,
+        "ood_perm_f1_drop": 0.0014,
+        "ood_perm_std": 0.0043,
+        "lofo_f1_without": 0.7323
+      },
+      {
+        "feature": "dec:executable_formal_output",
+        "lofo_f1_drop": 0.0429,
+        "ood_perm_f1_drop": 0.0012,
+        "ood_perm_std": 0.0015,
+        "lofo_f1_without": 0.684
+      },
+      {
+        "feature": "nv:Unknown",
+        "lofo_f1_drop": 0.013,
+        "ood_perm_f1_drop": 0.0011,
+        "ood_perm_std": 0.0042,
+        "lofo_f1_without": 0.7139
+      },
+      {
+        "feature": "nv:domain_knowledge",
+        "lofo_f1_drop": -0.0125,
+        "ood_perm_f1_drop": 0.0005,
+        "ood_perm_std": 0.0067,
+        "lofo_f1_without": 0.7394
+      },
+      {
+        "feature": "mf:log10_words",
+        "lofo_f1_drop": 0.0301,
+        "ood_perm_f1_drop": 0.0004,
+        "ood_perm_std": 0.0036,
+        "lofo_f1_without": 0.6968
+      },
+      {
+        "feature": "nv:constraint_ct",
+        "lofo_f1_drop": -0.0006,
+        "ood_perm_f1_drop": 0.0003,
+        "ood_perm_std": 0.0045,
+        "lofo_f1_without": 0.7275
+      },
+      {
+        "feature": "nv:no_label_reason",
+        "lofo_f1_drop": 0.0,
+        "ood_perm_f1_drop": -0.0,
+        "ood_perm_std": 0.0,
+        "lofo_f1_without": 0.7269
+      },
+      {
+        "feature": "nv:creativity_scope",
+        "lofo_f1_drop": -0.0031,
+        "ood_perm_f1_drop": -0.0003,
+        "ood_perm_std": 0.0026,
+        "lofo_f1_without": 0.73
+      },
+      {
+        "feature": "nv:Rewrite",
+        "lofo_f1_drop": -0.0085,
+        "ood_perm_f1_drop": -0.0009,
+        "ood_perm_std": 0.005,
+        "lofo_f1_without": 0.7354
+      },
+      {
+        "feature": "dec:reasoning_complexity",
+        "lofo_f1_drop": 0.0023,
+        "ood_perm_f1_drop": -0.0015,
+        "ood_perm_std": 0.006,
+        "lofo_f1_without": 0.7246
+      },
+      {
+        "feature": "nv:Chatbot",
+        "lofo_f1_drop": 0.0008,
+        "ood_perm_f1_drop": -0.0015,
+        "ood_perm_std": 0.0029,
+        "lofo_f1_without": 0.7261
+      },
+      {
+        "feature": "nv:Text Generation",
+        "lofo_f1_drop": -0.0041,
+        "ood_perm_f1_drop": -0.0019,
+        "ood_perm_std": 0.0025,
+        "lofo_f1_without": 0.731
+      },
+      {
+        "feature": "dec:expected_output_length_log10",
+        "lofo_f1_drop": -0.0029,
+        "ood_perm_f1_drop": -0.0031,
+        "ood_perm_std": 0.0059,
+        "lofo_f1_without": 0.7298
+      },
+      {
+        "feature": "nv:number_of_few_shots",
+        "lofo_f1_drop": -0.0056,
+        "ood_perm_f1_drop": -0.0044,
+        "ood_perm_std": 0.0024,
+        "lofo_f1_without": 0.7325
+      },
+      {
+        "feature": "nv:Brainstorming",
+        "lofo_f1_drop": 0.016,
+        "ood_perm_f1_drop": -0.0047,
+        "ood_perm_std": 0.005,
+        "lofo_f1_without": 0.7109
+      },
+      {
+        "feature": "nv:Code Generation",
+        "lofo_f1_drop": -0.0027,
+        "ood_perm_f1_drop": -0.0052,
+        "ood_perm_std": 0.0051,
+        "lofo_f1_without": 0.7296
+      },
+      {
+        "feature": "nv:Open QA",
+        "lofo_f1_drop": -0.0027,
+        "ood_perm_f1_drop": -0.007,
+        "ood_perm_std": 0.0037,
+        "lofo_f1_without": 0.7296
+      },
+      {
+        "feature": "nv:Summarization",
+        "lofo_f1_drop": -0.0148,
+        "ood_perm_f1_drop": -0.0079,
+        "ood_perm_std": 0.003,
+        "lofo_f1_without": 0.7417
+      },
+      {
+        "feature": "dec:open_ended_creativity",
+        "lofo_f1_drop": 0.0084,
+        "ood_perm_f1_drop": -0.0108,
+        "ood_perm_std": 0.0041,
+        "lofo_f1_without": 0.7185
+      }
+    ]
+  },
+  "greedy_forward_cores": {
+    "offline_mf_nvidia_core": [
+      {
+        "k": 1,
+        "added_feature": "mf:zlib_compression_ratio",
+        "lodo_macro_f1": 0.2614,
+        "lodo_acc": 0.2933,
+        "marginal_gain": 0.2614,
+        "selected_features": [
+          "mf:zlib_compression_ratio"
+        ]
+      },
+      {
+        "k": 2,
+        "added_feature": "nv:Code Generation",
+        "lodo_macro_f1": 0.4391,
+        "lodo_acc": 0.448,
+        "marginal_gain": 0.1777,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "nv:Code Generation"
+        ]
+      },
+      {
+        "k": 3,
+        "added_feature": "nv:reasoning",
+        "lodo_macro_f1": 0.5645,
+        "lodo_acc": 0.5653,
+        "marginal_gain": 0.1254,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "nv:Code Generation",
+          "nv:reasoning"
+        ]
+      },
+      {
+        "k": 4,
+        "added_feature": "nv:Open QA",
+        "lodo_macro_f1": 0.7524,
+        "lodo_acc": 0.7547,
+        "marginal_gain": 0.1879,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "nv:Code Generation",
+          "nv:reasoning",
+          "nv:Open QA"
+        ]
+      },
+      {
+        "k": 5,
+        "added_feature": "mf:log10_words",
+        "lodo_macro_f1": 0.7908,
+        "lodo_acc": 0.7893,
+        "marginal_gain": 0.0384,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "nv:Code Generation",
+          "nv:reasoning",
+          "nv:Open QA",
+          "mf:log10_words"
+        ]
+      },
+      {
+        "k": 6,
+        "added_feature": "nv:constraint_ct",
+        "lodo_macro_f1": 0.7918,
+        "lodo_acc": 0.7893,
+        "marginal_gain": 0.001,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "nv:Code Generation",
+          "nv:reasoning",
+          "nv:Open QA",
+          "mf:log10_words",
+          "nv:constraint_ct"
+        ]
+      },
+      {
+        "k": 7,
+        "added_feature": "nv:no_label_reason",
+        "lodo_macro_f1": 0.7918,
+        "lodo_acc": 0.7893,
+        "marginal_gain": 0.0,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "nv:Code Generation",
+          "nv:reasoning",
+          "nv:Open QA",
+          "mf:log10_words",
+          "nv:constraint_ct",
+          "nv:no_label_reason"
+        ]
+      },
+      {
+        "k": 8,
+        "added_feature": "mf:log10_chars",
+        "lodo_macro_f1": 0.7893,
+        "lodo_acc": 0.7867,
+        "marginal_gain": -0.0025,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "nv:Code Generation",
+          "nv:reasoning",
+          "nv:Open QA",
+          "mf:log10_words",
+          "nv:constraint_ct",
+          "nv:no_label_reason",
+          "mf:log10_chars"
+        ]
+      }
+    ],
+    "decider_mf_core": [
+      {
+        "k": 1,
+        "added_feature": "mf:zlib_compression_ratio",
+        "lodo_macro_f1": 0.2614,
+        "lodo_acc": 0.2933,
+        "marginal_gain": 0.2614,
+        "selected_features": [
+          "mf:zlib_compression_ratio"
+        ]
+      },
+      {
+        "k": 2,
+        "added_feature": "dec:executable_formal_output",
+        "lodo_macro_f1": 0.4696,
+        "lodo_acc": 0.48,
+        "marginal_gain": 0.2082,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output"
+        ]
+      },
+      {
+        "k": 3,
+        "added_feature": "dec:reasoning_complexity",
+        "lodo_macro_f1": 0.6766,
+        "lodo_acc": 0.704,
+        "marginal_gain": 0.207,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity"
+        ]
+      },
+      {
+        "k": 4,
+        "added_feature": "dec:open_ended_creativity",
+        "lodo_macro_f1": 0.8459,
+        "lodo_acc": 0.8453,
+        "marginal_gain": 0.1693,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity",
+          "dec:open_ended_creativity"
+        ]
+      },
+      {
+        "k": 5,
+        "added_feature": "mf:log10_words",
+        "lodo_macro_f1": 0.8646,
+        "lodo_acc": 0.864,
+        "marginal_gain": 0.0187,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity",
+          "dec:open_ended_creativity",
+          "mf:log10_words"
+        ]
+      },
+      {
+        "k": 6,
+        "added_feature": "dec:context_grounded_synthesis",
+        "lodo_macro_f1": 0.8856,
+        "lodo_acc": 0.8853,
+        "marginal_gain": 0.021,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity",
+          "dec:open_ended_creativity",
+          "mf:log10_words",
+          "dec:context_grounded_synthesis"
+        ]
+      },
+      {
+        "k": 7,
+        "added_feature": "dec:quantitative_calculation",
+        "lodo_macro_f1": 0.8892,
+        "lodo_acc": 0.888,
+        "marginal_gain": 0.0036,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity",
+          "dec:open_ended_creativity",
+          "mf:log10_words",
+          "dec:context_grounded_synthesis",
+          "dec:quantitative_calculation"
+        ]
+      },
+      {
+        "k": 8,
+        "added_feature": "mf:log10_chars",
+        "lodo_macro_f1": 0.8866,
+        "lodo_acc": 0.8853,
+        "marginal_gain": -0.0026,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity",
+          "dec:open_ended_creativity",
+          "mf:log10_words",
+          "dec:context_grounded_synthesis",
+          "dec:quantitative_calculation",
+          "mf:log10_chars"
+        ]
+      }
+    ],
+    "fused_core": [
+      {
+        "k": 1,
+        "added_feature": "mf:zlib_compression_ratio",
+        "lodo_macro_f1": 0.2614,
+        "lodo_acc": 0.2933,
+        "marginal_gain": 0.2614,
+        "selected_features": [
+          "mf:zlib_compression_ratio"
+        ]
+      },
+      {
+        "k": 2,
+        "added_feature": "dec:executable_formal_output",
+        "lodo_macro_f1": 0.4696,
+        "lodo_acc": 0.48,
+        "marginal_gain": 0.2082,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output"
+        ]
+      },
+      {
+        "k": 3,
+        "added_feature": "dec:reasoning_complexity",
+        "lodo_macro_f1": 0.6766,
+        "lodo_acc": 0.704,
+        "marginal_gain": 0.207,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity"
+        ]
+      },
+      {
+        "k": 4,
+        "added_feature": "dec:open_ended_creativity",
+        "lodo_macro_f1": 0.8459,
+        "lodo_acc": 0.8453,
+        "marginal_gain": 0.1693,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity",
+          "dec:open_ended_creativity"
+        ]
+      },
+      {
+        "k": 5,
+        "added_feature": "mf:log10_words",
+        "lodo_macro_f1": 0.8646,
+        "lodo_acc": 0.864,
+        "marginal_gain": 0.0187,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity",
+          "dec:open_ended_creativity",
+          "mf:log10_words"
+        ]
+      },
+      {
+        "k": 6,
+        "added_feature": "dec:context_grounded_synthesis",
+        "lodo_macro_f1": 0.8856,
+        "lodo_acc": 0.8853,
+        "marginal_gain": 0.021,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity",
+          "dec:open_ended_creativity",
+          "mf:log10_words",
+          "dec:context_grounded_synthesis"
+        ]
+      },
+      {
+        "k": 7,
+        "added_feature": "dec:quantitative_calculation",
+        "lodo_macro_f1": 0.8892,
+        "lodo_acc": 0.888,
+        "marginal_gain": 0.0036,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity",
+          "dec:open_ended_creativity",
+          "mf:log10_words",
+          "dec:context_grounded_synthesis",
+          "dec:quantitative_calculation"
+        ]
+      },
+      {
+        "k": 8,
+        "added_feature": "nv:no_label_reason",
+        "lodo_macro_f1": 0.8892,
+        "lodo_acc": 0.888,
+        "marginal_gain": 0.0,
+        "selected_features": [
+          "mf:zlib_compression_ratio",
+          "dec:executable_formal_output",
+          "dec:reasoning_complexity",
+          "dec:open_ended_creativity",
+          "mf:log10_words",
+          "dec:context_grounded_synthesis",
+          "dec:quantitative_calculation",
+          "nv:no_label_reason"
+        ]
+      }
+    ]
+  },
+  "pairwise_interactions": {
+    "decider_plus_modelfree": {
+      "n_pairs_tested": 91,
+      "top_synergies": [
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "dec:executable_formal_output",
+          "pair_lodo_f1": 0.5007,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.1974,
+          "synergy_delta": 0.3033,
+          "spearman_r": 0.4505
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "dec:quantitative_calculation",
+          "pair_lodo_f1": 0.456,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.2057,
+          "synergy_delta": 0.2448,
+          "spearman_r": 0.0511
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "dec:quantitative_calculation",
+          "pair_lodo_f1": 0.4509,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.2057,
+          "synergy_delta": 0.2404,
+          "spearman_r": 0.062
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "dec:quantitative_calculation",
+          "pair_lodo_f1": 0.4146,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.2057,
+          "synergy_delta": 0.2089,
+          "spearman_r": 0.8255
+        },
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "dec:executable_formal_output",
+          "pair_lodo_f1": 0.4696,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.1974,
+          "synergy_delta": 0.2082,
+          "spearman_r": -0.1729
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "dec:executable_formal_output",
+          "pair_lodo_f1": 0.4129,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1974,
+          "synergy_delta": 0.2017,
+          "spearman_r": 0.1448
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "dec:open_ended_creativity",
+          "pair_lodo_f1": 0.4121,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1589,
+          "synergy_delta": 0.2016,
+          "spearman_r": 0.0208
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "dec:open_ended_creativity",
+          "pair_lodo_f1": 0.4109,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1589,
+          "synergy_delta": 0.1997,
+          "spearman_r": 0.03
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "dec:executable_formal_output",
+          "pair_lodo_f1": 0.4074,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1974,
+          "synergy_delta": 0.1969,
+          "spearman_r": 0.1251
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "dec:exactness_sensitivity",
+          "pair_lodo_f1": 0.4005,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1247,
+          "synergy_delta": 0.19,
+          "spearman_r": -0.1698
+        },
+        {
+          "f1": "mf:newline_per_word",
+          "f2": "dec:reasoning_complexity",
+          "pair_lodo_f1": 0.3233,
+          "f1_lodo_f1": 0.0103,
+          "f2_lodo_f1": 0.135,
+          "synergy_delta": 0.1883,
+          "spearman_r": -0.0678
+        },
+        {
+          "f1": "dec:executable_formal_output",
+          "f2": "dec:context_grounded_synthesis",
+          "pair_lodo_f1": 0.3843,
+          "f1_lodo_f1": 0.1974,
+          "f2_lodo_f1": 0.0742,
+          "synergy_delta": 0.1869,
+          "spearman_r": -0.0197
+        }
+      ],
+      "top_pairs_by_f1": [
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "dec:executable_formal_output",
+          "pair_lodo_f1": 0.5007,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.1974,
+          "synergy_delta": 0.3033,
+          "spearman_r": 0.4505
+        },
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "dec:executable_formal_output",
+          "pair_lodo_f1": 0.4696,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.1974,
+          "synergy_delta": 0.2082,
+          "spearman_r": -0.1729
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "dec:quantitative_calculation",
+          "pair_lodo_f1": 0.456,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.2057,
+          "synergy_delta": 0.2448,
+          "spearman_r": 0.0511
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "dec:quantitative_calculation",
+          "pair_lodo_f1": 0.4509,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.2057,
+          "synergy_delta": 0.2404,
+          "spearman_r": 0.062
+        },
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "dec:open_ended_creativity",
+          "pair_lodo_f1": 0.425,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.1589,
+          "synergy_delta": 0.1636,
+          "spearman_r": -0.0281
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "dec:quantitative_calculation",
+          "pair_lodo_f1": 0.4146,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.2057,
+          "synergy_delta": 0.2089,
+          "spearman_r": 0.8255
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "dec:executable_formal_output",
+          "pair_lodo_f1": 0.4129,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1974,
+          "synergy_delta": 0.2017,
+          "spearman_r": 0.1448
+        },
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "dec:quantitative_calculation",
+          "pair_lodo_f1": 0.4128,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.2057,
+          "synergy_delta": 0.1514,
+          "spearman_r": -0.0897
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "dec:open_ended_creativity",
+          "pair_lodo_f1": 0.4121,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1589,
+          "synergy_delta": 0.2016,
+          "spearman_r": 0.0208
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "dec:open_ended_creativity",
+          "pair_lodo_f1": 0.4109,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1589,
+          "synergy_delta": 0.1997,
+          "spearman_r": 0.03
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "dec:executable_formal_output",
+          "pair_lodo_f1": 0.4074,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1974,
+          "synergy_delta": 0.1969,
+          "spearman_r": 0.1251
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "dec:exactness_sensitivity",
+          "pair_lodo_f1": 0.4005,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1247,
+          "synergy_delta": 0.19,
+          "spearman_r": -0.1698
+        }
+      ],
+      "top_redundant": [
+        {
+          "f1": "mf:log10_chars",
+          "f2": "mf:log10_words",
+          "pair_lodo_f1": 0.2378,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.2105,
+          "synergy_delta": 0.0266,
+          "spearman_r": 0.9912
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "mf:zlib_compression_ratio",
+          "pair_lodo_f1": 0.2851,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.2614,
+          "synergy_delta": 0.0237,
+          "spearman_r": -0.9754
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "mf:zlib_compression_ratio",
+          "pair_lodo_f1": 0.2762,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.2614,
+          "synergy_delta": 0.0148,
+          "spearman_r": -0.9653
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "dec:quantitative_calculation",
+          "pair_lodo_f1": 0.4146,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.2057,
+          "synergy_delta": 0.2089,
+          "spearman_r": 0.8255
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "dec:long_context_dependency",
+          "pair_lodo_f1": 0.24,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1243,
+          "synergy_delta": 0.0288,
+          "spearman_r": 0.8246
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "dec:long_context_dependency",
+          "pair_lodo_f1": 0.2395,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1243,
+          "synergy_delta": 0.029,
+          "spearman_r": 0.8206
+        },
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "dec:long_context_dependency",
+          "pair_lodo_f1": 0.2252,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.1243,
+          "synergy_delta": -0.0362,
+          "spearman_r": -0.8025
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "dec:context_grounded_synthesis",
+          "pair_lodo_f1": 0.2731,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.0742,
+          "synergy_delta": 0.0626,
+          "spearman_r": 0.7715
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "dec:context_grounded_synthesis",
+          "pair_lodo_f1": 0.2778,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.0742,
+          "synergy_delta": 0.0666,
+          "spearman_r": 0.7639
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "mf:shannon_byte_entropy",
+          "pair_lodo_f1": 0.2155,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1063,
+          "synergy_delta": 0.0043,
+          "spearman_r": 0.7586
+        }
+      ]
+    },
+    "nvidia_plus_modelfree": {
+      "n_pairs_tested": 91,
+      "top_synergies": [
+        {
+          "f1": "mf:log10_chars",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.4029,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.1917,
+          "spearman_r": 0.1588
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.3947,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.1842,
+          "spearman_r": 0.1263
+        },
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.4391,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.1777,
+          "spearman_r": -0.1866
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.3817,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.1705,
+          "spearman_r": -0.1102
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "nv:domain_knowledge",
+          "pair_lodo_f1": 0.381,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1233,
+          "synergy_delta": 0.1698,
+          "spearman_r": 0.0302
+        },
+        {
+          "f1": "nv:domain_knowledge",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.289,
+          "f1_lodo_f1": 0.1233,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.1657,
+          "spearman_r": -0.0965
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.376,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.1655,
+          "spearman_r": -0.0948
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "nv:domain_knowledge",
+          "pair_lodo_f1": 0.374,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1233,
+          "synergy_delta": 0.1635,
+          "spearman_r": -0.0134
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.3719,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.1614,
+          "spearman_r": -0.5031
+        },
+        {
+          "f1": "nv:reasoning",
+          "f2": "nv:domain_knowledge",
+          "pair_lodo_f1": 0.3315,
+          "f1_lodo_f1": 0.171,
+          "f2_lodo_f1": 0.1233,
+          "synergy_delta": 0.1605,
+          "spearman_r": 0.1037
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.3695,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.1583,
+          "spearman_r": -0.518
+        },
+        {
+          "f1": "nv:Code Generation",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.3348,
+          "f1_lodo_f1": 0.1772,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.1576,
+          "spearman_r": 0.1803
+        }
+      ],
+      "top_pairs_by_f1": [
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.4391,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.1777,
+          "spearman_r": -0.1866
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.4029,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.1917,
+          "spearman_r": 0.1588
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.3947,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.1842,
+          "spearman_r": 0.1263
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.3817,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.1705,
+          "spearman_r": -0.1102
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "nv:domain_knowledge",
+          "pair_lodo_f1": 0.381,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1233,
+          "synergy_delta": 0.1698,
+          "spearman_r": 0.0302
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.376,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.1655,
+          "spearman_r": -0.0948
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "nv:domain_knowledge",
+          "pair_lodo_f1": 0.374,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1233,
+          "synergy_delta": 0.1635,
+          "spearman_r": -0.0134
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.3719,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.1614,
+          "spearman_r": -0.5031
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.3695,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.1583,
+          "spearman_r": -0.518
+        },
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.3552,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.0938,
+          "spearman_r": 0.0824
+        },
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "nv:creativity_scope",
+          "pair_lodo_f1": 0.3442,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.0813,
+          "synergy_delta": 0.0828,
+          "spearman_r": 0.309
+        },
+        {
+          "f1": "nv:Code Generation",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.3348,
+          "f1_lodo_f1": 0.1772,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.1576,
+          "spearman_r": 0.1803
+        }
+      ],
+      "top_redundant": [
+        {
+          "f1": "mf:log10_chars",
+          "f2": "mf:log10_words",
+          "pair_lodo_f1": 0.2378,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.2105,
+          "synergy_delta": 0.0266,
+          "spearman_r": 0.9912
+        },
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "mf:log10_chars",
+          "pair_lodo_f1": 0.2851,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.2112,
+          "synergy_delta": 0.0237,
+          "spearman_r": -0.9754
+        },
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "mf:log10_words",
+          "pair_lodo_f1": 0.2762,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.2105,
+          "synergy_delta": 0.0148,
+          "spearman_r": -0.9653
+        },
+        {
+          "f1": "nv:Code Generation",
+          "f2": "nv:domain_knowledge",
+          "pair_lodo_f1": 0.18,
+          "f1_lodo_f1": 0.1772,
+          "f2_lodo_f1": 0.1233,
+          "synergy_delta": 0.0028,
+          "spearman_r": 0.7823
+        },
+        {
+          "f1": "mf:log10_chars",
+          "f2": "mf:shannon_byte_entropy",
+          "pair_lodo_f1": 0.2155,
+          "f1_lodo_f1": 0.2112,
+          "f2_lodo_f1": 0.1063,
+          "synergy_delta": 0.0043,
+          "spearman_r": 0.7586
+        },
+        {
+          "f1": "nv:Rewrite",
+          "f2": "nv:Text Generation",
+          "pair_lodo_f1": 0.0578,
+          "f1_lodo_f1": 0.0653,
+          "f2_lodo_f1": 0.0125,
+          "synergy_delta": -0.0075,
+          "spearman_r": 0.7442
+        },
+        {
+          "f1": "mf:log10_words",
+          "f2": "mf:shannon_byte_entropy",
+          "pair_lodo_f1": 0.2048,
+          "f1_lodo_f1": 0.2105,
+          "f2_lodo_f1": 0.1063,
+          "synergy_delta": -0.0057,
+          "spearman_r": 0.7333
+        },
+        {
+          "f1": "mf:zlib_compression_ratio",
+          "f2": "mf:shannon_byte_entropy",
+          "pair_lodo_f1": 0.2193,
+          "f1_lodo_f1": 0.2614,
+          "f2_lodo_f1": 0.1063,
+          "synergy_delta": -0.0421,
+          "spearman_r": -0.687
+        },
+        {
+          "f1": "nv:creativity_scope",
+          "f2": "nv:Text Generation",
+          "pair_lodo_f1": 0.0868,
+          "f1_lodo_f1": 0.0813,
+          "f2_lodo_f1": 0.0125,
+          "synergy_delta": 0.0055,
+          "spearman_r": 0.6603
+        },
+        {
+          "f1": "nv:Code Generation",
+          "f2": "nv:Text Generation",
+          "pair_lodo_f1": 0.2662,
+          "f1_lodo_f1": 0.1772,
+          "f2_lodo_f1": 0.0125,
+          "synergy_delta": 0.089,
+          "spearman_r": 0.6369
+        }
+      ]
+    },
+    "cross_family_decider_x_nvidia": {
+      "n_pairs_tested": 80,
+      "top_synergies": [
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "nv:domain_knowledge",
+          "pair_lodo_f1": 0.523,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.1233,
+          "synergy_delta": 0.388,
+          "spearman_r": 0.2022
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "nv:Text Generation",
+          "pair_lodo_f1": 0.4613,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.0125,
+          "synergy_delta": 0.3263,
+          "spearman_r": 0.1308
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.4653,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.2881,
+          "spearman_r": 0.3944
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.4538,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.2828,
+          "spearman_r": 0.6422
+        },
+        {
+          "f1": "dec:long_context_dependency",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.3845,
+          "f1_lodo_f1": 0.1243,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.2602,
+          "spearman_r": -0.4796
+        },
+        {
+          "f1": "dec:exactness_sensitivity",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.366,
+          "f1_lodo_f1": 0.1247,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.2413,
+          "spearman_r": 0.1495
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.3758,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.2408,
+          "spearman_r": -0.2421
+        },
+        {
+          "f1": "dec:context_grounded_synthesis",
+          "f2": "nv:Text Generation",
+          "pair_lodo_f1": 0.2857,
+          "f1_lodo_f1": 0.0742,
+          "f2_lodo_f1": 0.0125,
+          "synergy_delta": 0.2115,
+          "spearman_r": -0.0806
+        },
+        {
+          "f1": "dec:context_grounded_synthesis",
+          "f2": "nv:domain_knowledge",
+          "pair_lodo_f1": 0.3288,
+          "f1_lodo_f1": 0.0742,
+          "f2_lodo_f1": 0.1233,
+          "synergy_delta": 0.2055,
+          "spearman_r": -0.278
+        },
+        {
+          "f1": "dec:long_context_dependency",
+          "f2": "nv:domain_knowledge",
+          "pair_lodo_f1": 0.3173,
+          "f1_lodo_f1": 0.1243,
+          "f2_lodo_f1": 0.1233,
+          "synergy_delta": 0.193,
+          "spearman_r": -0.1109
+        },
+        {
+          "f1": "dec:expected_output_length_log10",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.3523,
+          "f1_lodo_f1": 0.1257,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.1751,
+          "spearman_r": 0.2127
+        },
+        {
+          "f1": "dec:quantitative_calculation",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.3745,
+          "f1_lodo_f1": 0.2057,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.1688,
+          "spearman_r": 0.0009
+        }
+      ],
+      "top_pairs_by_f1": [
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "nv:domain_knowledge",
+          "pair_lodo_f1": 0.523,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.1233,
+          "synergy_delta": 0.388,
+          "spearman_r": 0.2022
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.4653,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.2881,
+          "spearman_r": 0.3944
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "nv:Text Generation",
+          "pair_lodo_f1": 0.4613,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.0125,
+          "synergy_delta": 0.3263,
+          "spearman_r": 0.1308
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.4538,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.2828,
+          "spearman_r": 0.6422
+        },
+        {
+          "f1": "dec:long_context_dependency",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.3845,
+          "f1_lodo_f1": 0.1243,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.2602,
+          "spearman_r": -0.4796
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.3758,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.2408,
+          "spearman_r": -0.2421
+        },
+        {
+          "f1": "dec:quantitative_calculation",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.3745,
+          "f1_lodo_f1": 0.2057,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.1688,
+          "spearman_r": 0.0009
+        },
+        {
+          "f1": "dec:exactness_sensitivity",
+          "f2": "nv:Open QA",
+          "pair_lodo_f1": 0.366,
+          "f1_lodo_f1": 0.1247,
+          "f2_lodo_f1": 0.1226,
+          "synergy_delta": 0.2413,
+          "spearman_r": 0.1495
+        },
+        {
+          "f1": "dec:executable_formal_output",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.364,
+          "f1_lodo_f1": 0.1974,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.1666,
+          "spearman_r": 0.2482
+        },
+        {
+          "f1": "dec:quantitative_calculation",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.3536,
+          "f1_lodo_f1": 0.2057,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.1479,
+          "spearman_r": 0.2802
+        },
+        {
+          "f1": "dec:expected_output_length_log10",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.3523,
+          "f1_lodo_f1": 0.1257,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.1751,
+          "spearman_r": 0.2127
+        },
+        {
+          "f1": "dec:open_ended_creativity",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.3338,
+          "f1_lodo_f1": 0.1589,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": 0.1566,
+          "spearman_r": 0.0666
+        }
+      ],
+      "top_redundant": [
+        {
+          "f1": "dec:quantitative_calculation",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.2635,
+          "f1_lodo_f1": 0.2057,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.0578,
+          "spearman_r": 0.7591
+        },
+        {
+          "f1": "dec:executable_formal_output",
+          "f2": "nv:Code Generation",
+          "pair_lodo_f1": 0.1919,
+          "f1_lodo_f1": 0.1974,
+          "f2_lodo_f1": 0.1772,
+          "synergy_delta": -0.0055,
+          "spearman_r": 0.745
+        },
+        {
+          "f1": "dec:exactness_sensitivity",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.3,
+          "f1_lodo_f1": 0.1247,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.129,
+          "spearman_r": 0.6979
+        },
+        {
+          "f1": "dec:open_ended_creativity",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.3324,
+          "f1_lodo_f1": 0.1589,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.1614,
+          "spearman_r": -0.6755
+        },
+        {
+          "f1": "dec:executable_formal_output",
+          "f2": "nv:domain_knowledge",
+          "pair_lodo_f1": 0.2004,
+          "f1_lodo_f1": 0.1974,
+          "f2_lodo_f1": 0.1233,
+          "synergy_delta": 0.003,
+          "spearman_r": 0.6624
+        },
+        {
+          "f1": "dec:reasoning_complexity",
+          "f2": "nv:reasoning",
+          "pair_lodo_f1": 0.4538,
+          "f1_lodo_f1": 0.135,
+          "f2_lodo_f1": 0.171,
+          "synergy_delta": 0.2828,
+          "spearman_r": 0.6422
+        }
+      ]
+    }
+  }
+}
