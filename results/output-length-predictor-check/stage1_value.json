@@ -1,0 +1,114 @@
+{
+ "mean_out": {
+  "alpaca": 361.0,
+  "cnn_dailymail": 225.0,
+  "gsm8k": 279.0,
+  "hendrycks_math": 543.0,
+  "humaneval": 429.0,
+  "longbench_v2": 605.0,
+  "mmlu": 382.0,
+  "nq_open": 223.0,
+  "qmsum_shared_prefix": 237.0
+ },
+ "mean_in": {
+  "alpaca": 30.0,
+  "cnn_dailymail": 891.0,
+  "gsm8k": 75.0,
+  "hendrycks_math": 65.0,
+  "humaneval": 145.0,
+  "longbench_v2": 4807.0,
+  "mmlu": 98.0,
+  "nq_open": 23.0,
+  "qmsum_shared_prefix": 3245.0
+ },
+ "out_bucket": {
+  "alpaca": 2,
+  "cnn_dailymail": 1,
+  "gsm8k": 1,
+  "hendrycks_math": 2,
+  "humaneval": 2,
+  "longbench_v2": 2,
+  "mmlu": 2,
+  "nq_open": 1,
+  "qmsum_shared_prefix": 1
+ },
+ "in_bucket": {
+  "alpaca": 0,
+  "cnn_dailymail": 1,
+  "gsm8k": 0,
+  "hendrycks_math": 0,
+  "humaneval": 0,
+  "longbench_v2": 2,
+  "mmlu": 0,
+  "nq_open": 0,
+  "qmsum_shared_prefix": 2
+ },
+ "q14_mj_per_out_tok|acc_guard=None": {
+  "n_cfg": 96,
+  "static": 0.4444,
+  "out_bucket": {
+   "rel_energy": 0.4415,
+   "random_same_sizes": 0.4388
+  },
+  "in_bucket": {
+   "rel_energy": 0.4305,
+   "random_same_sizes": 0.4346
+  },
+  "in_x_out": {
+   "rel_energy": 0.4217,
+   "random_same_sizes": 0.4259
+  },
+  "oracle_per_dataset": 0.4099
+ },
+ "q14_mj_per_out_tok|acc_guard=0.02": {
+  "n_cfg": 96,
+  "static": 0.4444,
+  "out_bucket": {
+   "rel_energy": 0.4415,
+   "random_same_sizes": 0.4394
+  },
+  "in_bucket": {
+   "rel_energy": 0.4305,
+   "random_same_sizes": 0.4356
+  },
+  "in_x_out": {
+   "rel_energy": 0.4217,
+   "random_same_sizes": 0.4263
+  },
+  "oracle_per_dataset": 0.4099
+ },
+ "q14_j_per_req|acc_guard=None": {
+  "n_cfg": 96,
+  "static": 0.4593,
+  "out_bucket": {
+   "rel_energy": 0.4512,
+   "random_same_sizes": 0.4529
+  },
+  "in_bucket": {
+   "rel_energy": 0.4454,
+   "random_same_sizes": 0.4492
+  },
+  "in_x_out": {
+   "rel_energy": 0.4345,
+   "random_same_sizes": 0.4391
+  },
+  "oracle_per_dataset": 0.4217
+ },
+ "q14_j_per_req|acc_guard=0.02": {
+  "n_cfg": 96,
+  "static": 0.4593,
+  "out_bucket": {
+   "rel_energy": 0.4512,
+   "random_same_sizes": 0.4532
+  },
+  "in_bucket": {
+   "rel_energy": 0.4454,
+   "random_same_sizes": 0.4491
+  },
+  "in_x_out": {
+   "rel_energy": 0.4345,
+   "random_same_sizes": 0.4391
+  },
+  "oracle_per_dataset": 0.4217
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "experiment_name": "model_dataset_agnostic_zeroshot_profiling",
+  "seed": 42,
+  "tokenizer_models": {
+    "qwen3_152k": "Qwen/Qwen3-14B",
+    "gpt2_50k": "gpt2",
+    "llama_32k": "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  },
+  "persisted_qwen_predictions": "../../results/qwen3-14b-roofline-validation/predictions.jsonl",
+  "persisted_decider_4axis_predictions": "../../results/dataset-agnostic-validation/predictions.jsonl",
+  "persisted_decider_5class_4k_predictions": "../../results/workload-feature-comparison/decider_multiaxis_predictions.jsonl",
+  "persisted_decider_5class_40k_predictions": "../../results/decider-v1-3-baseline/predictions.jsonl",
+  "persisted_nvidia_predictions": "../../results/workload-feature-comparison/nvidia_deberta_predictions.jsonl",
+  "categories": [
+    "short_factual_qa",
+    "math_reasoning",
+    "code_generation",
+    "long_context",
+    "general_chat_summarization"
+  ],
+  "dataset": {
+    "qwen_max_chars": 16000,
+    "decider_max_chars": 4000,
+    "window_mode": "head_tail",
+    "sources": {
+      "short_factual_qa": [
+        {"name": "mmlu", "count": 25},
+        {"name": "nq_open", "count": 25}
+      ],
+      "math_reasoning": [
+        {"name": "gsm8k", "count": 50}
+      ],
+      "code_generation": [
+        {"name": "humaneval", "count": 50}
+      ],
+      "long_context": [
+        {"name": "longbench_v2", "count": 50}
+      ],
+      "general_chat_summarization": [
+        {"name": "alpaca", "count": 25},
+        {"name": "cnn_dailymail", "count": 25}
+      ]
+    }
+  },
+  "target_llm": {
+    "model": "qwen/qwen3-14b",
+    "reasoning_enabled": false,
+    "temperature": 0.0,
+    "max_tokens": 2048
+  },
+  "length_bin_midpoints": [10, 23, 45, 90, 180, 360, 720, 1250, 1800]
+}

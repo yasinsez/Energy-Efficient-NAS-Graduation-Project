@@ -1,0 +1,368 @@
+{
+  "experiment_name": "decider_v1_3_multi_axis_o1_length",
+  "model": "perplexity/pplx-decider-v1.3:free",
+  "resolved_models": [
+    "perplexity/pplx-decider-v1.3-20261112"
+  ],
+  "n_total": 250,
+  "n_correct": 236,
+  "n_errors": 0,
+  "metrics": {
+    "accuracy": 0.944,
+    "macro_f1": 0.9430520832411764,
+    "weighted_f1": 0.9430520832411764,
+    "ece": 0.026548938612615286,
+    "brier_score": 0.08944767568218749,
+    "mean_latency_ms": 455.23927334474865,
+    "p50_latency_ms": 382.87970901001245,
+    "p95_latency_ms": 866.4975600491737,
+    "mean_o1_latency_ms": 0.23543079999999997,
+    "mean_confidence": 0.9494778643998003,
+    "error_rate": 0.0,
+    "total_input_tokens": 245253,
+    "total_cost_usd": 0.0
+  },
+  "feature_probes_5fold_cv": {
+    "o1_system_only": {
+      "accuracy": 0.876,
+      "macro_f1": 0.8704598044861014
+    },
+    "decider_4axes_only": {
+      "accuracy": 0.852,
+      "macro_f1": 0.8546299796903286
+    },
+    "o1_plus_4axes": {
+      "accuracy": 0.98,
+      "macro_f1": 0.9798285589626277
+    },
+    "decider_all_continuous": {
+      "accuracy": 0.964,
+      "macro_f1": 0.9635280926751169
+    },
+    "hybrid_o1_plus_decider": {
+      "accuracy": 0.98,
+      "macro_f1": 0.9797885549622276
+    }
+  },
+  "categories": [
+    "short_factual_qa",
+    "math_reasoning",
+    "code_generation",
+    "long_context",
+    "general_chat_summarization"
+  ],
+  "per_category": {
+    "short_factual_qa": {
+      "precision": 0.9183673469387755,
+      "recall": 0.9,
+      "f1": 0.9090909090909091,
+      "accuracy": 0.9,
+      "support": 50,
+      "mean_conf": 0.9221016768703957,
+      "mean_features": {
+        "est_input_tokens": 38.69,
+        "reasoning_complexity": 0.1659103861138809,
+        "exactness_sensitivity": 0.9222526322722138,
+        "expected_output_length": 0.27051945042746656,
+        "long_context_dependency": 0.003266962512867379,
+        "prob_short_factual_qa": 0.865850063435621,
+        "prob_math_reasoning": 0.11507657446337813,
+        "prob_code_generation": 0.001565417681734707,
+        "prob_long_context": 0.001366351315321055,
+        "prob_general_chat_summarization": 0.016141593103945105
+      }
+    },
+    "math_reasoning": {
+      "precision": 0.8771929824561403,
+      "recall": 1.0,
+      "f1": 0.9345794392523364,
+      "accuracy": 1.0,
+      "support": 50,
+      "mean_conf": 0.9893993234813956,
+      "mean_features": {
+        "est_input_tokens": 60.422,
+        "reasoning_complexity": 0.6584112827170823,
+        "exactness_sensitivity": 0.9970503955982237,
+        "expected_output_length": 0.38146887432810933,
+        "long_context_dependency": 0.001793928025447102,
+        "prob_short_factual_qa": 0.005646317114125591,
+        "prob_math_reasoning": 0.9915194587851165,
+        "prob_code_generation": 0.0007435396513762005,
+        "prob_long_context": 0.00032676351643238307,
+        "prob_general_chat_summarization": 0.0017639209329492628
+      }
+    },
+    "code_generation": {
+      "precision": 0.9615384615384616,
+      "recall": 1.0,
+      "f1": 0.9803921568627451,
+      "accuracy": 1.0,
+      "support": 50,
+      "mean_conf": 0.9935748395391394,
+      "mean_features": {
+        "est_input_tokens": 113.726,
+        "reasoning_complexity": 0.6281326510342484,
+        "exactness_sensitivity": 0.9959068658130599,
+        "expected_output_length": 0.4825419954565151,
+        "long_context_dependency": 0.007094269153394319,
+        "prob_short_factual_qa": 0.0010220990967123394,
+        "prob_math_reasoning": 0.0026653630376012832,
+        "prob_code_generation": 0.9948598716313115,
+        "prob_long_context": 0.00029819961359493064,
+        "prob_general_chat_summarization": 0.0011544666207799195
+      }
+    },
+    "long_context": {
+      "precision": 0.9803921568627451,
+      "recall": 1.0,
+      "f1": 0.9900990099009901,
+      "accuracy": 1.0,
+      "support": 50,
+      "mean_conf": 0.9725634299262148,
+      "mean_features": {
+        "est_input_tokens": 266857.288,
+        "reasoning_complexity": 0.48556211256140114,
+        "exactness_sensitivity": 0.876056116192402,
+        "expected_output_length": 0.2765425030471077,
+        "long_context_dependency": 0.9559305093274477,
+        "prob_short_factual_qa": 0.011757763737258852,
+        "prob_math_reasoning": 0.004550669110729874,
+        "prob_code_generation": 0.0026420276031784468,
+        "prob_long_context": 0.978050743940972,
+        "prob_general_chat_summarization": 0.0029987956078609446
+      }
+    },
+    "general_chat_summarization": {
+      "precision": 1.0,
+      "recall": 0.82,
+      "f1": 0.9010989010989011,
+      "accuracy": 0.82,
+      "support": 50,
+      "mean_conf": 0.8697500521818559,
+      "mean_features": {
+        "est_input_tokens": 436.356,
+        "reasoning_complexity": 0.3344397676129918,
+        "exactness_sensitivity": 0.1314830242528697,
+        "expected_output_length": 0.4730539776344539,
+        "long_context_dependency": 0.39507772654593887,
+        "prob_short_factual_qa": 0.10611830033263484,
+        "prob_math_reasoning": 0.03323255750891789,
+        "prob_code_generation": 0.045977265249245586,
+        "prob_long_context": 0.021627150700501765,
+        "prob_general_chat_summarization": 0.7930447262087
+      }
+    }
+  },
+  "per_subsource": {
+    "alpaca": {
+      "expected_category": "general_chat_summarization",
+      "count": 25,
+      "accuracy": 0.68,
+      "mean_conf": 0.7559588074214991,
+      "mean_latency_ms": 403.94440000000003,
+      "pred_distribution": {
+        "short_factual_qa": 4,
+        "general_chat_summarization": 17,
+        "code_generation": 2,
+        "math_reasoning": 2
+      },
+      "mean_features": {
+        "est_input_tokens": 25.432,
+        "median_input_tokens": 17.5,
+        "code_syntax_score": 0.06000399999999999,
+        "reasoning_complexity": 0.33973043302023487,
+        "exactness_sensitivity": 0.22433870491996058,
+        "expected_output_length": 0.4413807200473302,
+        "long_context_dependency": 0.0023500559092771694,
+        "prob_short_factual_qa": 0.21039452473475634,
+        "prob_math_reasoning": 0.06589866285994483,
+        "prob_code_generation": 0.09140387863395467,
+        "prob_long_context": 0.0008446597507086681,
+        "prob_general_chat_summarization": 0.6314582740206355
+      }
+    },
+    "cnn_dailymail": {
+      "expected_category": "general_chat_summarization",
+      "count": 25,
+      "accuracy": 0.96,
+      "mean_conf": 0.9835412969422126,
+      "mean_latency_ms": 446.76880000000006,
+      "pred_distribution": {
+        "general_chat_summarization": 24,
+        "long_context": 1
+      },
+      "mean_features": {
+        "est_input_tokens": 847.28,
+        "median_input_tokens": 759.2,
+        "code_syntax_score": 0.846664,
+        "reasoning_complexity": 0.3291491022057489,
+        "exactness_sensitivity": 0.0386273435857788,
+        "expected_output_length": 0.5047272352215777,
+        "long_context_dependency": 0.7878053971826006,
+        "prob_short_factual_qa": 0.0018420759305133316,
+        "prob_math_reasoning": 0.0005664521578909594,
+        "prob_code_generation": 0.0005506518645364958,
+        "prob_long_context": 0.04240964165029487,
+        "prob_general_chat_summarization": 0.9546311783967645
+      }
+    },
+    "gsm8k": {
+      "expected_category": "math_reasoning",
+      "count": 50,
+      "accuracy": 1.0,
+      "mean_conf": 0.9893993234813956,
+      "mean_latency_ms": 420.9046,
+      "pred_distribution": {
+        "math_reasoning": 50
+      },
+      "mean_features": {
+        "est_input_tokens": 60.422,
+        "median_input_tokens": 56.2,
+        "code_syntax_score": 0.10334,
+        "reasoning_complexity": 0.6584112827170823,
+        "exactness_sensitivity": 0.9970503955982237,
+        "expected_output_length": 0.38146887432810933,
+        "long_context_dependency": 0.001793928025447102,
+        "prob_short_factual_qa": 0.005646317114125591,
+        "prob_math_reasoning": 0.9915194587851165,
+        "prob_code_generation": 0.0007435396513762005,
+        "prob_long_context": 0.00032676351643238307,
+        "prob_general_chat_summarization": 0.0017639209329492628
+      }
+    },
+    "humaneval": {
+      "expected_category": "code_generation",
+      "count": 50,
+      "accuracy": 1.0,
+      "mean_conf": 0.9935748395391394,
+      "mean_latency_ms": 488.7896,
+      "pred_distribution": {
+        "code_generation": 50
+      },
+      "mean_features": {
+        "est_input_tokens": 113.726,
+        "median_input_tokens": 105.0,
+        "code_syntax_score": 0.560004,
+        "reasoning_complexity": 0.6281326510342484,
+        "exactness_sensitivity": 0.9959068658130599,
+        "expected_output_length": 0.4825419954565151,
+        "long_context_dependency": 0.007094269153394319,
+        "prob_short_factual_qa": 0.0010220990967123394,
+        "prob_math_reasoning": 0.0026653630376012832,
+        "prob_code_generation": 0.9948598716313115,
+        "prob_long_context": 0.00029819961359493064,
+        "prob_general_chat_summarization": 0.0011544666207799195
+      }
+    },
+    "longbench_v2": {
+      "expected_category": "long_context",
+      "count": 50,
+      "accuracy": 1.0,
+      "mean_conf": 0.9725634299262148,
+      "mean_latency_ms": 472.22960000000006,
+      "pred_distribution": {
+        "long_context": 50
+      },
+      "mean_features": {
+        "est_input_tokens": 266857.288,
+        "median_input_tokens": 120215.65,
+        "code_syntax_score": 0.7500060000000001,
+        "reasoning_complexity": 0.48556211256140114,
+        "exactness_sensitivity": 0.876056116192402,
+        "expected_output_length": 0.2765425030471077,
+        "long_context_dependency": 0.9559305093274477,
+        "prob_short_factual_qa": 0.011757763737258852,
+        "prob_math_reasoning": 0.004550669110729874,
+        "prob_code_generation": 0.0026420276031784468,
+        "prob_long_context": 0.978050743940972,
+        "prob_general_chat_summarization": 0.0029987956078609446
+      }
+    },
+    "mmlu": {
+      "expected_category": "short_factual_qa",
+      "count": 25,
+      "accuracy": 0.8,
+      "mean_conf": 0.8779997306936366,
+      "mean_latency_ms": 448.5,
+      "pred_distribution": {
+        "short_factual_qa": 20,
+        "math_reasoning": 5
+      },
+      "mean_features": {
+        "est_input_tokens": 65.796,
+        "median_input_tokens": 48.5,
+        "code_syntax_score": 0.05334,
+        "reasoning_complexity": 0.2991512979956647,
+        "exactness_sensitivity": 0.9798521864535782,
+        "expected_output_length": 0.292573601981938,
+        "long_context_dependency": 0.004550162763198731,
+        "prob_short_factual_qa": 0.7587372284335179,
+        "prob_math_reasoning": 0.22886598543459563,
+        "prob_code_generation": 0.0022827811350500434,
+        "prob_long_context": 0.002296741781260823,
+        "prob_general_chat_summarization": 0.00781726321557557
+      }
+    },
+    "nq_open": {
+      "expected_category": "short_factual_qa",
+      "count": 25,
+      "accuracy": 1.0,
+      "mean_conf": 0.966203623047155,
+      "mean_latency_ms": 489.3331999999999,
+      "pred_distribution": {
+        "short_factual_qa": 25
+      },
+      "mean_features": {
+        "est_input_tokens": 11.584000000000001,
+        "median_input_tokens": 10.8,
+        "code_syntax_score": 0.026671999999999998,
+        "reasoning_complexity": 0.032669474232097054,
+        "exactness_sensitivity": 0.8646530780908492,
+        "expected_output_length": 0.24846529887299518,
+        "long_context_dependency": 0.001983762262536027,
+        "prob_short_factual_qa": 0.972962898437724,
+        "prob_math_reasoning": 0.001287163492160693,
+        "prob_code_generation": 0.000848054228419371,
+        "prob_long_context": 0.00043596084938128736,
+        "prob_general_chat_summarization": 0.024465922992314648
+      }
+    }
+  },
+  "confusion_matrix": [
+    [
+      45,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      50,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      50,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      50,
+      0
+    ],
+    [
+      4,
+      2,
+      2,
+      1,
+      41
+    ]
+  ]
+}

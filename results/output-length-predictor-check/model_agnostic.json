@@ -1,0 +1,124 @@
+{
+ "error_pct": {
+  "Llama-3.2-3B-Instruct": {
+   "model_specific": 33.2,
+   "agnostic": 41.8,
+   "train_median_of_target_llm": 53.9,
+   "other_llms_true_length": 34.2,
+   "other_llms_true_length_rescaled": 27.6,
+   "calib_10": 36.3,
+   "calib_20": 35.0,
+   "calib_50": 35.2,
+   "calib_100": 35.2
+  },
+  "Mistral-7B-Instruct-v0.3": {
+   "model_specific": 30.8,
+   "agnostic": 42.9,
+   "train_median_of_target_llm": 55.1,
+   "other_llms_true_length": 36.5,
+   "other_llms_true_length_rescaled": 33.8,
+   "calib_10": 33.6,
+   "calib_20": 32.2,
+   "calib_50": 31.9,
+   "calib_100": 31.7
+  },
+  "Qwen2.5-72B-Instruct": {
+   "model_specific": 30.7,
+   "agnostic": 30.2,
+   "train_median_of_target_llm": 57.8,
+   "other_llms_true_length": 21.0,
+   "other_llms_true_length_rescaled": 21.1,
+   "calib_10": 31.6,
+   "calib_20": 30.9,
+   "calib_50": 31.1,
+   "calib_100": 30.8
+  },
+  "Qwen3-14B": {
+   "model_specific": 33.5,
+   "agnostic": 37.0,
+   "train_median_of_target_llm": 48.5,
+   "other_llms_true_length": 22.7,
+   "other_llms_true_length_rescaled": 23.9,
+   "calib_10": 37.8,
+   "calib_20": 37.6,
+   "calib_50": 38.1,
+   "calib_100": 38.2
+  },
+  "Qwen3.5-27B": {
+   "model_specific": 35.8,
+   "agnostic": 44.6,
+   "train_median_of_target_llm": 52.3,
+   "other_llms_true_length": 36.2,
+   "other_llms_true_length_rescaled": 32.1,
+   "calib_10": 43.2,
+   "calib_20": 41.8,
+   "calib_50": 42.0,
+   "calib_100": 42.1
+  },
+  "Qwen3.5-9B": {
+   "model_specific": 39.4,
+   "agnostic": 44.8,
+   "train_median_of_target_llm": 52.7,
+   "other_llms_true_length": 37.1,
+   "other_llms_true_length_rescaled": 32.1,
+   "calib_10": 43.3,
+   "calib_20": 41.6,
+   "calib_50": 42.0,
+   "calib_100": 41.7
+  },
+  "gemma-2-2b-it": {
+   "model_specific": 29.7,
+   "agnostic": 41.8,
+   "train_median_of_target_llm": 57.5,
+   "other_llms_true_length": 36.9,
+   "other_llms_true_length_rescaled": 32.6,
+   "calib_10": 42.5,
+   "calib_20": 42.8,
+   "calib_50": 42.9,
+   "calib_100": 43.0
+  },
+  "MEDIAN_LLM": {
+   "model_specific": 33.2,
+   "agnostic": 41.8,
+   "train_median_of_target_llm": 53.9,
+   "other_llms_true_length": 36.2,
+   "other_llms_true_length_rescaled": 32.1,
+   "calib_10": 37.8,
+   "calib_20": 37.6,
+   "calib_50": 38.1,
+   "calib_100": 38.2
+  }
+ },
+ "variance_share_log_length": {
+  "prompt": 0.621,
+  "llm": 0.075,
+  "prompt_x_llm": 0.304
+ },
+ "median_len": {
+  "Llama-3.2-3B-Instruct": 192.0,
+  "Mistral-7B-Instruct-v0.3": 184.0,
+  "Qwen2.5-72B-Instruct": 237.0,
+  "Qwen3-14B": 245.0,
+  "Qwen3.5-27B": 329.0,
+  "Qwen3.5-9B": 314.0,
+  "gemma-2-2b-it": 220.0
+ },
+ "truncated_pct": {
+  "Llama-3.2-3B-Instruct": 0.8,
+  "Mistral-7B-Instruct-v0.3": 0.4,
+  "Qwen2.5-72B-Instruct": 0.1,
+  "Qwen3-14B": 0.5,
+  "Qwen3.5-27B": 2.8,
+  "Qwen3.5-9B": 2.5,
+  "gemma-2-2b-it": 0.4
+ },
+ "max_len": {
+  "Llama-3.2-3B-Instruct": 2048,
+  "Mistral-7B-Instruct-v0.3": 2048,
+  "Qwen2.5-72B-Instruct": 2048,
+  "Qwen3-14B": 2048,
+  "Qwen3.5-27B": 2048,
+  "Qwen3.5-9B": 2048,
+  "gemma-2-2b-it": 2048
+ }
+}

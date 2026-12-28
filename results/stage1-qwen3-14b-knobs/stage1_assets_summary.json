@@ -1,0 +1,25 @@
+{
+  "n_datasets": 14,
+  "n_total_gt_items": 1400,
+  "counts_by_dataset": {
+    "alpaca": 100,
+    "arc_challenge": 100,
+    "bigcodebench": 100,
+    "cnn_dailymail": 100,
+    "dialogsum": 100,
+    "gsm8k": 100,
+    "hendrycks_math": 100,
+    "humaneval": 100,
+    "longbench_v2": 100,
+    "mmlu": 100,
+    "nq_open": 100,
+    "qmsum_shared_prefix": 100,
+    "quality": 100,
+    "svamp": 100
+  },
+  "qmsum_shared_prefix_prompts": 100,
+  "qmsum_shared_prefix_unique_docs": 10,
+  "qmsum_shared_prefix_gz_bytes": 69944,
+  "qmsum_shared_prefix_gz": "qmsum_shared_prefix_100.jsonl.gz",
+  "ground_truth_jsonl": "stage1_ground_truth.jsonl"
+}

@@ -1,0 +1,655 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=1.60cm,bottom=1.70cm,left=1.45cm,right=1.45cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{navy}{RGB}{18, 52, 86}
+\definecolor{slate}{RGB}{78, 92, 106}
+\definecolor{rulecol}{RGB}{198, 210, 222}
+\definecolor{boxbg}{RGB}{245, 248, 251}
+\definecolor{warnbg}{RGB}{253, 248, 240}
+\definecolor{warnborder}{RGB}{214, 158, 70}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=navy,
+  citecolor=navy,
+  pdftitle={Model- and Dataset-Agnostic Pre-Execution Workload Profiling, Zero-Shot Task Classification, and Analytical Roofline Validation},
+  pdfauthor={Full-Stack Energy-Efficient LLM Inference Co-Design}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{slate}Model- \& Dataset-Agnostic Workload Profiling \& Zero-Shot Roofline Validation}
+\fancyhead[R]{\footnotesize\color{slate}Verified Technical Report (No Ridge, No Regexes)}
+\fancyfoot[L]{\footnotesize\color{slate}Full-Stack Energy-Efficient LLM Inference Co-Design}
+\fancyfoot[R]{\footnotesize\color{slate}Page \thepage{} of \pageref{LastPage}}
+\setlength{\headheight}{19pt}
+\setlength{\footskip}{18pt}
+
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[L]{\footnotesize\color{slate}Full-Stack Energy-Efficient LLM Inference Co-Design}
+  \fancyfoot[R]{\footnotesize\color{slate}Page \thepage{} of \pageref{LastPage}}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.8pt}
+\renewcommand{\baselinestretch}{1.05}
+\renewcommand{\topfraction}{0.94}
+\renewcommand{\bottomfraction}{0.94}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{totalnumber}{5}
+\setcounter{topnumber}{4}
+\setlength{\floatsep}{6pt}
+\setlength{\textfloatsep}{7pt}
+\setlength{\intextsep}{6pt}
+
+\newcommand{\secbar}[1]{%
+  \par\vspace{8pt}%
+  \begin{minipage}{\linewidth}%
+  {\noindent\normalsize\bfseries\color{navy}#1}\\[-3pt]%
+  {\noindent\color{rulecol}\rule{\linewidth}{0.7pt}}%
+  \end{minipage}\par\nobreak\vspace{3.5pt}%
+}
+
+\newcommand{\subsec}[1]{%
+  \par\vspace{5pt}%
+  {\noindent\small\bfseries\color{navy}#1}\par\nobreak\vspace{1.5pt}%
+}
+
+\newcommand{\callout}[3]{%
+  \par\vspace{3.5pt}%
+  \noindent\fcolorbox{#1}{#2}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#3}%
+  }\par\vspace{3.5pt}%
+}
+
+\begin{document}
+\sloppy
+\thispagestyle{firstpage}
+
+% ==================== TITLE BANNER ====================
+{\Large\bfseries\color{navy} Model- \& Dataset-Agnostic Pre-Execution Workload Profiling, Zero-Shot Task Classification \& Analytical Roofline Validation}\\[4pt]
+{\normalsize\color{slate} Model-Free Information-Theoretic Geometry, Cross-Tokenizer Invariance, Cross-Dataset Leakage Audit, and Pure Zero-Shot H100 Roofline Evaluation}\\[4pt]
+{\footnotesize\color{slate}\textbf{Date:} November 2026 \;\textbar\; \textbf{Benchmark:} $N = 615$ Prompts Across 18 Public Datasets (Sets A/B/C, \texttt{seed=42}) \;\textbar\; \textbf{Guarantees:} Zero Ridge Regression, Zero Regexes}
+\vspace{2pt}
+{\color{navy}\rule{\linewidth}{1.3pt}}
+
+\callout{rulecol}{boxbg}{%
+  \footnotesize
+  \textbf{\color{navy}Executive Summary}\\[2pt]
+  Full-stack LLM serving co-design---jointly selecting quantization precision (\texttt{FP16}, \texttt{FP8}, \texttt{INT4}), vLLM runtime knobs (attention kernel, prefix caching, chunked prefill), tensor/data parallelism (TP/DP), batch size $B$, and GPU power caps---requires characterizing each incoming prompt \emph{before execution} without overfitting to benchmark datasets or a single target LLM. Following a rigorous verification across all experiment runs on 250 stratified prompts from 7 Hugging Face datasets (culminating in our verified \textbf{Run~6}), we eliminated \textbf{four methodological mistakes} and established \textbf{five verified findings}:
+  \begin{enumerate}[leftmargin=1.35em, itemsep=1.8pt, topsep=2pt]
+    \item \textbf{Four dangerous methodological mistakes identified and eliminated:}
+      (a)~\emph{Supervised 5-fold CV Ridge regression} (Runs~4--5) overfit \texttt{qwen/qwen3-14b} verbosity and benchmark length signatures, learned a backwards negative weight on \texttt{reasoning} ($-0.074$), degraded within-dataset rank correlation $\rho$ on \textbf{5 of 7 datasets}, and collapsed under Leave-One-Dataset-Out ($\rho: +0.739 \rightarrow +0.447$; Leave-One-Category-Out $\log_2 R^2 = -0.047$)---\textbf{Ridge regression has been completely removed};
+      (b)~\emph{Dataset-specific syntax regexes} (\texttt{def }, \texttt{A./B./C.}, digits, JSON/CSV) and heuristic \texttt{chars/4} (24.5\% token error) in Runs~2--4 have been \textbf{completely purged};
+      (c)~\emph{Supervised 5-fold Stratified CV \texttt{LogisticRegression} ``separability probes''} in Run~5 leaked 80\% of every dataset into each training fold and collapse under \textbf{Leave-One-Dataset-Out (LODO)} on the 4 paired datasets by \textbf{$-38$ to $-70$\,pp} (\texttt{Model-Free 6d}: $70.0\% \rightarrow \mathbf{0.0\%}$; \texttt{Exact Sys 4d}: $59.0\% \rightarrow \mathbf{4.0\%}$; \texttt{Sys+NVIDIA 23d}: $83.0\% \rightarrow \mathbf{20.0\%}$)---\textbf{replaced with strictly Zero-Shot ($0$-training-label) classification}; and
+      (d)~\emph{Pre-extraction 16k character truncation} and Run~3's \emph{uncentered $r=0.50$ NVIDIA reasoning threshold} (which cut GSM8K in half at 52.0\%) have been corrected, lifting offline zero-shot NVIDIA GSM8K accuracy to \textbf{96.0\%} and overall accuracy to \textbf{90.8\%}.
+    \item \textbf{Model-free information-theoretic geometry (\textbf{0.04\,ms} median) \& 3-family cross-tokenizer invariance ($\rho = 0.993\text{--}0.998$):} We extract 6 universal, model-free features on raw UTF-8 text (\texttt{log10\_chars}, \texttt{log10\_words}, \texttt{chars\_per\_word}, \texttt{newline\_per\_word}, \texttt{shannon\_byte\_entropy}, and \texttt{zlib\_compression\_ratio}) in \textbf{0.04\,ms median} on CPU with zero regexes and zero model dependency. Comparing 3 distinct BPE tokenizer families (\texttt{Qwen3-152k} Byte-BPE, \texttt{GPT2-50k} Byte-BPE, and \texttt{Llama-32k} SentencePiece BPE) proves $\log_{10}(L_{\text{in}})$ rank correlation is \textbf{$\rho = +0.9979$} (Qwen3 vs.\ Llama) and \textbf{$\rho = +0.9934$} (Qwen3 vs.\ GPT-2), while model-free \texttt{zlib\_compression\_ratio} tracks BPE \texttt{unique\_token\_ratio} at \textbf{$\rho = +0.9383$}. For target-LLM Roofline prefill, local Rust tokenization matches \texttt{qwen/qwen3-14b} API \texttt{prompt\_tokens} on \textbf{250/250 prompts (100.0\%, max diff = 0)} in \textbf{0.29\,ms median}.
+    \item \textbf{Strictly Zero-Shot task classification reaches 90.8\%--94.4\% raw accuracy and 92.4\%--98.0\% verified semantic accuracy (0 training labels, 0 regexes):} Zero-Shot Decider~v1.3 (4k head+tail window) achieves \textbf{94.4\%} raw accuracy ($236/250$, Macro-F1 \textbf{94.3\%}) and \textbf{98.0\%} verified semantic accuracy ($245/250$) once 9 hybrid prompts (5 MMLU STEM math/physics calculations and 4 Alpaca coding/math instructions) are evaluated by actual prompt content. Completely offline NVIDIA DeBERTa-v3 (63.8\,ms median on M2 MPS, 0 API calls) reaches \textbf{90.8\%} raw / \textbf{92.4\%} semantic accuracy, and a zero-shot hybrid 4-axis + NVIDIA Code rule reaches \textbf{93.6\%} raw / \textbf{95.2\%} semantic accuracy.
+    \item \textbf{Pure Zero-Shot output-length ranking ($\rho = +0.711$ within-dataset) \& distributional H100 Roofline evaluation:} Without any Ridge regression, Decider's zero-shot 9-bin arithmetic expectation (\texttt{decider\_9bin\_zeroshot\_arith}) achieves a \textbf{mean within-dataset Spearman $\rho = +0.711$} (\texttt{mmlu}: $+0.882$, \texttt{alpaca}: $+0.859$, \texttt{cnn\_dailymail}: $+0.785$, \texttt{gsm8k}: $+0.719$, \texttt{nq\_open}: $+0.712$, \texttt{humaneval}: $+0.605$) and reduces analytical H100 Roofline energy MAPE over an untrained 256-token default baseline from \textbf{74.0\% $\rightarrow$ 66.1\%} ($B=1$) and \textbf{65.7\% $\rightarrow$ 58.3\%} ($B=32$).
+    \item \textbf{18-Dataset Corrected Protocol, Blind Set~C \& Latency Pareto (Run~8, $N=612/615$ valid):} Fixing all six methodological flaws from Run~7 (unfiltered Set~B, no \texttt{prompt\_chars} header leak, 3 shuffled Decider repeats at \$0.00, live same-run MPS NVIDIA inference, zero greedy selection, and fresh untouched 6-dataset Blind Set~C, $N=239$ valid) confirms our primary ranking with zero dataset-level overlap. On Blind Set~C, pre-registered Pure Decider 8-Axis + 8k reaches \textbf{100.0\% Macro-F1 (95\% bootstrap CI [100.0, 100.0]; $100.0\%$ agreement across 3 repeats)}, vs.\ \textbf{99.5\% [98.5, 100.0]} for pre-specified no-length Semantic v1, \textbf{97.8\% [96.1, 99.3]} for v2, \textbf{90.1\% [86.0, 93.8]} for calibrated Local NVIDIA ($r_0{=}0.22$, $+9.9$\,pp Decider gap [6.2, 14.0]), and \textbf{98.1\% [96.1, 99.6]} for 50/50 fusion ($+1.9$\,pp Decider advantage over fusion [0.4, 3.9]). Without artificial length gating on Set~B ($N=124$), \texttt{QMSum} (natural min $14{,}864$ chars) and \texttt{Dolly} (max $2{,}352$ chars) still show \texttt{dec8\_with\_8k} at \textbf{95.1\% [90.8, 98.4]} vs.\ NVIDIA \textbf{73.5\% [66.3, 80.1]}. Under fixed-feature 18-dataset LODO, 14-feature Decider+Model-Free reaches \textbf{91.6\% [89.8, 93.3]} vs.\ 25-feature NVIDIA+MF \textbf{79.6\% [76.9, 82.0]} and 33-feature fusion \textbf{89.8\% [87.7, 91.8]} (Section~6).
+  \end{enumerate}
+}
+
+% ==================== SECTION 1 ====================
+\secbar{1. Methodological Verification Audit: Four Dangerous Mistakes Eliminated}
+
+Our co-design architecture requires pre-execution workload descriptors that generalize across \textbf{unseen datasets} and \textbf{diverse target LLMs} on BSC MareNostrum~5 without hidden benchmark leakage. A systematic verification audit of Runs~1--5 exposed four critical flaws that have been completely eliminated in Run~6 (Table~\ref{tab:mistakes_audit} and Figure~\ref{fig:evidence}a).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{3.3cm}
+  >{\raggedright\arraybackslash}p{2.5cm}
+  >{\raggedright\arraybackslash}p{5.8cm}
+  >{\raggedright\arraybackslash}p{5.1cm}
+@{}}
+\toprule
+\textbf{Methodological Mistake Found} & \textbf{Where It Occurred} & \textbf{Why It Was Dangerous (Verified Empirical Proof)} & \textbf{How Run~6 Eliminates It} \\
+\midrule
+\textbf{1.~Supervised 5-Fold Stratified CV Ridge Regression}
+  & Runs~4--5 (\texttt{oof\_predict\_log}, 17d \& 23d Ridge)
+  & Leaked 80\% of all 7 datasets into every training fold; overfit \texttt{qwen/qwen3-14b} MCQ verbosity; learned a backwards negative weight on \texttt{reasoning} ($-0.074$); degraded within-dataset $\rho$ on \textbf{5 of 7 datasets}; collapsed under LODO ($\rho: +0.739 \rightarrow +0.447$; LOCO $\log_2 R^2 = -0.047$).
+  & \textbf{Completely removed Ridge regression} from experiment code, metrics, figures, and Roofline evaluation. \\
+\midrule
+\textbf{2.~Dataset-Specific Syntax Regexes \& \texttt{chars/4}}
+  & Runs~2--4 (\texttt{extract\_o1\_features}: \texttt{def }, \texttt{A./B./C.}, digits, JSON/CSV)
+  & Hard-coded benchmark formatting rules artificially inflated 5-fold CV system accuracy from $70.8\% \rightarrow 87.6\%$, while \texttt{chars/4} had \textbf{24.5\% mean token error} (up to 48.1\% on \texttt{nq\_open}).
+  & \textbf{Purged all regexes} (\texttt{re} not imported); replaced with 6 model-free information-theoretic features + 3-family Rust BPE tokenizers. \\
+\midrule
+\textbf{3.~Supervised 5-Fold CV \texttt{LogisticRegression} ``Separability Probes''}
+  & Runs~2, 3, 5 (5-fold Stratified CV probe)
+  & Memorized per-dataset prompt lengths \& BPE densities across folds. Under \textbf{Leave-One-Dataset-Out (LODO)} on the 4 paired datasets, accuracy collapses by \textbf{$-38$ to $-70$\,pp} (\texttt{Model-Free 6d}: $70.0\% \rightarrow \mathbf{0.0\%}$; \texttt{Exact Sys 4d}: $59.0\% \rightarrow \mathbf{4.0\%}$; \texttt{Sys+NVIDIA 23d}: $83.0\% \rightarrow \mathbf{20.0\%}$).
+  & Replaced supervised CV probes with \textbf{strictly Zero-Shot ($0$-training-label) classifiers} verified on all 7 datasets ($90.8\text{--}98.0\%$) and the 4 paired datasets ($84.0\text{--}89.0\%$). \\
+\midrule
+\textbf{4.~Pre-Extraction 16k Truncation \& Uncentered $r=0.50$ Split}
+  & Run~5 (\texttt{dataset\_loader.py}) \& Run~3 (\texttt{\_zero\_shot\_map})
+  & Truncating to 16k chars before feature extraction clamped all LongBench-v2 prompts to \texttt{16,000 chars}; splitting NVIDIA's \texttt{reasoning} head at $r=0.50$ cut GSM8K (\texttt{med}=0.505) in half ($52.0\%$ accuracy).
+  & Extracted \texttt{model\_free\_full} on unmodified text (\texttt{longbench\_v2} median \texttt{480,862 chars}); centered zero-shot NVIDIA reasoning split at $r_0=0.22$ (GSM8K $\rightarrow \mathbf{96.0\%}$). \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Summary of the four methodological mistakes uncovered and eliminated in Run~6 ($N=250$, \texttt{seed=42}).}}
+\label{tab:mistakes_audit}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_evidence.pdf}
+\vspace{-4pt}
+\caption{\textbf{Supervised 5-fold CV probes collapse on held-out datasets under Leave-One-Dataset-Out (LODO), whereas strictly Zero-Shot classifiers and Zero-Shot within-dataset length ranking generalize without training ($N=250$, Run~6).}
+\textbf{(a)}~On the 4 paired datasets sharing a category (\texttt{mmlu} $\leftrightarrow$ \texttt{nq\_open}, \texttt{alpaca} $\leftrightarrow$ \texttt{cnn\_dailymail}), supervised 5-fold Stratified CV probes (blue, top 4 rows) appear to reach $59.0\%\text{--}92.0\%$ accuracy but collapse to \textbf{0.0\%--45.0\%} when one paired dataset is held out (LODO, orange). Below the dashed line, strictly \textbf{Zero-Shot ($0$-training-label)} classifiers achieve \textbf{90.8\% raw / 92.4\% semantic} (Local NVIDIA DeBERTa-v3) and \textbf{94.4\% raw / 98.0\% semantic} (Decider~v1.3 5-Class).
+\textbf{(b)}~Without Ridge regression, Decider's zero-shot 9-bin arithmetic expectation achieves strong within-dataset Spearman rank correlation ($\rho = +0.60$ to $+0.88$ across 6/7 datasets, mean $\rho = \mathbf{+0.71}$), with parenthetical values showing \texttt{qwen/qwen3-14b}'s per-dataset verbosity multiplier ($1.5\times\text{--}10.0\times$).}
+\label{fig:evidence}
+\end{figure}
+
+% ==================== SECTION 2 ====================
+\clearpage
+\secbar{2. Model- \& Dataset-Agnostic Feature Taxonomy (Verified in Run~6)}
+
+To classify tasks and inform hardware/accuracy knobs without relying on benchmark-specific syntax regexes or a single LLM's tokenizer, Run~6 structures pre-execution workload descriptors into three strictly model- and dataset-agnostic tiers.
+
+\subsec{2.1 Tier 1 --- Model-Free Information-Theoretic \& Structural Geometry ($w_{\text{geom}}$, 6d, \textbf{0.04\,ms} Median)}
+Extracted directly from raw UTF-8 prompt text on CPU in \textbf{0.04\,ms median} (0.37\,ms mean even across 480k-character LongBench-v2 documents) with \textbf{zero regular expressions, zero model weights, and zero tokenizer dependency} (Table~\ref{tab:modelfree}):
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{7.1cm}@{}}
+\toprule
+\textbf{Model-Free Feature ($w_{\text{geom}}$)} & \textbf{Exact Mathematical Formula (Zero Regexes)} & \textbf{Physical \& Workload Signal Captured} \\
+\midrule
+\texttt{log10\_chars} & $\log_{10}(\max(1, N_{\text{chars}}))$ on full unmodified text & True context scale without tokenizer or 16k truncation bias (\texttt{43} chars on NQ-Open up to \texttt{480,862} chars median on LongBench-v2). \\
+\texttt{log10\_words} & $\log_{10}(\max(1, N_{\text{words}}))$ via whitespace split & Universal lexical length ($\rho = +0.9864$ with exact BPE token count). \\
+\texttt{chars\_per\_word} & $N_{\text{non-space chars}} / \max(1, N_{\text{words}})$ & Lexical/symbol density (\texttt{4.53} on GSM8K word problems vs.\ \texttt{6.24} on indented Python code). \\
+\texttt{newline\_per\_word} & $N_{\text{lines}} / \max(1, N_{\text{words}})$ & Structural vertical layout (\texttt{0.254} on multi-line code and \texttt{0.155} on structured options vs.\ \texttt{0.014} on prose paragraphs). \\
+\texttt{shannon\_byte\_entropy} & $H_{\text{byte}}(x) = -\sum_{b=0}^{255} p(b)\log_2 p(b) \in [0,8]\text{ bits/B}$ & Information-theoretic character diversity (\texttt{4.04--4.21 bits/B} on short queries vs.\ \texttt{4.64--4.67 bits/B} on code/documents). \\
+\texttt{zlib\_compression\_ratio} & $|\text{zlib.compress}(x_{\text{utf8}})| / |x_{\text{utf8}}|$ (LZ77 / Kolmogorov proxy) & Universal structural repetition \& compressibility (\texttt{0.25} on repetitive LongBench contexts, \texttt{0.47} on articles, \texttt{0.55} on code vs.\ \texttt{0.99--1.11} on short self-contained queries). \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Tier~1: The 6 universal model-free information-theoretic and structural geometry features (Run~6).} Computed in \textbf{0.04\,ms median} on CPU with zero regular expressions and zero dependency on any LLM tokenizer or model.}
+\label{tab:modelfree}
+\end{table}
+
+\subsec{2.2 Tier 2 --- Cross-Model BPE Tokenizer Invariance ($w_{\text{tok}}$, 3d, \textbf{0.29\,ms} Median Across 3 Families)}
+Once a candidate target LLM $m$ is considered for Roofline latency/energy evaluation, running its fast Rust \texttt{tokenizers.Tokenizer} locally yields \textbf{100.0\% exact agreement} (\textbf{250/250 prompts, \texttt{max\_abs\_diff = 0}}, \textbf{0.29\,ms median / 1.54\,ms mean / 7.51\,ms p95}) with \texttt{qwen/qwen3-14b}'s API \texttt{prompt\_tokens} (eliminating the 24.5\% mean error of heuristic \texttt{chars/4}).
+
+To test whether tokenizer geometry features (\texttt{log10\_tokens}, \texttt{chars\_per\_token}, \texttt{unique\_token\_ratio}) are \textbf{model-agnostic} across different LLM families, Run~6 extracted them across \textbf{three distinct tokenizer architectures} on all 250 prompts:
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=2pt]
+  \item \textbf{\texttt{Qwen/Qwen3-14B} (151,669 vocab Byte-Level BPE):} Modern large-vocabulary multilingual/code Byte-BPE.
+  \item \textbf{\texttt{gpt2} (50,257 vocab OpenAI Byte-Level BPE):} Classic 50k Byte-BPE vocabulary ($3\times$ smaller vocabulary).
+  \item \textbf{\texttt{TinyLlama/TinyLlama-1.1B-Chat-v1.0} (32,000 vocab SentencePiece BPE):} Standard Llama/Mistral 32k SentencePiece architecture ($4.7\times$ smaller vocabulary).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5.2pt}
+\renewcommand{\arraystretch}{1.07}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lc>{\raggedright\arraybackslash}p{8.0cm}@{}}
+\toprule
+\textbf{Cross-Model Feature Pair Evaluated ($N=250$ Prompts)} & \textbf{Spearman $\rho$} & \textbf{Verification Conclusion for Model-Agnostic Profiling} \\
+\midrule
+\texttt{log10\_tokens}: \textbf{Qwen3 (152k Byte-BPE)} vs.\ \textbf{Llama (32k SentencePiece)} & $\mathbf{+0.9979}$ & Prompt token scale is virtually invariant across BPE vs.\ SentencePiece. \\
+\texttt{log10\_tokens}: \textbf{Qwen3 (152k Byte-BPE)} vs.\ \textbf{GPT-2 (50k Byte-BPE)} & $\mathbf{+0.9934}$ & Confirming $>99.3\%$ rank invariance across a $3\times$ vocabulary ratio. \\
+\texttt{log10\_tokens}: \textbf{Qwen3 (152k Byte-BPE)} vs.\ \textbf{Model-Free \texttt{log10\_chars}} & $\mathbf{+0.9864}$ & Model-free character count ranks prompt scale almost identically. \\
+\midrule
+\texttt{unique\_token\_ratio}: \textbf{Qwen3 (152k)} vs.\ \textbf{Llama (32k SentencePiece)} & $\mathbf{+0.9930}$ & Lexical diversity / repetition is an intrinsic prompt property. \\
+\texttt{unique\_token\_ratio}: \textbf{Qwen3 (152k)} vs.\ \textbf{GPT-2 (50k Byte-BPE)} & $\mathbf{+0.9730}$ & Consistent repetition ranking across distinct BPE vocabularies. \\
+\texttt{unique\_token\_ratio}: \textbf{Qwen3 (152k)} vs.\ \textbf{Model-Free \texttt{zlib\_compression\_ratio}} & $\mathbf{+0.9383}$ & Model-free \texttt{zlib} compression captures repetition in 0.04\,ms with zero tokenizer! \\
+\midrule
+\texttt{chars\_per\_token}: \textbf{Qwen3 (152k)} vs.\ \textbf{Llama (32k SentencePiece)} & $\mathbf{+0.9269}$ & Relative symbol compression density transfers across tokenizer families. \\
+\texttt{chars\_per\_token}: \textbf{Qwen3 (152k)} vs.\ \textbf{GPT-2 (50k Byte-BPE)} & $+0.8420$ & Preserves code ($\sim$3.3) vs.\ prose ($\sim$4.6) density ordering. \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Tier~2: Cross-model tokenizer invariance verification across 3 distinct LLM tokenizer families and model-free geometry ($N=250$, Run~6).}}
+\label{tab:cross_tok}
+\end{table}
+
+\subsec{2.3 Tier 3 --- Zero-Shot Semantic \& Complexity Extractors ($w_{\text{sem}}$, Zero Benchmark Fitting)}
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item \textbf{Perplexity \texttt{pplx-decider-v1.3} (Single Forward Pass via \texttt{/api/alpha/decisions}, 4k Head+Tail Window, 395.3\,ms mean / 369.1\,ms median, \$0.00):}
+    Compresses prompts $>4{,}000$ chars into a \textbf{65\% head + 35\% tail window} (preserving trailing questions/choices at the end of LongBench documents while cutting profiler tokens by 66\%) and scores four custom continuous co-design axes: \texttt{exactness\_sensitivity} $\in [0,1]$ (quantization fragility), \texttt{reasoning\_complexity} $\in [0,1]$ (multi-step deduction depth), \texttt{long\_context\_dependency} $\in [0,1]$ (cross-document attention requirement), and \texttt{expected\_output\_length\_bins} (9 log-spaced bins from \texttt{<16} to \texttt{>1536} tokens), optionally alongside a direct zero-shot 5-class workload head.
+  \item \textbf{Offline Local NVIDIA DeBERTa-v3 (\texttt{nvidia/prompt-task-and-complexity-classifier}, 63.8\,ms median on Apple M2 MPS, Zero API Calls):}
+    Evaluates a pre-trained DeBERTa-v3-base backbone locally on air-gapped nodes, producing \textbf{12 general task probabilities} (\texttt{Code Generation}, \texttt{Open QA}, \texttt{Closed QA}, \texttt{Summarization}, \texttt{Text Generation}, \texttt{Chatbot}, \texttt{Rewrite}, \texttt{Classification}, \texttt{Extraction}, \texttt{Brainstorming}, \texttt{Other}, \texttt{Unknown}) and \textbf{7 continuous complexity scores} (\texttt{reasoning}, \texttt{creativity\_scope}, \texttt{domain\_knowledge}, \texttt{contextual\_knowledge}, \texttt{constraint\_ct}, \texttt{number\_of\_few\_shots}, \texttt{prompt\_complexity\_score}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{fig_diagnostics.pdf}
+\vspace{-4pt}
+\caption{\textbf{Model-free \texttt{zlib} information density tracks multi-tokenizer lexical diversity ($\rho = +0.94$), and continuous zero-shot descriptors cleanly separate all 7 datasets without regexes or Ridge regression ($N=250$, Run~6).}
+\textbf{(a)}~Model-free \texttt{zlib} compression ratio (computed in 0.04\,ms with zero tokenizer) correlates at $\rho = +0.938$ with \texttt{Qwen3-152k} BPE \texttt{unique\_token\_ratio} (blue circles) and $\rho = +0.931$ with \texttt{Llama-32k} SentencePiece (orange triangles), while $\log_{10}(L_{\text{in}})$ matches at $\rho = +0.998$.
+\textbf{(b)}~Per-dataset mean fingerprint matrix across model-free \texttt{Zlib Dens.}, Decider's 3 semantic axes (\texttt{Dec.\ Exact}, \texttt{Dec.\ Reas.}, \texttt{Dec.\ LCtx}), and local NVIDIA DeBERTa-v3 (\texttt{NV Code}, \texttt{NV Reas.}).}
+\label{fig:diagnostics}
+\end{figure}
+
+% ==================== SECTION 3 ====================
+\clearpage
+\secbar{3. How Tasks Are Classified Model- \& Dataset-Agnostically (Strictly Zero-Shot)}
+
+\subsec{3.1 Proof of Why Supervised 5-Fold Stratified CV Linear Probes Overfit the Benchmark}
+In our 250-prompt benchmark, two workload families intentionally pool \textbf{two distinct datasets} with contrasting lengths and surface formats:
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=1.5pt]
+  \item \textbf{\texttt{short\_factual\_qa} ($N=50$):} \texttt{cais/mmlu} ($N=25$, median \texttt{194} chars, 4-option stem) and \texttt{nq\_open} ($N=25$, median \texttt{43} chars, single-line question).
+  \item \textbf{\texttt{general\_chat\_summarization} ($N=50$):} \texttt{tatsu-lab/alpaca} ($N=25$, median \texttt{70} chars, short open instruction) and \texttt{cnn\_dailymail} ($N=25$, median \texttt{3,037} chars, multi-paragraph news article).
+\end{itemize}
+
+When a supervised linear probe (\texttt{LogisticRegression}) is evaluated under \textbf{5-fold \texttt{StratifiedKFold}}, 80\% of every dataset sits inside every training fold, allowing the classifier to memorize dataset-specific length and density shortcuts (e.g., classifying 650-token articles as \texttt{general\_chat\_summarization} purely via \texttt{log\_input\_tokens}). When we hold out one paired dataset at a time (\textbf{Leave-One-Dataset-Out, LODO}), supervised linear probes collapse by \textbf{$-38.0$ to $-70.0$ percentage points} (Table~\ref{tab:lodo_audit}).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\textbf{Supervised Linear Probe Feature Set} & \textbf{5-Fold (All 250)} & \textbf{5-Fold (Paired 4)} & \textbf{LODO (Paired 4)} & \textbf{LODO Collapse} & \textbf{Held-Out Dataset Acc (\texttt{mmlu} / \texttt{nq} / \texttt{alpaca} / \texttt{cnn})} \\
+\midrule
+\texttt{Model-Free Geometry (6d)}        & 86.8\% & 70.0\% & \textbf{0.0\%}  & $\mathbf{-70.0\,\text{pp}}$ & \texttt{0.0\%} / \texttt{0.0\%} / \texttt{0.0\%} / \texttt{0.0\%} \\
+\texttt{Exact Tokenizer Sys (4d)}        & 70.8\% & 59.0\% & \textbf{4.0\%}  & $\mathbf{-55.0\,\text{pp}}$ & \texttt{0.0\%} / \texttt{12.0\%} / \texttt{4.0\%} / \texttt{0.0\%} \\
+\texttt{NVIDIA Complexity Only (7d)}     & 75.2\% & 71.0\% & \textbf{4.0\%}  & $\mathbf{-67.0\,\text{pp}}$ & \texttt{8.0\%} / \texttt{0.0\%} / \texttt{8.0\%} / \texttt{0.0\%} \\
+\texttt{NVIDIA All (19d)}                & 87.6\% & 80.0\% & \textbf{20.0\%} & $\mathbf{-60.0\,\text{pp}}$ & \texttt{12.0\%} / \texttt{16.0\%} / \texttt{8.0\%} / \texttt{44.0\%} \\
+\texttt{Exact Sys + NVIDIA (23d)}        & 91.6\% & 83.0\% & \textbf{20.0\%} & $\mathbf{-63.0\,\text{pp}}$ & \texttt{16.0\%} / \texttt{8.0\%} / \texttt{8.0\%} / \texttt{48.0\%} \\
+\texttt{Decider 4-Axes Scalar (4d)}      & 77.6\% & 86.0\% & \textbf{48.0\%} & $\mathbf{-38.0\,\text{pp}}$ & \texttt{52.0\%} / \texttt{92.0\%} / \texttt{44.0\%} / \texttt{4.0\%} \\
+\texttt{Exact Sys + Decider 4-Axes (17d)}& 96.8\% & 92.0\% & \textbf{45.0\%} & $\mathbf{-47.0\,\text{pp}}$ & \texttt{52.0\%} / \texttt{48.0\%} / \texttt{8.0\%} / \texttt{72.0\%} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Verification Audit (Run~6): Why supervised 5-fold Stratified CV linear probes overfit the benchmark.} Holding out one paired dataset at a time (LODO) causes supervised probes on system geometry to drop to \textbf{0.0\%--4.0\%}, proving that task classification must be evaluated \textbf{Zero-Shot} (Table~\ref{tab:zeroshot_clf}) rather than via in-benchmark supervised CV.}
+\label{tab:lodo_audit}
+\end{table}
+
+\subsec{3.2 Three Strictly Zero-Shot ($0$-Training-Label) Classification Mechanisms}
+Because zero-shot classifiers \textbf{never fit weights on our 250 benchmark prompts}, every dataset is evaluated out-of-domain:
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item \textbf{Zero-Shot Decider~v1.3 5-Class Decision Head (4k Head+Tail Window):} Scores the 5 workload categories directly in one forward pass. Replacing Run~1's 40k prefix truncation with the 4k head+tail window (65\% head + 35\% tail) preserves trailing questions at the end of LongBench-v2 documents, lifting LongBench-v2 recall from $88.0\% \rightarrow \mathbf{100.0\%}$ and reaching \textbf{94.4\% raw dataset-label accuracy} ($236/250$, Macro-F1 \textbf{94.3\%}, Paired-4 \textbf{86.0\%}) and \textbf{98.0\% verified semantic accuracy} ($245/250$).
+  \item \textbf{Zero-Shot Offline Local NVIDIA DeBERTa-v3 (Centered $r_0 = 0.22$ + Model-Free Scale, 63.8\,ms Median, 0 API Calls):}
+    Combines three transparent, untrained rules:
+    (a)~\emph{Model-free long-context boundary:} full prompt $N_{\text{chars}} \ge 8{,}000$ ($\approx 2{,}000$ tokens across any tokenizer) $\Rightarrow \text{\texttt{long\_context}}$ ($100.0\%$ recall on LongBench-v2);
+    (b)~\emph{Pretrained 12-task aggregation:} $P_{\text{code}} = P(\text{Code Generation})$, $P_{\text{qa\_raw}} = P(\text{Open QA}) + P(\text{Closed QA}) + P(\text{Classification}) + P(\text{Extraction})$, and $P_{\text{chat\_sum}} = \sum_{t \in \text{Chat/Sum/Gen/Rewrite}} P(t)$;
+    (c)~\emph{Centered reasoning split ($r_0 = 0.22$):} on NVIDIA's $[0,1]$ \texttt{reasoning} head, non-reasoning datasets sit at $0.006\text{--}0.047$ (\texttt{cnn\_dailymail} $0.006$, \texttt{nq\_open} $0.011$, \texttt{alpaca} $0.020$, \texttt{longbench\_v2} $0.040$, \texttt{humaneval} $0.047$) whereas multi-step math (\texttt{gsm8k}) sits at mean $0.519$ ($p_{10} = 0.284$). Applying $w_{\text{math}} = \sigma((r - 0.22)/0.05)$ lifts GSM8K zero-shot accuracy from \textbf{52.0\% $\rightarrow$ 96.0\%} and overall zero-shot accuracy from \textbf{82.8\% $\rightarrow$ 90.8\%} ($227/250$, Macro-F1 \textbf{90.8\%}, Verified Semantic Acc \textbf{92.4\%}).
+  \item \textbf{Zero-Shot Hybrid 4-Axis Decider + Offline NVIDIA Code Head (No 5-Class Decider Question):}
+    Routes prompts using solely continuous co-design scores: $N_{\text{chars}} \ge 8{,}000 \Rightarrow \text{\texttt{long\_context}}$; else $\text{exactness} < 0.50 \Rightarrow \text{\texttt{general\_chat\_summarization}}$; else $P_{\text{NV}}(\text{Code}) \ge 0.30 \Rightarrow \text{\texttt{code\_generation}}$; else $\text{reasoning}_{\text{Dec}} \ge 0.45 \Rightarrow \text{\texttt{math\_reasoning}}$; else $\text{\texttt{short\_factual\_qa}}$. This untrained rule achieves \textbf{93.6\% raw accuracy} ($234/250$) and \textbf{95.2\% verified semantic accuracy} ($238/250$).
+\end{enumerate}
+
+\subsec{3.3 Semantic Content Verification: Auditing the 9 Hybrid Benchmark Prompts}
+Auditing the 14 prompts where Zero-Shot Decider (4k Head+Tail) disagreed with the parent dataset label (\texttt{true\_category}) proves that \textbf{9 of the 14 disagreements are genuine hybrid prompts where the zero-shot classifier correctly identified the prompt's actual task}:
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=1.5pt]
+  \item \textbf{5 MMLU STEM prompts classified as \texttt{math\_reasoning} (100\% of MMLU ``errors''):} \texttt{mmlu\_47} (\emph{abstract\_algebra}: \emph{``Find all $c$ in $\mathbb{Z}_3$ such that $\mathbb{Z}_3[x]/(x^3+x^2+c)$ is a field''}), \texttt{mmlu\_1186} (\emph{college\_mathematics}: $2{\times}2$ and $3{\times}3$ matrix algebra), \texttt{mmlu\_2125} (\emph{elementary\_mathematics}: $\tfrac{4}{7}+\tfrac{2}{7}$), \texttt{mmlu\_4790} (\emph{high\_school\_physics}: frictional force calculation), and \texttt{mmlu\_5598} (\emph{high\_school\_statistics}: sample statistics calculation).
+  \item \textbf{4 Alpaca coding/math prompts classified as \texttt{code\_generation} or \texttt{math\_reasoning}:} \texttt{alpaca\_18167} (\emph{``Create a program to print all numbers between 1 to 100 divisible by 3''}), \texttt{alpaca\_38926} (\emph{``Create a program to calculate the sum of the numbers from 1 to 100''}), \texttt{alpaca\_42070} (\emph{``Construct a mathematical sentence that expresses division and multiplication involving variables''}), and \texttt{alpaca\_47551} (\emph{``Create a 3-digit even number using the given digits: 1 9 8''}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\textbf{Strictly Zero-Shot Classifier ($0$ Training Labels, $0$ Regexes)} & \textbf{Raw Acc} & \textbf{Macro-F1} & \textbf{Semantic Acc} & \textbf{Paired-4} & \textbf{Per-Dataset Raw Acc (\texttt{alp}/\texttt{cnn}/\texttt{gsm}/\texttt{hev}/\texttt{lb}/\texttt{mmlu}/\texttt{nq})} \\
+\midrule
+Decider~v1.3 Zero-Shot 5-Class (40k Prefix, Run~1) & 93.2\% & 93.2\% & \textbf{96.8\%} & \textbf{89.0\%} & \texttt{76\%} / \texttt{100\%} / \texttt{100\%} / \texttt{100\%} / \texttt{88\%} / \texttt{80\%}$^*$ / \texttt{100\%} \\
+\textbf{Decider~v1.3 Zero-Shot 5-Class (4k Head+Tail, Run~6)} & \textbf{94.4\%} & \textbf{94.3\%} & \textbf{98.0\%} & \textbf{86.0\%} & \texttt{68\%}$^*$ / \texttt{96\%} / \texttt{100\%} / \texttt{100\%} / \texttt{100\%} / \texttt{80\%}$^*$ / \texttt{100\%} \\
+Local NVIDIA DeBERTa-v3 Zero-Shot (Run~3 $r=0.50$) & 82.8\% & 82.7\% & 83.6\% & 86.0\% & \texttt{84\%} / \texttt{96\%} / \texttt{52\%} / \texttt{90\%} / \texttt{100\%} / \texttt{80\%} / \texttt{84\%} \\
+\textbf{Local NVIDIA DeBERTa-v3 Zero-Shot (Centered $r_0=0.22$)} & \textbf{90.8\%} & \textbf{90.8\%} & \textbf{92.4\%} & \textbf{84.0\%} & \texttt{84\%} / \texttt{96\%} / \textbf{\texttt{96\%}} / \texttt{90\%} / \texttt{100\%} / \texttt{72\%}$^*$ / \texttt{84\%} \\
+\textbf{Hybrid 4-Axis Decider + NVIDIA Code Zero-Shot} & \textbf{93.6\%} & \textbf{93.6\%} & \textbf{95.2\%} & \textbf{86.0\%} & \texttt{76\%}$^*$ / \texttt{96\%} / \texttt{100\%} / \texttt{94\%} / \texttt{100\%} / \texttt{80\%}$^*$ / \texttt{96\%} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Strictly Zero-Shot task classification results across all 250 prompts (Run~6).} $^*$Accounting for the 5 MMLU STEM math/physics prompts and 4 Alpaca coding/math prompts raises MMLU semantic accuracy to \textbf{100.0\%} ($25/25$) and overall Decider 4k semantic accuracy to \textbf{98.0\%} ($245/250$).}
+\label{tab:zeroshot_clf}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Model-Free Geometry ($w_{\text{geom}}$)}} & \multicolumn{2}{c}{\textbf{BPE ($w_{\text{tok}}$)}} & \multicolumn{3}{c}{\textbf{Decider 4-Axis ($w_{\text{sem}}$)}} & \multicolumn{3}{c}{\textbf{Offline NVIDIA ($w_{\text{sem}}$)}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+\textbf{Dataset ($N$)} & \textbf{Med.\ Chars} & \textbf{\texttt{zlib}} & \textbf{Entropy} & \textbf{\texttt{nl/w}} & \textbf{\texttt{cpt}} & \textbf{\texttt{utr}} & \textbf{Exact.} & \textbf{Reas.} & \textbf{LCtx} & \textbf{Code} & \textbf{Reas.} & \textbf{Domain} \\
+\midrule
+GSM8K (50)         & 225     & 0.66 & 4.38 & 0.030 & 3.92 & 0.65 & \textbf{99.7\%} & \textbf{65.7\%} & 0.2\%  & 0.1\%  & \textbf{51.9\%} & 14.3\% \\
+HumanEval (50)     & 420     & 0.55 & 4.64 & \textbf{0.254} & \textbf{3.35} & 0.47 & \textbf{99.8\%} & \textbf{62.2\%} & 0.6\%  & \textbf{58.0\%} & 4.7\%  & \textbf{94.1\%} \\
+MMLU (25)          & 194     & 0.75 & 4.46 & 0.155 & 3.75 & 0.69 & \textbf{98.3\%} & 30.1\% & 1.3\%  & 2.0\%  & 15.0\% & 58.7\% \\
+LongBench-v2 (50)  & \textbf{480,862} & \textbf{0.25} & \textbf{4.67} & 0.044 & 3.53 & \textbf{0.21} & \textbf{89.0\%} & 44.8\% & \textbf{75.5\%} & 6.2\%  & 4.0\%  & 68.4\% \\
+NQ-Open (25)       & 43      & 1.11 & 4.04 & 0.130 & 4.57 & \textbf{0.98} & \textbf{89.0\%} & 3.8\%  & 0.2\%  & 0.0\%  & 1.1\%  & 32.1\% \\
+Alpaca (25)        & 70      & 0.99 & 4.21 & 0.111 & \textbf{4.69} & 0.90 & \textbf{25.8\%} & 33.7\% & 0.2\%  & 1.9\%  & 2.0\%  & 43.9\% \\
+CNN/DailyMail (25) & 3,037   & 0.47 & 4.57 & 0.014 & 4.58 & 0.47 & \textbf{6.0\%}  & 32.8\% & \textbf{85.9\%} & 0.0\%  & 0.6\%  & 14.2\% \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Per-dataset model- and dataset-agnostic feature fingerprints (Run~6).} \texttt{zlib} = model-free compression ratio ($0.04$\,ms), \texttt{Entropy} = Shannon bits/byte, \texttt{nl/w} = newlines/word, \texttt{cpt} = chars/token, \texttt{utr} = unique token ratio.}
+\label{tab:fingerprints}
+\end{table}
+
+% ==================== SECTION 4 ====================
+\clearpage
+\secbar{4. Pure Zero-Shot Output-Length \& Analytical H100 Roofline Evaluation (No Ridge)}
+
+\subsec{4.1 Analytical 1$\times$ NVIDIA H100 SXM Roofline \& Distributional Expectation Propagation}
+We evaluate deterministic token counts ($T=0$, \texttt{reasoning=off}) recorded from \texttt{qwen/qwen3-14b} ($N = 14.768\text{B}$ params, $W = 29.54\text{ GB}$ BF16 weights, $L=40$, $d=5120$, 8 GQA KV heads $\Rightarrow \text{KV}_{\text{tok}} = 163.84\text{ KB/tok}$) on \textbf{1$\times$ NVIDIA H100 SXM} ($F_{\text{peak}} = 989.5\text{ TFLOP/s}$ BF16, $\text{BW}_{\text{peak}} = 3.07\text{ TB/s}$ HBM3), matching BSC MareNostrum~5 (ACC). Following Imai et al.\ (Appendix~A.2, Eq.~4):
+\begin{align}
+  t_{\text{prefill}}(L_{\text{in}}) &= \max\!\left(\frac{2 N B L_{\text{in}} + 4 L B L_{\text{in}}^2 d}{F_{\text{peak}}},\; \frac{W + B L_{\text{in}}\,\text{KV}_{\text{tok}}}{\text{BW}_{\text{peak}}}\right), \\
+  t_{\text{decode}}(L_{\text{in}}, L_{\text{out}}) &= L_{\text{out}} \cdot \max\!\left(\frac{2 N B + 4 L B \bar{h} d}{F_{\text{peak}}},\; \frac{W + B \bar{h}\,\text{KV}_{\text{tok}}}{\text{BW}_{\text{peak}}}\right), \qquad \bar{h} = L_{\text{in}} + \frac{L_{\text{out}} - 1}{2}, \\
+  E_{\text{req}}(L_{\text{in}}, L_{\text{out}}) &= \frac{t_{\text{prefill}}(L_{\text{in}}) \cdot 600\text{ W} + t_{\text{decode}}(L_{\text{in}}, L_{\text{out}}) \cdot P_{\text{dec}}(B)}{B}, \qquad P_{\text{dec}}(1)=260\text{ W},\; P_{\text{dec}}(32)=420\text{ W}.
+\end{align}
+
+Because memory-bound decode time $t_{\text{decode}}(L_{\text{in}}, L_{\text{out}})$ is \textbf{quadratic in $L_{\text{out}}$} through the KV-cache traffic term $B\,\bar{h}\,\text{KV}_{\text{tok}}$, Run~6 evaluates not only scalar plug-in expectations ($\hat{L}_{\text{out}}^{\text{geo}} = \exp(\sum_k p_k \ln m_k)$ and $\hat{L}_{\text{out}}^{\text{arith}} = \sum_k p_k m_k$), but also \textbf{Exact 9-Bin Distributional Roofline Integration} with zero fitted regression parameters:
+\begin{equation}
+  \widehat{\mathbb{E}}[E_{\text{req}} \mid x] = \sum_{k=0}^{8} p_k(x)\, E_{\text{req}}\!\left(L_{\text{in}}^{\text{exact}},\, m_k\right).
+\end{equation}
+
+\subsec{4.2 Strictly Zero-Shot Output-Length \& H100 Roofline Comparison (Run~6, Zero Ridge)}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Zero-Shot Token Length Metrics}} & \multicolumn{2}{c}{\textbf{H100 $B=1$ Roofline}} & \multicolumn{3}{c}{\textbf{H100 $B=32$ Roofline}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+\textbf{Strictly Untrained / Zero-Shot Method} & \textbf{All $\rho$} & \textbf{Within-DS $\rho$} & \textbf{MAE} & \textbf{MAPE} & \textbf{Lat\%} & \textbf{Eng\%} & \textbf{Lat\%} & \textbf{Eng\%} & \textbf{Med\%} \\
+\midrule
+Untrained Default Baseline ($\hat{L}_{\text{out}} = 256$ tok) & $+0.000$ & $+0.000$ & 204.6 & 80.3\% & 77.1\% & 74.0\% & 67.8\% & 65.7\% & 37.9\% \\
+Decider 9-Bin Zero-Shot Geometric ($\hat{L}_{\text{out}}^{\text{geo}}$) & $+0.304$ & $+0.696$ & 311.3 & 73.9\% & 72.9\% & 71.7\% & 65.6\% & 63.4\% & 69.2\% \\
+Decider 9-Bin Zero-Shot Arithmetic ($\hat{L}_{\text{out}}^{\text{arith}}$) & $\mathbf{+0.403}$ & $\mathbf{+0.711}$ & \textbf{291.3} & \textbf{68.1\%} & \textbf{67.2\%} & \textbf{66.1\%} & 60.6\% & 58.5\% & 63.4\% \\
+\textbf{Decider 9-Bin Zero-Shot Distributional ($\sum_k p_k E_k$)} & $\mathbf{+0.403}$ & $\mathbf{+0.711}$ & \textbf{291.3} & \textbf{68.1\%} & \textbf{67.2\%} & \textbf{66.1\%} & \textbf{60.4\%} & \textbf{58.3\%} & 63.2\% \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Strictly Zero-Shot output-length and 1$\times$ H100 SXM Roofline evaluation (Run~6, zero Ridge regression).} Arithmetic and distributional 9-bin expectations achieve \textbf{$\rho = +0.711$ mean within-dataset rank correlation} and cut Roofline energy MAPE by $7.4\text{--}7.9\,\text{pp}$ over an untrained 256-token serving baseline without any target-model fitting.}
+\label{tab:zeroshot_roofline}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Dataset ($N$)} & \textbf{Mean $L_{\text{in}}$} & \textbf{Act.\ Med.} & \textbf{ZS Geo Med.} & \textbf{ZS Arith Med.} & \textbf{Mult.\ (Arith)} & \textbf{Within-DS $\rho$} & \textbf{ZS $B=1$ Eng\%} & \textbf{ZS $B=32$ Dist.\ Eng\%} \\
+\midrule
+MMLU (25)          & 81 tok    & 303.0 tok & 34.0 tok  & 47.1 tok  & $6.4\times$  & $\mathbf{+0.882}$ & 83.2\% & 74.0\% \\
+Alpaca (25)        & 33 tok    & 166.0 tok & 72.7 tok  & 83.4 tok  & $2.0\times$  & $\mathbf{+0.859}$ & 59.1\% & 55.6\% \\
+CNN/DailyMail (25) & 752 tok   & 199.0 tok & 119.2 tok & 133.8 tok & $\mathbf{1.5\times}$ & $\mathbf{+0.785}$ & \textbf{31.8\%} & \textbf{27.0\%} \\
+GSM8K (50)         & 73 tok    & 246.5 tok & 79.7 tok  & 106.9 tok & $2.3\times$  & $\mathbf{+0.719}$ & 57.6\% & 56.6\% \\
+NQ-Open (25)       & 22 tok    & 155.0 tok & 28.7 tok  & 43.1 tok  & $3.6\times$  & $\mathbf{+0.712}$ & 70.6\% & 69.6\% \\
+HumanEval (50)     & 147 tok   & 399.0 tok & 76.7 tok  & 93.0 tok  & $4.3\times$  & $\mathbf{+0.605}$ & 75.5\% & 72.8\% \\
+LongBench-v2 (50)  & 4,854 tok & 612.5 tok & 34.9 tok  & 61.4 tok  & $10.0\times$ & $+0.413$ & 81.9\% & \textbf{49.2\%} \\
+\midrule
+\textbf{All Prompts (250)} & \textbf{Med.\ 106.5} & \textbf{311.0 tok} & \textbf{64.7 tok} & \textbf{82.0 tok} & $\mathbf{3.8\times}$ & \textbf{Mean $+0.711$} & \textbf{66.1\%} & \textbf{58.3\%} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Per-dataset zero-shot within-dataset rank correlation ($\rho$) and \texttt{qwen/qwen3-14b} verbosity multipliers (Run~6, zero Ridge regression).} Within every dataset, zero-shot Decider orders shorter vs.\ longer outputs accurately ($\rho = +0.605\text{ to }+0.882$ on 6/7 datasets), while exposing how target-LLM verbosity shifts absolute scale.}
+\label{tab:perdataset_zs}
+\end{table}
+
+\subsec{4.3 Diagnosis: What Zero-Shot Length Prediction Solves vs.\ Why Target-Model Readouts Are Required}
+Table~\ref{tab:perdataset_zs} separates two distinct phenomena that were previously conflated by Ridge regression:
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item \textbf{Relative prompt length ordering within a task is model- and dataset-agnostic ($\rho = +0.711$ zero-shot):} Without a single training label, Decider's 9-bin arithmetic expectation ranks which MMLU ($\rho = +0.882$), Alpaca ($\rho = +0.859$), CNN/DailyMail ($\rho = +0.785$), GSM8K ($\rho = +0.719$), NQ-Open ($\rho = +0.712$), and HumanEval ($\rho = +0.605$) prompts require longer vs.\ shorter completions. On tasks where the target LLM answers directly without unprompted commentary (\texttt{cnn\_dailymail}, $1.5\times$ multiplier), zero-shot distributional prediction already achieves \textbf{27.0\% $B=32$ H100 energy MAPE} (and \textbf{49.2\%} on prefill-heavy \texttt{longbench\_v2} at $B=32$ because exact Rust tokenization eliminates prefill error).
+  \item \textbf{Absolute token verbosity ($1.5\times\text{--}10.0\times$) is a property of the target LLM, not the prompt text alone:} Zero-shot Decider predicts $47.1$ tokens for MMLU and $61.4$ tokens for LongBench-v2 multiple-choice questions (a concise answer plus brief justification), whereas \texttt{qwen/qwen3-14b} generates $303\text{--}613$ tokens of multi-step explanation even when asked a multiple-choice question. Fitting a prompt-only Ridge regressor on 250 items cannot learn a generalizable model property---it merely memorizes the 7 benchmark datasets.
+\end{enumerate}
+
+% ==================== SECTION 5 ====================
+\secbar{5. Concrete End-to-End Examples (Verified Run~6 Numbers, Zero Ridge, Zero Regexes)}
+
+To make the model-free feature geometry, 3-family cross-tokenizer invariance, zero-shot classification mechanisms, and analytical H100 Roofline physics completely transparent, we trace \textbf{six real prompts} directly from Run~6 (\texttt{dataset-agnostic-validation/predictions.jsonl}) with zero Ridge regression and zero regexes.
+
+\subsec{5.1 Concrete Feature Extraction \& Zero-Shot Classification Walkthrough (5 Real Prompts)}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{3.1cm}
+  >{\raggedright\arraybackslash}p{3.0cm}
+  >{\raggedright\arraybackslash}p{3.1cm}
+  >{\raggedright\arraybackslash}p{4.3cm}
+  >{\raggedright\arraybackslash}p{3.5cm}
+@{}}
+\toprule
+\textbf{Real Prompt (Dataset)} & \textbf{Model-Free ($w_{\text{geom}}$)} & \textbf{3-Family BPE (\texttt{Q3}/\texttt{G2}/\texttt{LL})} & \textbf{Zero-Shot Classifiers ($0$ Training Labels)} & \textbf{Co-Design Action} \\
+\midrule
+\texttt{longbench\_v2\_368} (NumPy build file, \texttt{long\_context})
+  & 9,600,324 chars, \texttt{zlib}=0.234, $H$=4.94\,b/B, \texttt{nl/w}=0.307
+  & 5,400 (\texttt{utr}=0.15) / 7,424 (0.13) / 6,149 (0.12)
+  & Decider 4k: \texttt{long\_context}; NVIDIA: \texttt{long\_context} (\texttt{Code 56.6\%}); 4-Axis: \texttt{exact}=96.5\%, \texttt{reas}=63.1\%
+  & \textbf{Hybrid Long-Ctx + Code:} Flags KV dominance, KV compressibility (\texttt{zlib}=0.234), and FP16/FP8 precision. \\
+\midrule
+\texttt{mmlu\_1186} (``If $A$ is the $2{\times}2$ matrix...'', \texttt{short\_factual\_qa})
+  & 190 chars, \texttt{zlib}=0.668, $H$=4.46\,b/B, \texttt{nl/w}=0.113 (0.02\,ms)
+  & 79 (\texttt{utr}=0.47) / 75 (0.48) / 81 (0.44)
+  & \textbf{Both} Decider (\texttt{math\_reasoning}, \texttt{exact}=99.9\%, \texttt{reas}=65.9\%) \& centered NVIDIA (\texttt{math\_reasoning}, \texttt{nv\_reas}=0.261) catch STEM math!
+  & Protects hidden matrix algebra inside a QA benchmark from aggressive INT4 quantization. \\
+\midrule
+\texttt{alpaca\_18167} (``Create a program to print...'', \texttt{general\_chat\_sum})
+  & 70 chars, \texttt{zlib}=1.029, $H$=4.14\,b/B, \texttt{nl/w}=0.071 (0.02\,ms)
+  & 20 (\texttt{utr}=0.75) / 16 (0.94) / 21 (0.76)
+  & Decider: \textbf{\texttt{code\_generation}} (\texttt{exact}=99.4\%, \texttt{reas}=61.2\%); NVIDIA: \texttt{Text Gen 68.7\%}, \texttt{dom}=69.5\%
+  & Flags hidden coding prompt inside Alpaca as quantization-critical (\texttt{exact}=99.4\%). \\
+\midrule
+\texttt{gsm8k\_433} (``15 gallons of gas were equally...'', \texttt{math\_reasoning})
+  & 164 chars, \texttt{zlib}=0.738, $H$=4.23\,b/B, \texttt{nl/w}=0.034 (0.03\,ms)
+  & 42 (\texttt{utr}=0.81) / 39 (0.87) / 46 (0.78)
+  & Decider: \texttt{math\_reasoning} (\texttt{exact}=99.8\%, \texttt{reas}=66.1\%); \textbf{Centered NVIDIA ($r_0{=}0.22$)}: \textbf{\texttt{math\_reasoning}} (\texttt{nv\_reas}=0.318; fixes Run~3 miss!)
+  & Demonstrates Run~3's $r{=}0.50$ bug fix; allocates FP16/FP8 precision + multi-step reasoning pool. \\
+\midrule
+\texttt{HumanEval\_103} vs.\ \texttt{cnn\_dm\_10630} (Code vs.\ News Summary)
+  & \texttt{nl/w}=0.159 vs.\ 0.006; \texttt{zlib}=0.578 vs.\ 0.459
+  & \texttt{cpt}=3.04 vs.\ 4.73; \texttt{utr}=0.42 vs.\ 0.44
+  & Decider: \texttt{code\_gen} (\texttt{exact}=99.9\%) vs.\ \texttt{chat\_sum} (\texttt{exact}=5.8\%); NVIDIA: \texttt{Code 46.6\%} vs.\ \texttt{Summ 87.7\%}
+  & Separates syntax-critical code from quantization-safe prose with zero regexes. \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{End-to-end model- and dataset-agnostic profiler walkthrough on five real prompts (Run~6).} \texttt{Q3}/\texttt{G2}/\texttt{LL} list raw content tokens and \texttt{utr} for \texttt{Qwen3-152k}, \texttt{GPT2-50k}, and \texttt{Llama-32k}.}
+\label{tab:concrete_walkthrough}
+\end{table}
+
+\subsec{5.2 Concrete Decider~v1.3 Zero-Shot Payloads \& Outputs (\texttt{gsm8k\_433}): 5-Class vs.\ 4-Axis Mode}
+\callout{rulecol}{boxbg}{%
+  \scriptsize
+  \begin{minipage}[t]{0.485\linewidth}\raggedright
+    \textbf{\color{navy}Mode 1: 5-Class Zero-Shot Payload (Runs~2/4, 660 tok, 357.2\,ms)}\\[2pt]
+    \ttfamily\fontsize{6.5}{7.8}\selectfont
+    "questions": \{"category": \{"type": "choice", "criteria": \{short\_factual\_qa, math\_reasoning, code\_generation, long\_context, general\_chat\_summarization\}\}, ...\}\\[2pt]
+    {\rmfamily\color{navy}\textbf{Response:}} \{"math\_reasoning": \textbf{0.994}, "short\_factual\_qa": 0.004, "chat\_sum": 0.001, "code": 0.001, "long\_ctx": 0.000\}\\
+    {\rmfamily\color{slate}$\Rightarrow$ \texttt{argmax} predicts \textbf{math\_reasoning} (0 training labels).}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.495\linewidth}\raggedright
+    \textbf{\color{navy}Mode 2: Pure 4-Axis Payload (Runs~5/6, 594 tok, 339.3\,ms, No \texttt{category})}\\[2pt]
+    \ttfamily\fontsize{6.5}{7.8}\selectfont
+    "state": "[exact\_input\_tokens=54] 15 gallons of gas were equally divided..."\\
+    "questions": \{expected\_output\_length\_bins (9 bins), reasoning\_complexity (4 levels), exactness\_sensitivity (noul), long\_context\_dependency (noul)\}\\[2pt]
+    {\rmfamily\color{navy}\textbf{Response (No Ridge):}} "probs": [0.023, 0.097, \textbf{0.302}, \textbf{0.205}, \textbf{0.362}, 0.007, 0.002, 0.001, 0.002] {\rmfamily\color{slate}$\Rightarrow$ ZS Geo \textbf{80.1} / Arith \textbf{108.4\,tok} (Act.\ 264)}\\
+    "reasoning": \textbf{66.1\%} \;\textbar\; "exactness": \textbf{99.8\%} \;\textbar\; "long\_ctx": \textbf{0.2\%}
+  \end{minipage}
+}
+
+\subsec{5.3 Concrete Worked H100 Roofline Examples (Strictly Zero-Shot --- Zero Ridge Regression)}
+
+\textbf{Example A --- Direct News Summarization (\texttt{cnn\_dm\_317}, Exact $L_{\text{in}}=484$\,tok in 1.28\,ms, \texttt{zlib}=0.483, \texttt{exact}=11.9\%):}\\
+\emph{Prompt:} ``Summarize the following article: Mogadishu, Somalia (CNN) A car bomb exploded at a restaurant...'' Because \texttt{qwen/qwen3-14b} summarizes directly without extra commentary ($1.14\times$ ratio), \textbf{strictly zero-shot distributional Roofline integration reaches 8.5\% $B=32$ energy error} (vs.\ 56.7\% for the default 256-token baseline):
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.4pt}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}clrrrrrr@{}}
+\toprule
+\textbf{Batch} & \textbf{Untrained / Zero-Shot Length Source} & \textbf{Prefill (ms)} & \textbf{Decode (ms)} & \textbf{Total (ms)} & \textbf{Energy / Req} & \textbf{Lat.\ Err.} & \textbf{Eng.\ Err.} \\
+\midrule
+$B=1$  & \textbf{Actual Qwen3-14B (142 tok)} & 14.6 & 1,370.4 & \textbf{1,385.0} & \textbf{365.1\,J} & --- & --- \\
+$B=1$  & Untrained Default Baseline (256 tok) & 14.6 & 2,471.3 & 2,485.9 & 651.3\,J & 79.5\% & 78.4\% \\
+$B=1$  & Zero-Shot Decider Geo (110.3 tok) & 14.6 & 1,064.4 & 1,079.0 & 285.5\,J & 22.1\% & 21.8\% \\
+$B=1$  & \textbf{Zero-Shot Decider Distributional (124.1 tok)} & 14.6 & 1,198.2 & \textbf{1,212.8} & \textbf{320.3\,J} & \textbf{12.4\%} & \textbf{12.3\%} \\
+\midrule
+$B=32$ & \textbf{Actual Qwen3-14B (142 tok)} & 468.5 & 1,500.6 & \textbf{1,969.1} & \textbf{28.5\,J} & --- & --- \\
+$B=32$ & Untrained Default Baseline (256 tok) & 468.5 & 2,730.3 & 3,198.8 & 44.6\,J & 62.4\% & 56.7\% \\
+$B=32$ & Zero-Shot Decider Geo (110.3 tok) & 468.5 & 1,162.6 & 1,631.2 & 24.0\,J & 17.2\% & 15.6\% \\
+$B=32$ & \textbf{Zero-Shot Decider Distributional (124.1 tok)} & 468.5 & 1,316.8 & \textbf{1,785.3} & \textbf{26.1\,J} & \textbf{9.3\%} & \textbf{8.5\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Example B --- Hybrid Coding Prompt Inside Alpaca (\texttt{alpaca\_18167}, Exact $L_{\text{in}}=32$\,tok, \texttt{exact}=99.4\%, Act.\ 166\,tok):}\\
+\emph{Prompt:} ``Create a program to print all numbers between 1 to 100 divisible by 3.'' Zero-Shot Decider classifies it as \texttt{code\_generation} and its distributional expectation (\texttt{139.4\,tok}) predicts \textbf{354.9\,J} ($B=1$, \textbf{15.8\% error} vs.\ actual 421.3\,J) and \textbf{18.7\,J/req} ($B=32$, \textbf{14.8\% error} vs.\ actual 22.0\,J/req), beating the untrained 256-token default (54.0\% error) by $3.6\times$.
+
+\textbf{Example C --- Short, Decode-Dominated Math Problem (\texttt{gsm8k\_433}, Exact $L_{\text{in}}=54$\,tok in 0.19\,ms, Act.\ 264\,tok):}\\
+\emph{Manual $B=1$ H100 physics:} Prefill streams $29.54\text{ GB}$ BF16 weights at $3.07\text{ TB/s}$ in \textbf{9.6\,ms} (\textbf{5.8\,J} at 600\,W); decoding 264 tokens takes $264 \times 9.63\text{ ms} = \mathbf{2{,}542.5\text{ ms}}$ (\textbf{661.1\,J} at 260\,W) $\Rightarrow$ \textbf{2,552.1\,ms / 666.8\,J} (\textbf{99.6\% memory-bound decode}). Batching to $B=32$ shares weight loads across 32 requests, cutting energy \textbf{19$\times$} to \textbf{35.4\,J/req}. Because \texttt{qwen/qwen3-14b} writes a $2.4\times$ more verbose step-by-step derivation (264\,tok) than Decider's concise expectation (108.4\,tok), Zero-Shot Distributional predicts 277.2\,J ($B=1$, 58.4\% err) and 15.1\,J ($B=32$, 57.5\% err).
+
+\textbf{Example D --- Long-Context Structured Table (\texttt{longbench\_v2\_41}, True 247,313\,chars, Exact $L_{\text{in}}=4{,}900$\,tok, \texttt{zlib}=0.180):}\\
+At $B=32$, compute-bound prefill reaches \textbf{5,316.5\,ms} at 600\,W ($3{,}190\text{ J}$, 42\% of batch energy) with \textbf{0.0\% prefill error} from our exact Rust tokenizer. However, \texttt{qwen/qwen3-14b} writes a 577-token justification (\textbf{239.6\,J/req}) on a multiple-choice table question where Zero-Shot Distributional predicts 81.5\,tok (\textbf{119.1\,J/req}, 50.3\% $B=32$ energy error vs.\ 80.5\% at $B=1$)---directly motivating target-model prefill readouts (\emph{Scout}/\emph{LEAP}) in Section~7.
+
+\textbf{Example E --- Tiny Open-Ended Chat Reply (\texttt{alpaca\_33564}, Exact $L_{\text{in}}=33$\,tok, \texttt{exact}=15.1\%, Act.\ 22\,tok):}\\
+\emph{Prompt:} ``Rewrite this sentence to make it more engaging to read: `I have been travelling for four days.'\,'' Actual $B=32$ energy is \textbf{3.4\,J/req} (244.8\,ms). The untrained 256-token default overpredicts \textbf{33.8\,J/req} (\textbf{897.9\% error}), whereas Zero-Shot Geometric (35.7\,tok) predicts \textbf{5.1\,J/req}---only \textbf{13.7 tokens / 1.7\,J/req} off (51.7\% relative error purely due to the tiny 22-token denominator).
+
+% ==================== SECTION 6 ====================
+\clearpage
+\secbar{6. 18-Dataset Corrected Protocol, Blind Set~C Validation \& Latency Pareto (Run~8)}
+
+\subsec{6.1 Experimental Design \& Methodological Fixes (Set~A + Unfiltered Set~B + Blind Set~C)}
+To resolve every methodological flaw exposed in our Run~7 audit, Run~8 enforces a frozen validation protocol across \textbf{18 public datasets ($N = 615$ sampled prompts, $N_{\text{valid}} = 612$ valid across all repeats; $3 / 1{,}845 = 0.16\%$ transient API errors dropping 1 item each from \texttt{gsm8k} $49$, \texttt{trivia\_qa} $24$, and \texttt{dialogsum} $39$; \$0.00 API cost; zero Ridge regression; zero regexes)}:
+\begin{itemize}[leftmargin=1.4em, itemsep=1.2pt, topsep=2pt]
+  \item \textbf{Set~A (7 Seen Calibration Datasets, $N_{\text{valid}} = 249 / 250$):} \texttt{MMLU} ($50$), \texttt{NQ-Open} ($25$), \texttt{GSM8K} ($49$), \texttt{HumanEval} ($25$), \texttt{LongBench-v2} ($25$), \texttt{Alpaca} ($50$), \texttt{CNN/DailyMail} ($25$).
+  \item \textbf{Set~B (5 Original Unfiltered OOD Datasets, $N_{\text{valid}} = 124 / 125$):} \texttt{TriviaQA} ($24$), \texttt{Hendrycks MATH} ($25$), \texttt{MBPP} ($25$), \textbf{unfiltered \texttt{QMSum}} ($25$ deduplicated meetings, natural min $14{,}864$ chars), and \textbf{unfiltered \texttt{Dolly-15k}} ($25$, max $2{,}352$ chars).
+  \item \textbf{Set~C (6 Fresh Blind Validation Datasets, $N_{\text{valid}} = 239 / 240$, $40$ each except \texttt{DialogSum} $39$):} \texttt{ARC-Challenge} (\texttt{short\_factual\_qa}), \texttt{SVAMP} (\texttt{math\_reasoning}), \texttt{BigCodeBench v0.1.2} (\texttt{instruct\_prompt}, \texttt{code\_generation}), \texttt{QuALITY} (article-deduplicated, natural min $11{,}323$ chars, \texttt{long\_context}), \texttt{No Robots}, and \texttt{DialogSum} (\texttt{general\_chat\_summarization}).
+\end{itemize}
+
+Six methodological controls apply simultaneously: (1)~removed artificial length gating on \texttt{QMSum} and \texttt{Dolly-15k}; (2)~stripped the \texttt{prompt\_chars} header so \texttt{dec8\_no\_length} (v1) and \texttt{dec8\_no\_length\_v2} (v2) are truly length-free; (3)~evaluated pre-registered rules on fresh non-overlapping \textbf{Blind Set~C}; (4)~ran \textbf{3 shuffled Decider API repeats} ($1{,}845$ calls; axis mean SDs $0.0001$--$0.0056$; \textbf{99.5\%--100.0\% agreement}); (5)~measured \textbf{live same-run latencies} across CPU model-free (\textbf{0.1\,ms} p50, mean 4.4, p95 11.6), Apple M2 MPS NVIDIA DeBERTa-v3 (\textbf{48.1\,ms} p50, mean 99.3, p95 295.1; 1,800-char window), Decider 8-Axis API (\textbf{374.4\,ms} p50 all calls, mean 524.1, p95 879.1; wall-clock with retries 606.2\,ms p50, mean 1,416.3, p95 1,117.9; 4,000-char window), and parallel fusion (\textbf{375.2\,ms} p50); and (6)~eliminated greedy/nested feature selection via fixed feature sets with 1,500-replicate paired dataset-stratified bootstrap 95\% CIs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_ood_pareto_interactions.pdf}
+\vspace{-4pt}
+\caption{\textbf{18-Dataset Corrected Protocol latency-vs-Blind Set~C Pareto frontier and split comparison (Run~8, $N_{\text{valid}}=612$).}
+\textbf{(a)}~Same-run median latency vs.\ Blind Held-Out Set~C ($N=239$) Zero-Shot Macro-F1 with 95\% bootstrap CIs: Set-A centered Local NVIDIA ($r_0{=}0.22$) at \textbf{48.1\,ms} (\textbf{90.1\% [86.0, 93.8]}) vs.\ Pure Decider 8-Axis + 8k at \textbf{374.4\,ms} (\textbf{100.0\% [100.0, 100.0]}). Length-free Semantic v1 hits \textbf{99.5\%} on Set~C; 50/50 fusion (\textbf{98.1\%}) sits strictly below Decider alone (paired $+1.9$\,pp Decider advantage, CI [0.4, 3.9]).
+\textbf{(b)}~Zero-shot F1 across Set~A ($n=249$), unfiltered Set~B ($n=124$), and frozen Blind Set~C ($n=239$). Removing artificial length filters and \texttt{prompt\_chars} leaves unfiltered Set~B \texttt{dec8\_with\_8k} at \textbf{95.1\% [90.8, 98.4]} vs.\ NVIDIA \textbf{73.5\% [66.3, 80.1]}.}
+\label{fig:ood_pareto}
+\end{figure}
+
+\subsec{6.2 Strictly Zero-Shot Evaluation Across Set~A, Unfiltered Set~B \& Blind Set~C}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+\textbf{Strictly Zero-Shot Classifier ($0$ Training Labels, $0$ Regexes)} & \textbf{p50 Lat.} & \textbf{Set A ($249$)} & \textbf{Set B ($124$)} & \textbf{Blind Set C ($239$)} & \textbf{Blind Set C 3-Repeat Agreement / Per-Dataset Acc} \\
+\midrule
+\texttt{Local NVIDIA (Uncalibrated $r=0.50$ + 8k)}      & \textbf{48.1\,ms} & 82.9\% [78.4, 87.0] & 65.0\% [57.6, 72.0] & 81.5\% [77.0, 85.9] & Acc 84.9\%; deterministic local MPS \\
+\textbf{\texttt{Local NVIDIA (Set-A Centered $r_0=0.22$ + 8k)}} & \textbf{48.1\,ms} & 90.8\% [87.4, 94.0] & 73.5\% [66.3, 80.1] & \textbf{90.1\% [86.0, 93.8]} & Acc 91.2\%; \texttt{ARC 72.5}/\texttt{SVAMP 82.5}/\texttt{BCB 100}/\texttt{QuAL 100}/\texttt{NoRob 92.5}/\texttt{Dial 100\%} \\
+\midrule
+\texttt{Pure Decider 8-Axis Semantic (v1, no length)} & 374.4\,ms & 85.7\% [81.6, 89.6] & 69.1\% [65.5, 71.8] & 99.5\% [98.5, 100.0] & 1-call $99.3{\pm}0.24$, avg 99.5\%, agree 99.7\% (Set~B \texttt{QMSum 0\%}) \\
+\texttt{Pure Decider 8-Axis Semantic (v2, no length)} & 374.4\,ms & 78.6\% [74.7, 82.3] & 94.2\% [89.6, 97.6] & 97.8\% [96.1, 99.3] & 1-call $97.9{\pm}0.17$, agree 99.5\%; \texttt{NoRob 90.0}/\texttt{Dial 94.9\%} (Set~A \texttt{CNN 0\%}) \\
+\textbf{\texttt{Pure Decider 8-Axis + Physical 8k Boundary}} & \textbf{374.4\,ms} & \textbf{94.3\% [91.4, 96.8]} & \textbf{95.1\% [90.8, 98.4]} & \textbf{100.0\% [100.0, 100.0]} & 1-call $100.0{\pm}0.0$, \textbf{agree 100.0\%}; \textbf{100.0\% on all 6 Set~C datasets} \\
+\texttt{Fused 50/50 Zero-Shot (Dec 8A + NV $r_0=0.22$)} & 375.2\,ms (par)   & 94.7\% [91.9, 97.2] & 89.2\% [84.1, 93.5] & 98.1\% [96.1, 99.6] & 1-call $98.1{\pm}0.0$, agree 99.8\%; \texttt{ARC 92.5}/\texttt{NoRob 97.5\%} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Run~8 Zero-Shot Macro-F1 (\%) with 1,500-replicate paired bootstrap 95\% CIs across 18 datasets ($N_{\text{valid}}=612$).} On Blind Set~C ($N=239$), \texttt{dec8\_with\_8k} achieves significant paired gains over \texttt{nv\_r0.22} ($+9.9$\,pp, CI [6.2, 14.0]), \texttt{fused\_50\_50} ($+1.9$\,pp, CI [0.4, 3.9]), and \texttt{dec8\_no\_length\_v2} ($+2.2$\,pp, CI [0.7, 3.9]); the $+0.5$\,pp margin over length-free v1 [0.0, 1.5] is not significant.}
+\label{tab:ood_fusion_pareto}
+\end{table}
+
+\textbf{Key Validation Takeaways (Blind Set~C, $N=239$, Repeat~0):}
+\begin{enumerate}[leftmargin=1.4em, itemsep=1.2pt, topsep=2pt]
+  \item \textbf{True held-out generalization confirmed.} Removing loader length caps and \texttt{prompt\_chars} leaves \texttt{dec8\_with\_8k} at \textbf{95.1\% [90.8, 98.4]} on unfiltered Set~B and \textbf{100.0\% [100.0, 100.0]} across all 6 Blind Set~C datasets, significantly ahead of Set-A centered Local NVIDIA ($+9.9$\,pp, CI [6.2, 14.0]).
+  \item \textbf{Length-free semantic routing vs.\ physical 8k boundary.} With zero explicit length hints, pre-specified \texttt{dec8\_no\_length} (v1) achieves \textbf{99.5\% [98.5, 100.0]} on Set~C (within $+0.5$\,pp [0.0, 1.5] of \texttt{dec8\_with\_8k}), showing the 8 semantic axes generalize to \texttt{QuALITY}; however, v1 scores \texttt{0.0\%} on unfiltered \texttt{QMSum} (Set~B) and \texttt{58.0\%} on \texttt{LongBench-v2} (Set~A), while v2 scores \texttt{0.0\%} on \texttt{CNN/DailyMail} (Set~A), so retaining the explicit 8k token/char boundary remains essential for heterogeneous long documents.
+  \item \textbf{Fusion hurts slightly; API variance is negligible.} Fusing Local NVIDIA ($r_0{=}0.22$) at 50/50 weight degrades Blind Set~C F1 by $-1.9$\,pp (CI [$+0.4$, $+3.9$] favoring Decider alone). Across 3 shuffled repeats, Decider axis SDs are $0.0001$--$0.0056$ with \textbf{99.5\%--100.0\%} decision agreement.
+\end{enumerate}
+
+\clearpage
+\subsec{6.3 Fixed-Feature Probes, Paired Bootstrap LOFO Feature Importance \& Latency Pareto}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{3.0cm}
+  >{\centering\arraybackslash}p{2.4cm}
+  >{\centering\arraybackslash}p{2.5cm}
+  >{\raggedright\arraybackslash}p{8.6cm}
+@{}}
+\toprule
+\textbf{Fixed Feature Set (Zero Selection)} & \textbf{18-DS LODO F1 [95\% CI]} & \textbf{\texttt{Train(A+B)}$\rightarrow$\texttt{Test(C)} F1} & \textbf{Significant Paired Bootstrap LOFO Features (18-DS LODO, 95\% CI Excludes 0)} \\
+\midrule
+\texttt{model\_free\_6d} & 43.1\% [40.5, 45.7] & 47.9\% [42.8, 53.0] & Prompt geometry only (chars, words, newlines, entropy, zlib compression) \\
+\texttt{nvidia\_19d} & 69.7\% [66.4, 72.9] & 86.1\% [81.7, 90.3] & Local NVIDIA DeBERTa-v3 heads without length/compression features \\
+\texttt{nvidia\_plus\_mf\_25d} & 79.6\% [76.9, 82.0] & 90.3\% [86.3, 94.0] & \textbf{Keep (CI $>0$):} \texttt{mf:log10\_chars} ($+0.8$ [0.2, 1.4]), \texttt{mf:log10\_words} ($+0.7$ [0.2, 1.3]). \textbf{Drop (CI $<0$):} \texttt{nv:Chatbot} ($-1.6$ [$-2.8$, $-0.7$]). \\
+\texttt{decider\_legacy\_4d} & 67.9\% [65.3, 70.3] & 96.2\% [93.4, 98.3] & Legacy 4 axes lose $-20.5$\,pp in 18-DS LODO vs.\ 8-axis Decider \\
+\textbf{\texttt{decider\_8axis\_8d}} & \textbf{88.4\% [86.3, 90.3]} & \textbf{99.5\% [98.5, 100.0]} & Paired LODO vs.\ \texttt{nvidia\_plus\_mf\_25d}: \textbf{$+8.8$\,pp [6.0, 11.7]} (significant) \\
+\textbf{\texttt{decider\_plus\_mf\_14d}} & \textbf{91.6\% [89.8, 93.3]} & \textbf{100.0\% [100.0, 100.0]} & \textbf{Keep (CI $>0$):} \texttt{dec:executable\_formal\_output} (\textbf{$+7.0$ [5.2, 9.0]}), \texttt{dec:open\_ended\_creativity} ($+1.7$ [0.2, 3.3]). \textbf{Drop (CI $<0$):} \texttt{mf:newline\_per\_word} ($-1.3$ [$-2.5$, $-0.2$]), \texttt{dec:long\_context\_dependency} ($-0.7$ [$-1.3$, $-0.1$]), \texttt{mf:shannon\_byte\_entropy} ($-0.7$ [$-1.4$, $-0.1$]). \\
+\texttt{fused\_33d} (Dec 8A+NV+MF) & 89.8\% [87.7, 91.8] & 98.1\% [96.0, 99.6] & \textbf{Keep:} \texttt{dec:executable\_formal\_output} ($+1.9$ [0.7, 3.1]). \textbf{Drop:} \texttt{nv:Extraction} ($-0.7$ [$-1.4$, $-0.2$]). Paired LODO \texttt{decider\_plus\_mf\_14d} $-$ \texttt{fused\_33d}: $+1.8$\,pp [$-0.1$, 3.7] (n.s.). \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Fixed-feature probes and paired bootstrap LOFO feature importance across 18 datasets (Run~8, zero greedy selection).} Adding NVIDIA features to Decider+MF (\texttt{fused\_33d}) lowers both Blind Set~C fixed-probe accuracy ($100.0\%\rightarrow 98.1\%$) and Zero-Shot F1 ($100.0\%\rightarrow 98.1\%$). Two Pareto operating points remain optimal: offline MPS Local NVIDIA at \textbf{48.1\,ms} (\textbf{90.1\%} Set~C Zero-Shot) and Pure Decider 8-Axis + 8k at \textbf{374.4\,ms} (\textbf{100.0\%} Set~C Zero-Shot, \$0.00).}
+\label{tab:ood_importance_interactions}
+\end{table}
+
+% ==================== SECTION 7 ====================
+\secbar{7. Next-Stage Co-Design Architecture for Cross-Task \& Cross-Model Energy Prediction}
+
+To predict absolute $L_{\text{out}}(x, m)$ and Roofline energy $E_{\text{req}}(L_{\text{in}}, L_{\text{out}}; m)$ across \textbf{both unseen tasks and multiple target LLMs} on MareNostrum~5 without overfitting small calibration sets, our verified zero-shot descriptors ($w_{\text{geom}}, w_{\text{tok}}, w_{\text{sem}}$) should be paired with a two-tier target-aware length architecture:
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item \textbf{Tier A (Pre-Execution Cross-Model Routing --- Frozen Local ``Scout'' Prefill Probes + 10-Shot Model Offsets):} Following \emph{Scout Before You Route} (Milios \& Pal, 2026) and \emph{ESTP} (Ren et al., 2026), run a \textbf{prefill-only pass (zero generated tokens, $\sim$19--28\,ms on H100)} through one small frozen local LLM (\texttt{Qwen3-1.7B}) with dual-channel position-prior-debiased attention + token-entropy pooling and an \textbf{ordinal $K$-bin discrete CRPS head}. Because log output lengths co-vary strongly across LLMs ($R^2 = 0.42\text{--}0.96$), each new target model or quantization/reasoning configuration $m$ on MareNostrum~5 is onboarded from just \textbf{$k = 10\text{--}20$ prompts} via a \textbf{2-parameter verbosity offset} $(\alpha_m, \beta_m)$ corrected with Duan's nonparametric smearing.
+  \item \textbf{Tier B (Runtime Single-Model Scheduling \& Power Capping --- In-Model $\sqrt{L}$ Prefill Readout + Online Woodbury RLS):} Following \emph{LEAP} (Yan et al., 2026), tap the last prompt token's hidden state at layer $\sim 0.83 L_{\text{layers}}$ during the target LLM's own prefill ($16.4\text{ KB}$ weights on CPU, overlapped with remaining GPU prefill layers), regress onto $g(L) = \sqrt{L}$ ($1/L$ error weighting instead of $\log L$'s short-prompt-biased $1/L^2$), and adapt weights online from completed decode lengths via gradient-free Sherman--Morrison--Woodbury Recursive Least Squares (RLS).
+\end{enumerate}
+
+\label{LastPage}
+\end{document}

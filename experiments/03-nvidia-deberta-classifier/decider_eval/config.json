@@ -1,0 +1,42 @@
+{
+  "experiment_name": "nvidia_deberta_v3_local_o1_length",
+  "seed": 42,
+  "categories": [
+    "short_factual_qa",
+    "math_reasoning",
+    "code_generation",
+    "long_context",
+    "general_chat_summarization"
+  ],
+  "dataset": {
+    "max_state_chars": 1800,
+    "window_mode": "head_tail",
+    "include_length_header": false,
+    "sources": {
+      "short_factual_qa": [
+        {"name": "mmlu", "count": 25},
+        {"name": "nq_open", "count": 25}
+      ],
+      "math_reasoning": [
+        {"name": "gsm8k", "count": 50}
+      ],
+      "code_generation": [
+        {"name": "humaneval", "count": 50}
+      ],
+      "long_context": [
+        {"name": "longbench_v2", "count": 50}
+      ],
+      "general_chat_summarization": [
+        {"name": "alpaca", "count": 25},
+        {"name": "cnn_dailymail", "count": 25}
+      ]
+    }
+  },
+  "classifier": {
+    "backend": "nvidia_deberta_local",
+    "model": "nvidia/prompt-task-and-complexity-classifier",
+    "max_length": 512,
+    "device": "auto",
+    "long_context_token_threshold": 2000
+  }
+}

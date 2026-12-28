@@ -1,0 +1,188 @@
+{
+  "experiment_name": "decider_v1_3_baseline_5class",
+  "model": "perplexity/pplx-decider-v1.3:free",
+  "resolved_models": [
+    "perplexity/pplx-decider-v1.3-20261112"
+  ],
+  "n_total": 250,
+  "n_correct": 233,
+  "n_errors": 0,
+  "metrics": {
+    "accuracy": 0.932,
+    "macro_f1": 0.9322022898994113,
+    "weighted_f1": 0.9322022898994115,
+    "ece": 0.04206043041018418,
+    "brier_score": 0.1271528993770348,
+    "mean_latency_ms": 676.8237611678196,
+    "p50_latency_ms": 423.9777295006206,
+    "p95_latency_ms": 1571.1486856002011,
+    "mean_confidence": 0.8977817170882438,
+    "error_rate": 0.0,
+    "total_input_tokens": 680728,
+    "total_cost_usd": 0.0
+  },
+  "categories": [
+    "short_factual_qa",
+    "math_reasoning",
+    "code_generation",
+    "long_context",
+    "general_chat_summarization"
+  ],
+  "per_category": {
+    "short_factual_qa": {
+      "precision": 0.8653846153846154,
+      "recall": 0.9,
+      "f1": 0.8823529411764706,
+      "accuracy": 0.9,
+      "support": 50,
+      "mean_conf": 0.9125194335078909
+    },
+    "math_reasoning": {
+      "precision": 0.8620689655172413,
+      "recall": 1.0,
+      "f1": 0.9259259259259259,
+      "accuracy": 1.0,
+      "support": 50,
+      "mean_conf": 0.989497236637999
+    },
+    "code_generation": {
+      "precision": 0.9615384615384616,
+      "recall": 1.0,
+      "f1": 0.9803921568627451,
+      "accuracy": 1.0,
+      "support": 50,
+      "mean_conf": 0.9944660828036119
+    },
+    "long_context": {
+      "precision": 1.0,
+      "recall": 0.88,
+      "f1": 0.9361702127659575,
+      "accuracy": 0.88,
+      "support": 50,
+      "mean_conf": 0.7151831504260698
+    },
+    "general_chat_summarization": {
+      "precision": 1.0,
+      "recall": 0.88,
+      "f1": 0.9361702127659575,
+      "accuracy": 0.88,
+      "support": 50,
+      "mean_conf": 0.8772426820656467
+    }
+  },
+  "per_subsource": {
+    "alpaca": {
+      "expected_category": "general_chat_summarization",
+      "count": 25,
+      "accuracy": 0.76,
+      "mean_conf": 0.7702807859353854,
+      "mean_latency_ms": 488.5716,
+      "pred_distribution": {
+        "general_chat_summarization": 19,
+        "math_reasoning": 2,
+        "short_factual_qa": 2,
+        "code_generation": 2
+      }
+    },
+    "cnn_dailymail": {
+      "expected_category": "general_chat_summarization",
+      "count": 25,
+      "accuracy": 1.0,
+      "mean_conf": 0.9842045781959082,
+      "mean_latency_ms": 538.3076,
+      "pred_distribution": {
+        "general_chat_summarization": 25
+      }
+    },
+    "gsm8k": {
+      "expected_category": "math_reasoning",
+      "count": 50,
+      "accuracy": 1.0,
+      "mean_conf": 0.989497236637999,
+      "mean_latency_ms": 552.4992,
+      "pred_distribution": {
+        "math_reasoning": 50
+      }
+    },
+    "humaneval": {
+      "expected_category": "code_generation",
+      "count": 50,
+      "accuracy": 1.0,
+      "mean_conf": 0.9944660828036119,
+      "mean_latency_ms": 472.7573999999999,
+      "pred_distribution": {
+        "code_generation": 50
+      }
+    },
+    "longbench_v2": {
+      "expected_category": "long_context",
+      "count": 50,
+      "accuracy": 0.88,
+      "mean_conf": 0.7151831504260698,
+      "mean_latency_ms": 1162.5284,
+      "pred_distribution": {
+        "long_context": 44,
+        "math_reasoning": 1,
+        "short_factual_qa": 5
+      }
+    },
+    "mmlu": {
+      "expected_category": "short_factual_qa",
+      "count": 25,
+      "accuracy": 0.8,
+      "mean_conf": 0.8521794223730523,
+      "mean_latency_ms": 744.3772000000001,
+      "pred_distribution": {
+        "math_reasoning": 5,
+        "short_factual_qa": 20
+      }
+    },
+    "nq_open": {
+      "expected_category": "short_factual_qa",
+      "count": 25,
+      "accuracy": 1.0,
+      "mean_conf": 0.9728594446427298,
+      "mean_latency_ms": 621.4108,
+      "pred_distribution": {
+        "short_factual_qa": 25
+      }
+    }
+  },
+  "confusion_matrix": [
+    [
+      45,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      50,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      50,
+      0,
+      0
+    ],
+    [
+      5,
+      1,
+      0,
+      44,
+      0
+    ],
+    [
+      2,
+      2,
+      2,
+      0,
+      44
+    ]
+  ]
+}

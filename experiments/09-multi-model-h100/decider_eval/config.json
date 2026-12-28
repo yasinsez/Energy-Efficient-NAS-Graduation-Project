@@ -1,0 +1,200 @@
+{
+  "experiment_name": "corrected_protocol_frozen_rules_set_c",
+  "seed": 42,
+  "categories": [
+    "short_factual_qa",
+    "math_reasoning",
+    "code_generation",
+    "long_context",
+    "general_chat_summarization"
+  ],
+  "dataset": {
+    "decider_max_chars": 4000,
+    "nvidia_max_chars": 1800,
+    "set_a_sources": {
+      "short_factual_qa": [
+        {
+          "name": "mmlu",
+          "count": 25
+        },
+        {
+          "name": "nq_open",
+          "count": 25
+        }
+      ],
+      "math_reasoning": [
+        {
+          "name": "gsm8k",
+          "count": 50
+        }
+      ],
+      "code_generation": [
+        {
+          "name": "humaneval",
+          "count": 50
+        }
+      ],
+      "long_context": [
+        {
+          "name": "longbench_v2",
+          "count": 50
+        }
+      ],
+      "general_chat_summarization": [
+        {
+          "name": "alpaca",
+          "count": 25
+        },
+        {
+          "name": "cnn_dailymail",
+          "count": 25
+        }
+      ]
+    },
+    "set_b_ood_sources": {
+      "short_factual_qa": [
+        {
+          "name": "trivia_qa",
+          "count": 25
+        }
+      ],
+      "math_reasoning": [
+        {
+          "name": "hendrycks_math",
+          "count": 25
+        }
+      ],
+      "code_generation": [
+        {
+          "name": "mbpp",
+          "count": 25
+        }
+      ],
+      "long_context": [
+        {
+          "name": "qmsum",
+          "count": 25
+        }
+      ],
+      "general_chat_summarization": [
+        {
+          "name": "dolly_15k",
+          "count": 25
+        }
+      ]
+    },
+    "set_c_test_sources": {
+      "short_factual_qa": [
+        {
+          "name": "arc_challenge",
+          "count": 40
+        }
+      ],
+      "math_reasoning": [
+        {
+          "name": "svamp",
+          "count": 40
+        }
+      ],
+      "code_generation": [
+        {
+          "name": "bigcodebench",
+          "count": 40
+        }
+      ],
+      "long_context": [
+        {
+          "name": "quality",
+          "count": 40
+        }
+      ],
+      "general_chat_summarization": [
+        {
+          "name": "no_robots",
+          "count": 40
+        },
+        {
+          "name": "dialogsum",
+          "count": 40
+        }
+      ]
+    }
+  },
+  "nvidia_classifier": {
+    "model": "nvidia/prompt-task-and-complexity-classifier",
+    "max_length": 512,
+    "device": "auto"
+  },
+  "decider_classifier": {
+    "endpoint": "https://openrouter.ai/api/alpha/decisions",
+    "model": "perplexity/pplx-decider-v1.3:free",
+    "timeout_s": 60.0,
+    "max_retries": 5,
+    "concurrency": 4,
+    "min_request_interval_s": 0.15,
+    "length_bin_midpoints": [
+      10,
+      23,
+      45,
+      90,
+      180,
+      360,
+      720,
+      1250,
+      1800
+    ],
+    "questions": {
+      "exactness_sensitivity": {
+        "type": "noul",
+        "instructions": "Would a small numerical, syntactic, or factual error break correctness on this task, rather than being acceptable in open-ended prose?"
+      },
+      "reasoning_complexity": {
+        "type": "score",
+        "instructions": "How much multi-step logical, mathematical, or algorithmic reasoning does answering this prompt require?",
+        "criteria": [
+          "None: direct factual recall, simple lookup, or basic extraction",
+          "Low: brief synthesis, summarization, or straightforward instruction following",
+          "Moderate: multi-step reasoning, quantitative calculation, or algorithmic coding",
+          "High: deep multi-step mathematical proof, complex algorithmic design, or cross-document reasoning"
+        ]
+      },
+      "long_context_dependency": {
+        "type": "noul",
+        "instructions": "Does answering this prompt require reading and attending across a lengthy supplied document, transcript, table, or codebase rather than relying on short prompt context?"
+      },
+      "executable_formal_output": {
+        "type": "noul",
+        "instructions": "Does this prompt ask the model to write, complete, translate, or debug executable programming code or formal machine-parsed syntax?"
+      },
+      "quantitative_calculation": {
+        "type": "noul",
+        "instructions": "Does solving this prompt require numerical arithmetic, algebraic manipulation, equations, or quantitative mathematical derivation?"
+      },
+      "context_grounded_synthesis": {
+        "type": "noul",
+        "instructions": "Is the answer primarily summarized, rewritten, or extracted from text supplied inside the prompt itself rather than recalled from parametric world knowledge?"
+      },
+      "open_ended_creativity": {
+        "type": "noul",
+        "instructions": "Is this an open-ended creative, brainstorming, rewriting, or conversational prompt where many distinct phrasings and responses are equally valid?"
+      },
+      "expected_output_length_bins": {
+        "type": "score",
+        "instructions": "Predict how many output tokens a standard non-thinking instruction-following LLM will generate when answering this prompt naturally in full.",
+        "criteria": [
+          "Under 16 tokens",
+          "16 to 32 tokens",
+          "32 to 64 tokens",
+          "64 to 128 tokens",
+          "128 to 256 tokens",
+          "256 to 512 tokens",
+          "512 to 1024 tokens",
+          "1024 to 1536 tokens",
+          "Over 1536 tokens"
+        ]
+      }
+    }
+  },
+  "decider_repeats": 3,
+  "bootstrap_reps": 1500
+}

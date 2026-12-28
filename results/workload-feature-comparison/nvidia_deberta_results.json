@@ -1,0 +1,599 @@
+{
+  "experiment_name": "nvidia_deberta_v3_local_o1_length",
+  "model": "nvidia/prompt-task-and-complexity-classifier",
+  "device": "mps",
+  "n_total": 250,
+  "n_correct_zero_shot": 207,
+  "n_errors": 0,
+  "metrics": {
+    "zero_shot_accuracy": 0.828,
+    "zero_shot_macro_f1": 0.8268662446398984,
+    "hybrid_cv_accuracy": 0.952,
+    "hybrid_cv_macro_f1": 0.9516702681072429,
+    "mean_latency_ms": 130.38562767300755,
+    "p50_latency_ms": 63.772541005164385,
+    "p95_latency_ms": 342.1507937469869,
+    "mean_o1_latency_ms": 0.23316800000000001,
+    "mean_confidence": 0.7816099973998847,
+    "error_rate": 0.0,
+    "total_input_tokens": 43311,
+    "total_cost_usd": 0.0
+  },
+  "feature_probes_5fold_cv": {
+    "o1_system_only": {
+      "accuracy": 0.876,
+      "macro_f1": 0.8704598044861014
+    },
+    "nvidia_complexity_7dim": {
+      "accuracy": 0.752,
+      "macro_f1": 0.7369554228186381
+    },
+    "nvidia_task12_only": {
+      "accuracy": 0.804,
+      "macro_f1": 0.8006954120843796
+    },
+    "nvidia_all_19dim": {
+      "accuracy": 0.872,
+      "macro_f1": 0.8707015400416118
+    },
+    "hybrid_o1_plus_nvidia": {
+      "accuracy": 0.952,
+      "macro_f1": 0.9516702681072429
+    }
+  },
+  "categories": [
+    "short_factual_qa",
+    "math_reasoning",
+    "code_generation",
+    "long_context",
+    "general_chat_summarization"
+  ],
+  "per_category": {
+    "short_factual_qa": {
+      "zero_shot_acc": 0.82,
+      "zero_shot_f1": 0.6890756302521008,
+      "hybrid_cv_precision": 0.88,
+      "hybrid_cv_recall": 0.88,
+      "hybrid_cv_f1": 0.88,
+      "support": 50,
+      "mean_complexity": {
+        "creativity_scope": 0.030602799999999996,
+        "reasoning": 0.08067099999999999,
+        "contextual_knowledge": 0.1378246,
+        "domain_knowledge": 0.4540812,
+        "constraint_ct": 0.19324499999999997,
+        "number_of_few_shots": 0.022424,
+        "prompt_complexity_score": 0.1359902
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.020609205993823706,
+        "Chatbot": 0.009214517652289943,
+        "Classification": 0.0297564586851513,
+        "Closed QA": 0.1575406258320436,
+        "Code Generation": 0.011641842128592544,
+        "Extraction": 0.01808008396765217,
+        "Open QA": 0.6172427230328321,
+        "Other": 0.029083203775808215,
+        "Rewrite": 0.031088441007304936,
+        "Summarization": 0.012007610897999257,
+        "Text Generation": 0.05925902224262245,
+        "Unknown": 0.004476277122157626
+      }
+    },
+    "math_reasoning": {
+      "zero_shot_acc": 0.52,
+      "zero_shot_f1": 0.6666666666666666,
+      "hybrid_cv_precision": 0.9615384615384616,
+      "hybrid_cv_recall": 1.0,
+      "hybrid_cv_f1": 0.9803921568627451,
+      "support": 50,
+      "mean_complexity": {
+        "creativity_scope": 0.030937199999999998,
+        "reasoning": 0.5194972,
+        "contextual_knowledge": 0.0717164,
+        "domain_knowledge": 0.1433104,
+        "constraint_ct": 0.2360378,
+        "number_of_few_shots": 0.0690958,
+        "prompt_complexity_score": 0.2046444
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.006646413379348815,
+        "Chatbot": 0.01388563689077273,
+        "Classification": 0.0011353018082445488,
+        "Closed QA": 0.6368035143613815,
+        "Code Generation": 0.0008652727070148102,
+        "Extraction": 0.006162482253275811,
+        "Open QA": 0.3073445695638657,
+        "Other": 0.009604158855509012,
+        "Rewrite": 0.002732810486340895,
+        "Summarization": 0.004088344513438642,
+        "Text Generation": 0.007338314151857048,
+        "Unknown": 0.003393177838297561
+      }
+    },
+    "code_generation": {
+      "zero_shot_acc": 0.9,
+      "zero_shot_f1": 0.9473684210526315,
+      "hybrid_cv_precision": 1.0,
+      "hybrid_cv_recall": 1.0,
+      "hybrid_cv_f1": 1.0,
+      "support": 50,
+      "mean_complexity": {
+        "creativity_scope": 0.030358200000000002,
+        "reasoning": 0.047084600000000004,
+        "contextual_knowledge": 0.021716600000000003,
+        "domain_knowledge": 0.9413338,
+        "constraint_ct": 0.3428062,
+        "number_of_few_shots": 0.1423844,
+        "prompt_complexity_score": 0.22322240000000002
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.009949504532851278,
+        "Chatbot": 0.08308803711086511,
+        "Classification": 0.005607049132231623,
+        "Closed QA": 0.053805412575602535,
+        "Code Generation": 0.5829704266786575,
+        "Extraction": 0.01658918984234333,
+        "Open QA": 0.04537039610557258,
+        "Other": 0.00946760513819754,
+        "Rewrite": 0.03135723927989602,
+        "Summarization": 0.0343376000225544,
+        "Text Generation": 0.1187578035518527,
+        "Unknown": 0.008699724348261953
+      }
+    },
+    "long_context": {
+      "zero_shot_acc": 1.0,
+      "zero_shot_f1": 0.9900990099009901,
+      "hybrid_cv_precision": 1.0,
+      "hybrid_cv_recall": 1.0,
+      "hybrid_cv_f1": 1.0,
+      "support": 50,
+      "mean_complexity": {
+        "creativity_scope": 0.013466399999999998,
+        "reasoning": 0.040109399999999996,
+        "contextual_knowledge": 0.14994159999999998,
+        "domain_knowledge": 0.6842148,
+        "constraint_ct": 0.19230419999999998,
+        "number_of_few_shots": 0.1874228,
+        "prompt_complexity_score": 0.1630866
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.008659641604172066,
+        "Chatbot": 0.05471387237426825,
+        "Classification": 0.03372210429981351,
+        "Closed QA": 0.4295060446113348,
+        "Code Generation": 0.06243582498456817,
+        "Extraction": 0.023970946301706136,
+        "Open QA": 0.20752586286514998,
+        "Other": 0.0263952437764965,
+        "Rewrite": 0.027440640698769128,
+        "Summarization": 0.09095953417825513,
+        "Text Generation": 0.030653129345737398,
+        "Unknown": 0.004017172163585201
+      }
+    },
+    "general_chat_summarization": {
+      "zero_shot_acc": 0.9,
+      "zero_shot_f1": 0.8411214953271028,
+      "hybrid_cv_precision": 0.9166666666666666,
+      "hybrid_cv_recall": 0.88,
+      "hybrid_cv_f1": 0.8979591836734694,
+      "support": 50,
+      "mean_complexity": {
+        "creativity_scope": 0.148423,
+        "reasoning": 0.013112200000000001,
+        "contextual_knowledge": 0.0391108,
+        "domain_knowledge": 0.2906456,
+        "constraint_ct": 0.308463,
+        "number_of_few_shots": 0.0036129999999999995,
+        "prompt_complexity_score": 0.14722920000000003
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.040911870219279084,
+        "Chatbot": 0.012642722612945363,
+        "Classification": 0.031067022962961346,
+        "Closed QA": 0.025353488972177728,
+        "Code Generation": 0.008713983200141228,
+        "Extraction": 0.024262146811233832,
+        "Open QA": 0.12308587376959622,
+        "Other": 0.029847742046695203,
+        "Rewrite": 0.08814082359778695,
+        "Summarization": 0.36840567021747117,
+        "Text Generation": 0.24121510015043895,
+        "Unknown": 0.006353538848488824
+      }
+    }
+  },
+  "per_subsource": {
+    "alpaca": {
+      "expected_category": "general_chat_summarization",
+      "count": 25,
+      "zero_shot_acc": 0.84,
+      "mean_conf": 0.8476796295985939,
+      "mean_latency_ms": 96.1892,
+      "median_input_tokens": 17.5,
+      "mean_complexity": {
+        "creativity_scope": 0.278478,
+        "reasoning": 0.0203408,
+        "contextual_knowledge": 0.0676292,
+        "domain_knowledge": 0.43947079999999994,
+        "constraint_ct": 0.3158376,
+        "number_of_few_shots": 0.0049204,
+        "prompt_complexity_score": 0.219476
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.07749281298369169,
+        "Chatbot": 0.014738102143164724,
+        "Classification": 0.00825329374987632,
+        "Closed QA": 0.01399941898882389,
+        "Code Generation": 0.016620702224317937,
+        "Extraction": 0.010098063370678574,
+        "Open QA": 0.23885905480012298,
+        "Other": 0.04865741007495671,
+        "Rewrite": 0.07345634586876258,
+        "Summarization": 0.043237479014787826,
+        "Text Generation": 0.4432316500355955,
+        "Unknown": 0.011355648168828338
+      },
+      "top3_nvidia_tasks": [
+        [
+          "Text Generation",
+          0.4432316500355955
+        ],
+        [
+          "Open QA",
+          0.23885905480012298
+        ],
+        [
+          "Brainstorming",
+          0.07749281298369169
+        ]
+      ]
+    },
+    "cnn_dailymail": {
+      "expected_category": "general_chat_summarization",
+      "count": 25,
+      "zero_shot_acc": 0.96,
+      "mean_conf": 0.8766975794383651,
+      "mean_latency_ms": 212.5076,
+      "median_input_tokens": 759.2,
+      "mean_complexity": {
+        "creativity_scope": 0.018368,
+        "reasoning": 0.005883599999999999,
+        "contextual_knowledge": 0.0105924,
+        "domain_knowledge": 0.14182039999999999,
+        "constraint_ct": 0.30108840000000003,
+        "number_of_few_shots": 0.0023055999999999997,
+        "prompt_complexity_score": 0.0749824
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.004330927454866469,
+        "Chatbot": 0.010547343082726002,
+        "Classification": 0.05388075217604637,
+        "Closed QA": 0.036707558955531565,
+        "Code Generation": 0.0008072641759645194,
+        "Extraction": 0.038426230251789095,
+        "Open QA": 0.007312692739069462,
+        "Other": 0.01103807401843369,
+        "Rewrite": 0.10282530132681131,
+        "Summarization": 0.6935738614201545,
+        "Text Generation": 0.03919855026528239,
+        "Unknown": 0.0013514295281493104
+      },
+      "top3_nvidia_tasks": [
+        [
+          "Summarization",
+          0.6935738614201545
+        ],
+        [
+          "Rewrite",
+          0.10282530132681131
+        ],
+        [
+          "Classification",
+          0.05388075217604637
+        ]
+      ]
+    },
+    "gsm8k": {
+      "expected_category": "math_reasoning",
+      "count": 50,
+      "zero_shot_acc": 0.52,
+      "mean_conf": 0.6191778154093108,
+      "mean_latency_ms": 53.827,
+      "median_input_tokens": 56.2,
+      "mean_complexity": {
+        "creativity_scope": 0.030937199999999998,
+        "reasoning": 0.5194972,
+        "contextual_knowledge": 0.0717164,
+        "domain_knowledge": 0.1433104,
+        "constraint_ct": 0.2360378,
+        "number_of_few_shots": 0.0690958,
+        "prompt_complexity_score": 0.2046444
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.006646413379348815,
+        "Chatbot": 0.01388563689077273,
+        "Classification": 0.0011353018082445488,
+        "Closed QA": 0.6368035143613815,
+        "Code Generation": 0.0008652727070148102,
+        "Extraction": 0.006162482253275811,
+        "Open QA": 0.3073445695638657,
+        "Other": 0.009604158855509012,
+        "Rewrite": 0.002732810486340895,
+        "Summarization": 0.004088344513438642,
+        "Text Generation": 0.007338314151857048,
+        "Unknown": 0.003393177838297561
+      },
+      "top3_nvidia_tasks": [
+        [
+          "Closed QA",
+          0.6368035143613815
+        ],
+        [
+          "Open QA",
+          0.3073445695638657
+        ],
+        [
+          "Chatbot",
+          0.01388563689077273
+        ]
+      ]
+    },
+    "humaneval": {
+      "expected_category": "code_generation",
+      "count": 50,
+      "zero_shot_acc": 0.9,
+      "mean_conf": 0.6005020425559119,
+      "mean_latency_ms": 87.41619999999999,
+      "median_input_tokens": 105.0,
+      "mean_complexity": {
+        "creativity_scope": 0.030358200000000002,
+        "reasoning": 0.047084600000000004,
+        "contextual_knowledge": 0.021716600000000003,
+        "domain_knowledge": 0.9413338,
+        "constraint_ct": 0.3428062,
+        "number_of_few_shots": 0.1423844,
+        "prompt_complexity_score": 0.22322240000000002
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.009949504532851278,
+        "Chatbot": 0.08308803711086511,
+        "Classification": 0.005607049132231623,
+        "Closed QA": 0.053805412575602535,
+        "Code Generation": 0.5829704266786575,
+        "Extraction": 0.01658918984234333,
+        "Open QA": 0.04537039610557258,
+        "Other": 0.00946760513819754,
+        "Rewrite": 0.03135723927989602,
+        "Summarization": 0.0343376000225544,
+        "Text Generation": 0.1187578035518527,
+        "Unknown": 0.008699724348261953
+      },
+      "top3_nvidia_tasks": [
+        [
+          "Code Generation",
+          0.5829704266786575
+        ],
+        [
+          "Text Generation",
+          0.1187578035518527
+        ],
+        [
+          "Chatbot",
+          0.08308803711086511
+        ]
+      ]
+    },
+    "longbench_v2": {
+      "expected_category": "long_context",
+      "count": 50,
+      "zero_shot_acc": 1.0,
+      "mean_conf": 1.0,
+      "mean_latency_ms": 286.5946,
+      "median_input_tokens": 120215.65,
+      "mean_complexity": {
+        "creativity_scope": 0.013466399999999998,
+        "reasoning": 0.040109399999999996,
+        "contextual_knowledge": 0.14994159999999998,
+        "domain_knowledge": 0.6842148,
+        "constraint_ct": 0.19230419999999998,
+        "number_of_few_shots": 0.1874228,
+        "prompt_complexity_score": 0.1630866
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.008659641604172066,
+        "Chatbot": 0.05471387237426825,
+        "Classification": 0.03372210429981351,
+        "Closed QA": 0.4295060446113348,
+        "Code Generation": 0.06243582498456817,
+        "Extraction": 0.023970946301706136,
+        "Open QA": 0.20752586286514998,
+        "Other": 0.0263952437764965,
+        "Rewrite": 0.027440640698769128,
+        "Summarization": 0.09095953417825513,
+        "Text Generation": 0.030653129345737398,
+        "Unknown": 0.004017172163585201
+      },
+      "top3_nvidia_tasks": [
+        [
+          "Closed QA",
+          0.4295060446113348
+        ],
+        [
+          "Open QA",
+          0.20752586286514998
+        ],
+        [
+          "Summarization",
+          0.09095953417825513
+        ]
+      ]
+    },
+    "mmlu": {
+      "expected_category": "short_factual_qa",
+      "count": 25,
+      "zero_shot_acc": 0.8,
+      "mean_conf": 0.753129907616789,
+      "mean_latency_ms": 68.1028,
+      "median_input_tokens": 48.5,
+      "mean_complexity": {
+        "creativity_scope": 0.029500799999999997,
+        "reasoning": 0.15013200000000002,
+        "contextual_knowledge": 0.061729200000000005,
+        "domain_knowledge": 0.5869252,
+        "constraint_ct": 0.34481759999999995,
+        "number_of_few_shots": 0.0277332,
+        "prompt_complexity_score": 0.19209280000000004
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.02719998805783689,
+        "Chatbot": 0.011968659423291683,
+        "Classification": 0.049752583182416855,
+        "Closed QA": 0.3042394640296698,
+        "Code Generation": 0.021370768325868993,
+        "Extraction": 0.02219608159735799,
+        "Open QA": 0.42458766520023344,
+        "Other": 0.018612746270373463,
+        "Rewrite": 0.02599470510147512,
+        "Summarization": 0.0176515852753073,
+        "Text Generation": 0.07157518894411624,
+        "Unknown": 0.004850578599143773
+      },
+      "top3_nvidia_tasks": [
+        [
+          "Open QA",
+          0.42458766520023344
+        ],
+        [
+          "Closed QA",
+          0.3042394640296698
+        ],
+        [
+          "Text Generation",
+          0.07157518894411624
+        ]
+      ]
+    },
+    "nq_open": {
+      "expected_category": "short_factual_qa",
+      "count": 25,
+      "zero_shot_acc": 0.84,
+      "mean_conf": 0.8992331414146549,
+      "mean_latency_ms": 71.3804,
+      "median_input_tokens": 10.8,
+      "mean_complexity": {
+        "creativity_scope": 0.0317048,
+        "reasoning": 0.01121,
+        "contextual_knowledge": 0.21392,
+        "domain_knowledge": 0.3212372,
+        "constraint_ct": 0.041672400000000005,
+        "number_of_few_shots": 0.0171148,
+        "prompt_complexity_score": 0.0798876
+      },
+      "mean_task_probs": {
+        "Brainstorming": 0.014018423929810524,
+        "Chatbot": 0.0064603758812882,
+        "Classification": 0.009760334187885746,
+        "Closed QA": 0.010841787634417415,
+        "Code Generation": 0.0019129159313160927,
+        "Extraction": 0.013964086337946355,
+        "Open QA": 0.8098977808654308,
+        "Other": 0.03955366128124296,
+        "Rewrite": 0.03618217691313475,
+        "Summarization": 0.006363636520691216,
+        "Text Generation": 0.04694285554112867,
+        "Unknown": 0.004101975645171479
+      },
+      "top3_nvidia_tasks": [
+        [
+          "Open QA",
+          0.8098977808654308
+        ],
+        [
+          "Text Generation",
+          0.04694285554112867
+        ],
+        [
+          "Other",
+          0.03955366128124296
+        ]
+      ]
+    }
+  },
+  "confusion_matrix_zero_shot": [
+    [
+      41,
+      2,
+      0,
+      0,
+      7
+    ],
+    [
+      24,
+      26,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      45,
+      0,
+      5
+    ],
+    [
+      0,
+      0,
+      0,
+      50,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      1,
+      45
+    ]
+  ],
+  "confusion_matrix_hybrid_cv": [
+    [
+      44,
+      2,
+      0,
+      0,
+      4
+    ],
+    [
+      0,
+      50,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      50,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      50,
+      0
+    ],
+    [
+      6,
+      0,
+      0,
+      0,
+      44
+    ]
+  ]
+}

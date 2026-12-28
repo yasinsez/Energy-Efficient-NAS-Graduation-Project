@@ -1,0 +1,51 @@
+{
+  "experiment_name": "decider_v1_3_baseline_5class",
+  "seed": 42,
+  "categories": [
+    "short_factual_qa",
+    "math_reasoning",
+    "code_generation",
+    "long_context",
+    "general_chat_summarization"
+  ],
+  "dataset": {
+    "max_state_chars": 40000,
+    "include_length_header": false,
+    "sources": {
+      "short_factual_qa": [
+        {"name": "mmlu", "count": 25},
+        {"name": "nq_open", "count": 25}
+      ],
+      "math_reasoning": [
+        {"name": "gsm8k", "count": 50}
+      ],
+      "code_generation": [
+        {"name": "humaneval", "count": 50}
+      ],
+      "long_context": [
+        {"name": "longbench_v2", "count": 50}
+      ],
+      "general_chat_summarization": [
+        {"name": "alpaca", "count": 25},
+        {"name": "cnn_dailymail", "count": 25}
+      ]
+    }
+  },
+  "classifier": {
+    "backend": "openrouter_decisions",
+    "endpoint": "https://openrouter.ai/api/alpha/decisions",
+    "model": "perplexity/pplx-decider-v1.3:free",
+    "timeout_s": 60.0,
+    "max_retries": 5,
+    "concurrency": 3,
+    "min_request_interval_s": 0.25,
+    "instructions": "Classify this LLM prompt into the single workload category that best describes the task it asks the model to perform.",
+    "criteria": {
+      "short_factual_qa": "Short factual question answering, direct knowledge lookup, or short multiple-choice knowledge questions.",
+      "math_reasoning": "Mathematical problem solving, arithmetic word problems, equations, or multi-step quantitative reasoning.",
+      "code_generation": "Writing, completing, implementing, or debugging programming code or software functions.",
+      "long_context": "Long-context (prefill-heavy) reading comprehension or question answering grounded in a lengthy provided document or passage.",
+      "general_chat_summarization": "General open-ended instruction following, brainstorming, everyday chat, rewriting, or summarizing a provided text or news article."
+    }
+  }
+}
