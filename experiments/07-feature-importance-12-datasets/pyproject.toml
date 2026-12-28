@@ -1,0 +1,18 @@
+[project]
+name = "thesis-decider-eval"
+version = "0.1.0"
+description = "Model- and dataset-agnostic OOD feature importance, interaction, and fusion experiments (Decider 8-Axis + Local NVIDIA DeBERTa-v3)"
+requires-python = ">=3.11"
+dependencies = [
+    "datasets>=3.0.0",
+    "httpx>=0.27.0",
+    "huggingface-hub>=0.25.0,<1.0.0",
+    "numpy>=1.26.0,<2.4.0",
+    "protobuf>=4.25.0",
+    "safetensors>=0.4.0",
+    "scikit-learn>=1.5.0",
+    "sentencepiece>=0.2.0",
+    "tokenizers>=0.20.0",
+    "torch>=2.4.0",
+    "transformers>=4.44.0,<5.0.0",
+]

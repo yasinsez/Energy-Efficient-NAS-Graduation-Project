@@ -1,0 +1,89 @@
+{
+  "experiment_name": "dataset_agnostic_exact_tok_4axis_decider",
+  "seed": 42,
+  "tokenizer_model": "Qwen/Qwen3-14B",
+  "persisted_qwen_predictions": "../../results/qwen3-14b-roofline-validation/predictions.jsonl",
+  "persisted_nvidia_predictions": "../../results/workload-feature-comparison/nvidia_deberta_predictions.jsonl",
+  "categories": [
+    "short_factual_qa",
+    "math_reasoning",
+    "code_generation",
+    "long_context",
+    "general_chat_summarization"
+  ],
+  "dataset": {
+    "qwen_max_chars": 16000,
+    "decider_max_chars": 4000,
+    "window_mode": "head_tail",
+    "sources": {
+      "short_factual_qa": [
+        {"name": "mmlu", "count": 25},
+        {"name": "nq_open", "count": 25}
+      ],
+      "math_reasoning": [
+        {"name": "gsm8k", "count": 50}
+      ],
+      "code_generation": [
+        {"name": "humaneval", "count": 50}
+      ],
+      "long_context": [
+        {"name": "longbench_v2", "count": 50}
+      ],
+      "general_chat_summarization": [
+        {"name": "alpaca", "count": 25},
+        {"name": "cnn_dailymail", "count": 25}
+      ]
+    }
+  },
+  "target_llm": {
+    "model": "qwen/qwen3-14b",
+    "reasoning_enabled": false,
+    "temperature": 0.0,
+    "max_tokens": 2048
+  },
+  "classifier": {
+    "backend": "openrouter_decisions_4axis_no_category",
+    "endpoint": "https://openrouter.ai/api/alpha/decisions",
+    "model": "perplexity/pplx-decider-v1.3:free",
+    "timeout_s": 60.0,
+    "max_retries": 5,
+    "concurrency": 3,
+    "min_request_interval_s": 0.25,
+    "length_bin_midpoints": [10, 23, 45, 90, 180, 360, 720, 1250, 1800],
+    "questions": {
+      "expected_output_length_bins": {
+        "type": "score",
+        "instructions": "Predict how many output tokens a standard non-thinking instruction-following LLM (such as Qwen3-14B with thinking disabled) will generate when answering this prompt naturally in full.",
+        "criteria": [
+          "Under 16 tokens (e.g., a single short phrase, number, or bare multiple-choice letter)",
+          "16 to 32 tokens (e.g., one short sentence factual answer)",
+          "32 to 64 tokens (e.g., a concise 2-3 sentence answer or tiny code snippet)",
+          "64 to 128 tokens (e.g., a brief paragraph, short summary, or short function)",
+          "128 to 256 tokens (e.g., a step-by-step math solution, medium function, or multi-sentence explanation)",
+          "256 to 512 tokens (e.g., a detailed multi-step derivation, complete code with comments, or structured multi-paragraph answer)",
+          "512 to 1024 tokens (e.g., an extensive tutorial, long essay, or thorough multi-part analysis)",
+          "1024 to 1536 tokens (e.g., a very long comprehensive report or large implementation)",
+          "Over 1536 tokens (e.g., an exhaustive long-form generation)"
+        ]
+      },
+      "reasoning_complexity": {
+        "type": "score",
+        "instructions": "How much multi-step logical, mathematical, or algorithmic reasoning does answering this prompt require?",
+        "criteria": [
+          "None: direct factual recall, simple lookup, or basic extraction",
+          "Low: brief synthesis, summarization, or straightforward instruction following",
+          "Moderate: multi-step reasoning, quantitative calculation, or algorithmic coding",
+          "High: deep multi-step mathematical proof, complex algorithmic design, or cross-document reasoning"
+        ]
+      },
+      "exactness_sensitivity": {
+        "type": "noul",
+        "instructions": "Would a small numerical, syntactic, or factual error break correctness on this task (such as code, math, or exact-match QA), rather than being acceptable in open-ended prose or summarization?"
+      },
+      "long_context_dependency": {
+        "type": "noul",
+        "instructions": "Does answering this prompt require attending across a long provided document, table, JSON/CSV structure, or codebase rather than relying on short prompt context?"
+      }
+    }
+  }
+}

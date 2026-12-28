@@ -1,0 +1,85 @@
+{
+  "experiment_name": "decider_v1_3_multi_axis_o1_length",
+  "seed": 42,
+  "categories": [
+    "short_factual_qa",
+    "math_reasoning",
+    "code_generation",
+    "long_context",
+    "general_chat_summarization"
+  ],
+  "dataset": {
+    "max_state_chars": 4000,
+    "window_mode": "head_tail",
+    "include_length_header": true,
+    "sources": {
+      "short_factual_qa": [
+        {"name": "mmlu", "count": 25},
+        {"name": "nq_open", "count": 25}
+      ],
+      "math_reasoning": [
+        {"name": "gsm8k", "count": 50}
+      ],
+      "code_generation": [
+        {"name": "humaneval", "count": 50}
+      ],
+      "long_context": [
+        {"name": "longbench_v2", "count": 50}
+      ],
+      "general_chat_summarization": [
+        {"name": "alpaca", "count": 25},
+        {"name": "cnn_dailymail", "count": 25}
+      ]
+    }
+  },
+  "classifier": {
+    "backend": "openrouter_decisions_multiaxis",
+    "endpoint": "https://openrouter.ai/api/alpha/decisions",
+    "model": "perplexity/pplx-decider-v1.3:free",
+    "timeout_s": 60.0,
+    "max_retries": 5,
+    "concurrency": 3,
+    "min_request_interval_s": 0.25,
+    "questions": {
+      "category": {
+        "type": "choice",
+        "instructions": "Classify this LLM prompt into the single workload category that best describes the serving workload. Note: prompts with lengthy provided documents, tables, JSON, or codebases (>2,000 input tokens as shown in system metadata) are long_context.",
+        "criteria": {
+          "short_factual_qa": "Short factual question answering, direct knowledge lookup, or short multiple-choice knowledge questions (<2,000 input tokens).",
+          "math_reasoning": "Mathematical problem solving, arithmetic word problems, equations, or multi-step quantitative reasoning (<2,000 input tokens).",
+          "code_generation": "Writing, completing, implementing, or debugging programming code or software functions (<2,000 input tokens).",
+          "long_context": "Long-context (prefill-heavy, >2,000 input tokens) reading comprehension, QA, or lookup grounded in a lengthy provided document, structured JSON/CSV table, or codebase.",
+          "general_chat_summarization": "General open-ended instruction following, brainstorming, everyday chat, rewriting, or summarizing a provided text or news article (<2,000 input tokens)."
+        }
+      },
+      "reasoning_complexity": {
+        "type": "score",
+        "instructions": "How much multi-step logical, mathematical, or algorithmic reasoning does answering this prompt require?",
+        "criteria": [
+          "None: direct factual recall, simple lookup, or basic extraction",
+          "Low: brief synthesis, summarization, or straightforward instruction following",
+          "Moderate: multi-step reasoning, quantitative calculation, or algorithmic coding",
+          "High: deep multi-step mathematical proof, complex algorithmic design, or cross-document reasoning"
+        ]
+      },
+      "exactness_sensitivity": {
+        "type": "noul",
+        "instructions": "Would a small numerical, syntactic, or factual error (e.g., from quantization or approximation) break correctness on this task (such as code, math, or exact-match QA), rather than being acceptable in open-ended prose or summarization?"
+      },
+      "expected_output_length": {
+        "type": "score",
+        "instructions": "How long is a typical complete, high-quality model response to this prompt?",
+        "criteria": [
+          "Very short (<32 tokens: single word, number, or choice letter)",
+          "Short (32-128 tokens: concise answer, short summary, or small snippet)",
+          "Medium (128-512 tokens: multi-step solution, complete function, or multi-paragraph explanation)",
+          "Long (>512 tokens: extended writing, detailed walkthrough, or large code implementation)"
+        ]
+      },
+      "long_context_dependency": {
+        "type": "noul",
+        "instructions": "Does answering this prompt require attending across a long provided document, table, JSON/CSV structure, or codebase rather than relying on short prompt context?"
+      }
+    }
+  }
+}
