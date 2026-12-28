@@ -11,7 +11,7 @@ latency and energy, and how well these can be predicted before running.
 | [`roofline/`](roofline) | Roofline latency model, its dataset and report (October) |
 | [`experiments/`](experiments) | Code of the ten experiments, in order |
 | [`results/`](results) | Measurements, tables, figures and analysis scripts |
-| [`papers/`](papers) | Papers we used at the start of the project |
+| [`papers/`](papers) | The papers we presented, with a list |
 
 ## Experiments and their results
 
