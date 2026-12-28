@@ -1,8 +1,19 @@
+# Python
 __pycache__/
+*.pyc
+.venv/
+
+# LaTeX
 *.aux
 *.log
 *.out
 *.tmp
-missfont.log
+
+# System and secrets
+.DS_Store
+.env
+
+# Local data that is not published here
 raw_results_no_eager_v1.ods
-.venv/
+_cache/
+*.pkl
