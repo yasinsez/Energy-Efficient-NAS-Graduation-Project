@@ -1,0 +1,50 @@
+{
+ "zine_3_knobs|q14_j_per_req|drop_nq_open=False": {
+  "configs": 8,
+  "task": 0.925,
+  "config": 0.005,
+  "task_x_config": 0.07
+ },
+ "zine_3_knobs|q14_j_per_req|drop_nq_open=True": {
+  "configs": 8,
+  "task": 0.934,
+  "config": 0.009,
+  "task_x_config": 0.057
+ },
+ "zine_3_knobs|q14_mj_per_out_tok|drop_nq_open=False": {
+  "configs": 8,
+  "task": 0.883,
+  "config": 0.008,
+  "task_x_config": 0.109
+ },
+ "zine_3_knobs|q14_mj_per_out_tok|drop_nq_open=True": {
+  "configs": 8,
+  "task": 0.91,
+  "config": 0.012,
+  "task_x_config": 0.078
+ },
+ "all_11_knobs|q14_j_per_req|drop_nq_open=False": {
+  "configs": 96,
+  "task": 0.538,
+  "config": 0.399,
+  "task_x_config": 0.063
+ },
+ "all_11_knobs|q14_j_per_req|drop_nq_open=True": {
+  "configs": 96,
+  "task": 0.527,
+  "config": 0.404,
+  "task_x_config": 0.068
+ },
+ "all_11_knobs|q14_mj_per_out_tok|drop_nq_open=False": {
+  "configs": 96,
+  "task": 0.359,
+  "config": 0.558,
+  "task_x_config": 0.084
+ },
+ "all_11_knobs|q14_mj_per_out_tok|drop_nq_open=True": {
+  "configs": 96,
+  "task": 0.384,
+  "config": 0.531,
+  "task_x_config": 0.086
+ }
+}

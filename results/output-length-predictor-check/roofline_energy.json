@@ -1,0 +1,86 @@
+{
+ "per_prompt_b1": {
+  "gemma-2-2b-it": {
+   "n": 612,
+   "tp": 1,
+   "measured_over_roofline_time": 2.69,
+   "raw_ape": 7.2,
+   "power_ape": 62.8,
+   "calib_ape": 2.8,
+   "calib_r2_log": 0.989
+  },
+  "Llama-3.2-3B-Instruct": {
+   "n": 612,
+   "tp": 1,
+   "measured_over_roofline_time": 2.53,
+   "raw_ape": 4.9,
+   "power_ape": 60.3,
+   "calib_ape": 2.4,
+   "calib_r2_log": 0.989
+  },
+  "Mistral-7B-Instruct-v0.3": {
+   "n": 612,
+   "tp": 1,
+   "measured_over_roofline_time": 2.19,
+   "raw_ape": 6.3,
+   "power_ape": 54.3,
+   "calib_ape": 1.6,
+   "calib_r2_log": 0.995
+  },
+  "Qwen3-14B": {
+   "n": 612,
+   "tp": 1,
+   "measured_over_roofline_time": 2.12,
+   "raw_ape": 10.6,
+   "power_ape": 52.9,
+   "calib_ape": 0.6,
+   "calib_r2_log": 0.999
+  },
+  "Qwen2.5-72B-Instruct": {
+   "n": 612,
+   "tp": 4,
+   "measured_over_roofline_time": 2.29,
+   "raw_ape": 9.9,
+   "power_ape": 56.4,
+   "calib_ape": 0.3,
+   "calib_r2_log": 1.0
+  }
+ },
+ "batched_b32_per_dataset": {
+  "gemma-2-2b-it": {
+   "n_datasets": 18,
+   "raw_ape": 40.9,
+   "calib_ape": 13.2,
+   "calib_r2_log": 0.563,
+   "plain_linear_in_tokens_ape": 17.5
+  },
+  "Llama-3.2-3B-Instruct": {
+   "n_datasets": 18,
+   "raw_ape": 42.2,
+   "calib_ape": 17.4,
+   "calib_r2_log": 0.816,
+   "plain_linear_in_tokens_ape": 26.3
+  },
+  "Mistral-7B-Instruct-v0.3": {
+   "n_datasets": 18,
+   "raw_ape": 39.0,
+   "calib_ape": 10.3,
+   "calib_r2_log": 0.92,
+   "plain_linear_in_tokens_ape": 14.8
+  },
+  "Qwen3-14B": {
+   "n_datasets": 18,
+   "raw_ape": 34.8,
+   "calib_ape": 13.9,
+   "calib_r2_log": 0.738,
+   "plain_linear_in_tokens_ape": 20.7
+  },
+  "Qwen2.5-72B-Instruct": {
+   "n_datasets": 18,
+   "raw_ape": 44.8,
+   "calib_ape": 10.2,
+   "calib_r2_log": 0.948,
+   "plain_linear_in_tokens_ape": 11.7
+  }
+ }
+}

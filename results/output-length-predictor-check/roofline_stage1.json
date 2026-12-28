@@ -1,0 +1,74 @@
+{
+ "none": {
+  "median_error_mean_over_workloads": 41.8,
+  "per_workload": {
+   "alpaca": 39.8,
+   "arc_challenge": 31.1,
+   "bigcodebench": 6.1,
+   "cnn_dailymail": 20.1,
+   "dialogsum": 199.9,
+   "gsm8k": 17.5,
+   "hendrycks_math": 58.0,
+   "humaneval": 27.6,
+   "longbench_v2": 41.7,
+   "mmlu": 37.0,
+   "nq_open": 11.1,
+   "qmsum_shared_prefix": 23.7,
+   "quality": 18.8,
+   "svamp": 52.6
+  },
+  "without_shared": 43.2,
+  "pick_extra": 23.7,
+  "pick_extra_without_shared": 11.6
+ },
+ "decider": {
+  "median_error_mean_over_workloads": 42.7,
+  "per_workload": {
+   "alpaca": 35.3,
+   "arc_challenge": 14.2,
+   "bigcodebench": 35.0,
+   "cnn_dailymail": 51.6,
+   "dialogsum": 199.8,
+   "gsm8k": 13.1,
+   "hendrycks_math": 61.8,
+   "humaneval": 21.6,
+   "longbench_v2": 39.2,
+   "mmlu": 42.8,
+   "nq_open": 9.5,
+   "qmsum_shared_prefix": 18.1,
+   "quality": 20.5,
+   "svamp": 35.1
+  },
+  "without_shared": 44.6,
+  "pick_extra": 23.7,
+  "pick_extra_without_shared": 11.6
+ },
+ "true": {
+  "median_error_mean_over_workloads": 14.9,
+  "per_workload": {
+   "alpaca": 17.7,
+   "arc_challenge": 9.0,
+   "bigcodebench": 5.8,
+   "cnn_dailymail": 10.3,
+   "dialogsum": 8.7,
+   "gsm8k": 19.0,
+   "hendrycks_math": 10.1,
+   "humaneval": 17.1,
+   "longbench_v2": 10.5,
+   "mmlu": 12.4,
+   "nq_open": 13.3,
+   "qmsum_shared_prefix": 26.3,
+   "quality": 26.9,
+   "svamp": 22.0
+  },
+  "without_shared": 14.0,
+  "pick_extra": 22.4,
+  "pick_extra_without_shared": 10.1
+ },
+ "uncalibrated_true_length_error": 47.1,
+ "calibration_size": {
+  "2": 23.9,
+  "3": 18.0,
+  "5": 15.9
+ }
+}

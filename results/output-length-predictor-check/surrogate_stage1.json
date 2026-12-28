@@ -1,0 +1,214 @@
+{
+ "knobs_only|trees": {
+  "energy_median_ape_unseen_dataset": 63.0,
+  "pick_regret_mean_pct": 27.2,
+  "pick_regret": {
+   "alpaca": 8.5,
+   "cnn_dailymail": 17.8,
+   "gsm8k": 31.5,
+   "hendrycks_math": 12.3,
+   "humaneval": 5.9,
+   "longbench_v2": 0.0,
+   "mmlu": 0.0,
+   "nq_open": 7.8,
+   "qmsum_shared_prefix": 160.6
+  }
+ },
+ "knobs_only|gbm": {
+  "energy_median_ape_unseen_dataset": 63.5,
+  "pick_regret_mean_pct": 27.2,
+  "pick_regret": {
+   "alpaca": 8.5,
+   "cnn_dailymail": 17.8,
+   "gsm8k": 31.5,
+   "hendrycks_math": 12.3,
+   "humaneval": 5.9,
+   "longbench_v2": 0.0,
+   "mmlu": 0.0,
+   "nq_open": 7.8,
+   "qmsum_shared_prefix": 160.6
+  }
+ },
+ "knobs+input_len|trees": {
+  "energy_median_ape_unseen_dataset": 55.1,
+  "pick_regret_mean_pct": 29.9,
+  "pick_regret": {
+   "alpaca": 5.3,
+   "cnn_dailymail": 17.8,
+   "gsm8k": 6.2,
+   "hendrycks_math": 20.0,
+   "humaneval": 5.9,
+   "longbench_v2": 0.8,
+   "mmlu": 50.4,
+   "nq_open": 7.8,
+   "qmsum_shared_prefix": 154.6
+  }
+ },
+ "knobs+input_len|gbm": {
+  "energy_median_ape_unseen_dataset": 62.0,
+  "pick_regret_mean_pct": 26.5,
+  "pick_regret": {
+   "alpaca": 5.3,
+   "cnn_dailymail": 17.8,
+   "gsm8k": 6.2,
+   "hendrycks_math": 9.2,
+   "humaneval": 19.1,
+   "longbench_v2": 0.0,
+   "mmlu": 50.4,
+   "nq_open": 19.2,
+   "qmsum_shared_prefix": 111.5
+  }
+ },
+ "knobs+in+task_scores(no length)|trees": {
+  "energy_median_ape_unseen_dataset": 56.0,
+  "pick_regret_mean_pct": 15.4,
+  "pick_regret": {
+   "alpaca": 12.4,
+   "cnn_dailymail": 17.8,
+   "gsm8k": 6.2,
+   "hendrycks_math": 20.0,
+   "humaneval": 12.6,
+   "longbench_v2": 0.0,
+   "mmlu": 50.4,
+   "nq_open": 19.2,
+   "qmsum_shared_prefix": 0.0
+  }
+ },
+ "knobs+in+task_scores(no length)|gbm": {
+  "energy_median_ape_unseen_dataset": 50.2,
+  "pick_regret_mean_pct": 24.0,
+  "pick_regret": {
+   "alpaca": 12.7,
+   "cnn_dailymail": 17.8,
+   "gsm8k": 6.2,
+   "hendrycks_math": 4.1,
+   "humaneval": 17.3,
+   "longbench_v2": 0.0,
+   "mmlu": 26.9,
+   "nq_open": 19.2,
+   "qmsum_shared_prefix": 111.5
+  }
+ },
+ "knobs+in+decider_length|trees": {
+  "energy_median_ape_unseen_dataset": 44.5,
+  "pick_regret_mean_pct": 10.1,
+  "pick_regret": {
+   "alpaca": 12.4,
+   "cnn_dailymail": 17.8,
+   "gsm8k": 6.2,
+   "hendrycks_math": 12.3,
+   "humaneval": 5.9,
+   "longbench_v2": 0.0,
+   "mmlu": 26.9,
+   "nq_open": 9.8,
+   "qmsum_shared_prefix": 0.0
+  }
+ },
+ "knobs+in+decider_length|gbm": {
+  "energy_median_ape_unseen_dataset": 53.0,
+  "pick_regret_mean_pct": 10.4,
+  "pick_regret": {
+   "alpaca": 25.5,
+   "cnn_dailymail": 17.8,
+   "gsm8k": 0.0,
+   "hendrycks_math": 12.3,
+   "humaneval": 5.9,
+   "longbench_v2": 0.0,
+   "mmlu": 21.8,
+   "nq_open": 9.8,
+   "qmsum_shared_prefix": 0.0
+  }
+ },
+ "knobs+in+true_output_len|trees": {
+  "energy_median_ape_unseen_dataset": 14.4,
+  "pick_regret_mean_pct": 28.5,
+  "pick_regret": {
+   "alpaca": 12.4,
+   "cnn_dailymail": 15.5,
+   "gsm8k": 6.2,
+   "hendrycks_math": 9.2,
+   "humaneval": 5.9,
+   "longbench_v2": 21.1,
+   "mmlu": 21.8,
+   "nq_open": 9.8,
+   "qmsum_shared_prefix": 154.6
+  }
+ },
+ "knobs+in+true_output_len|gbm": {
+  "energy_median_ape_unseen_dataset": 18.3,
+  "pick_regret_mean_pct": 25.5,
+  "pick_regret": {
+   "alpaca": 12.7,
+   "cnn_dailymail": 17.8,
+   "gsm8k": 6.2,
+   "hendrycks_math": 12.2,
+   "humaneval": 19.1,
+   "longbench_v2": 0.0,
+   "mmlu": 21.8,
+   "nq_open": 19.2,
+   "qmsum_shared_prefix": 120.2
+  }
+ },
+ "baseline: best average config of other 8 datasets": {
+  "pick_regret_mean_pct": 26.5,
+  "pick_regret": {
+   "alpaca": 8.5,
+   "cnn_dailymail": 17.8,
+   "gsm8k": 31.5,
+   "hendrycks_math": 12.3,
+   "humaneval": 5.9,
+   "longbench_v2": 0.0,
+   "mmlu": 0.0,
+   "nq_open": 7.8,
+   "qmsum_shared_prefix": 154.6
+  }
+ },
+ "default config regret_mean_pct": 156.0,
+ "dataset_means": {
+  "alpaca": {
+   "E": 135.9,
+   "o": 360.9,
+   "i": 30.0
+  },
+  "cnn_dailymail": {
+   "E": 99.1,
+   "o": 224.7,
+   "i": 890.5
+  },
+  "gsm8k": {
+   "E": 80.4,
+   "o": 279.4,
+   "i": 75.2
+  },
+  "hendrycks_math": {
+   "E": 187.7,
+   "o": 542.7,
+   "i": 64.6
+  },
+  "humaneval": {
+   "E": 123.4,
+   "o": 428.8,
+   "i": 145.3
+  },
+  "longbench_v2": {
+   "E": 476.0,
+   "o": 605.0,
+   "i": 4807.3
+  },
+  "mmlu": {
+   "E": 137.8,
+   "o": 382.0,
+   "i": 98.0
+  },
+  "nq_open": {
+   "E": 78.7,
+   "o": 222.8,
+   "i": 22.6
+  },
+  "qmsum_shared_prefix": {
+   "E": 185.4,
+   "o": 236.7,
+   "i": 3245.5
+  }
+ }
+}

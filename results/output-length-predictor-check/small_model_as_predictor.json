@@ -1,0 +1,45 @@
+{
+ "length": {
+  "Qwen3-14B": {
+   "current_features": 39.2,
+   "gemma-2-2b-it": {
+    "spearman": 0.69,
+    "its_length_only": 34.6,
+    "its_length_plus_features": 31.3,
+    "energy_of_small_run_pct_of_big": 18.8
+   },
+   "Llama-3.2-3B-Instruct": {
+    "spearman": 0.69,
+    "its_length_only": 37.1,
+    "its_length_plus_features": 32.0,
+    "energy_of_small_run_pct_of_big": 20.2
+   }
+  },
+  "Qwen2.5-72B-Instruct": {
+   "current_features": 33.4,
+   "gemma-2-2b-it": {
+    "spearman": 0.78,
+    "its_length_only": 29.6,
+    "its_length_plus_features": 23.7,
+    "energy_of_small_run_pct_of_big": 3.3
+   },
+   "Llama-3.2-3B-Instruct": {
+    "spearman": 0.79,
+    "its_length_only": 30.1,
+    "its_length_plus_features": 27.2,
+    "energy_of_small_run_pct_of_big": 3.6
+   }
+  }
+ },
+ "ngram_vs_default_energy_ratio": {
+  "alpaca": 0.958,
+  "cnn_dailymail": 1.021,
+  "gsm8k": 0.985,
+  "hendrycks_math": 0.891,
+  "humaneval": 0.879,
+  "longbench_v2": 0.934,
+  "mmlu": 0.931,
+  "nq_open": 0.515,
+  "qmsum_shared_prefix": 0.982
+ }
+}
